@@ -1,8 +1,13 @@
 default:
   - run_script: 'script.none'
   - shadow: url(#nm-11)
-  - color_on: var(--primary-background-color)
+#   - color_on: var(--primary-background-color)
   - shift_d: 0
+  - color_0: var(--color_0)
+  - color_1: var(--color_1)
+  - color_2: var(--color_2)
+  - color_3: var(--color_3)
+  - color_4: var(--color_4)
 
 card:
   type: 'custom:swiss-army-knife-card'
@@ -12,6 +17,11 @@ card:
       decimals: 1
       unit: '°C'
       icon:  mdi:thermometer-chevron-down
+      color_0: '[[color_0]]'
+      color_1: '[[color_1]]'
+      color_2: '[[color_2]]'
+      color_3: '[[color_3]]'
+      color_4: '[[color_4]]'
     - entity: '[[entity_weather]]'              ### 1
       attribute: forecast[[[shift_d]]].condition
     - entity: '[[entity_weather]]'              ### 2
@@ -31,7 +41,7 @@ card:
       attribute: forecast[[[shift_d]]].precipitation
       unit: 'mm'
 
-  aspectratio: '2/0.16'
+  aspectratio: '2/0.18'
   disable_card: false
   dev:
     debug: false
@@ -39,7 +49,7 @@ card:
     styles:
       card:
       toolsets:
-        filter: '[[shadow]]'
+        # filter: '[[shadow]]'
     toolsets:
       - toolset: card-forecast[0]
         position:
@@ -50,73 +60,78 @@ card:
           - type: rectex
             position:
               cx: 150
-              cy: 58
-              width: 200
+              cy: 59
+              width: 198
               height: 16
               radius:
-                top_left: 0
-                top_right: 0
-                bottom_right: 0
-                bottom_left: 0
+                top_left: 3
+                top_right: 3
+                bottom_right: 3
+                bottom_left: 3
             styles:
               rectex:
-                stroke: var(--primary-background-color)
-                fill: '[[color_on]]'
-                opacity: 0.1
-                filter: '[[shadow]]'
+                stroke-width: 1em       # width of stroke. 0 = no stroke.
+                stroke: '[[color_1]]'
+                fill: '[[color_0]]'
     ####################################################
           - type: 'circle'
             position:
               cx: 80
-              cy: 58
+              cy: 59
               radius: 6
             styles:
               circle:
-                opacity: 1
+                stroke-width: 0.5em       # width of stroke. 0 = no stroke.
+                stroke: '[[color_1]]'
                 fill: var(--primary-background-color)
+                filter: '[[shadow]]'
     ####################################################    0
           - type: 'usersvg'
             entity_index: 1
             position:
               cx: 80
-              cy: 58
+              cy: 59
               height: 11
               width: 11
             style: 'images'
             images:
-              - clear-night-night: /local/main_picture/clear-night.svg
-              - cloudy-day: /local/main_picture/cloudy-day.svg
-              - cloudy-night: /local/main_picture/cloudy-night.svg
-              - fog-day: /local/main_picture/fog-day.svg
-              - fog-night: /local/main_picture/fog-night.svg
-              - hail-day: /local/main_picture/hail-day.svg
-              - hail-night: /local/main_picture/hail-night.svg
-              - lightning-day: /local/main_picture/lightning.svg
-              - lightning-night: /local/main_picture/lightning.svg
-              - partlycloudy-day: /local/main_picture/partlycloudy-day.svg
-              - partlycloudy-night: /local/main_picture/partlycloudy-night.svg
-              - pouring-day: /local/main_picture/pouring.svg
-              - pouring-night: /local/main_picture/pouring-night.svg
-              - rainy-day: /local/main_picture/rainy-day.svg
-              - rainy-night: /local/main_picture/rainy-night.svg
-              - snowy-day: /local/main_picture/snowy-day.svg
-              - snowy-night: /local/main_picture/snowy-night.svg
-              - snowy-rainy-day: /local/main_picture/snowy-rainy-day.svg
-              - snowy-rainy-night: /local/main_picture/snowy-rainy-night.svg
-              - sunny-day: /local/main_picture/sunny-day.svg
-              - sunny-night: /local/main_picture/clear-night.svg
-              - snowy-rainy-day: /local/main_picture/snowy-rainy-day.svg
-              - snowy-rainy-night: /local/main_picture/snowy-rainy-night.svg
-              - windy-day: /local/main_picture/windy-day.svg
-              - windy-night: /local/main_picture/windy-night.svg
-              - windy-variant-day: /local/main_picture/windy-variant.svg
-              - windy-variant-night: /local/main_picture/windy-variant.svg
+              - clear-night-night: /local/main_picture/clear-night.png
+              - cloudy-day: /local/main_picture/cloudy-day.png
+              - cloudy-night: /local/main_picture/cloudy-night.png
+              - fog-day: /local/main_picture/fog-day.png
+              - fog-night: /local/main_picture/fog-night.png
+              - hail-day: /local/main_picture/hail-day.png
+              - hail-night: /local/main_picture/hail-night.png
+              - lightning-day: /local/main_picture/lightning.png
+              - lightning-night: /local/main_picture/lightning.png
+              - partlycloudy-day: /local/main_picture/partlycloudy-day.png
+              - partlycloudy-night: /local/main_picture/partlycloudy-night.png
+              - pouring-day: /local/main_picture/pouring.png
+              - pouring-night: /local/main_picture/pouring-night.png
+              - rainy-day: /local/main_picture/rainy-day.png
+              - rainy-night: /local/main_picture/rainy-night.png
+              - snowy-day: /local/main_picture/snowy-day.png
+              - snowy-night: /local/main_picture/snowy-night.png
+              - snowy-rainy-day: /local/main_picture/snowy-rainy-day.png
+              - snowy-rainy-night: /local/main_picture/snowy-rainy-night.png
+              - sunny-day: /local/main_picture/sunny-day.png
+              - sunny-night: /local/main_picture/clear-night.png
+              - snowy-rainy-day: /local/main_picture/snowy-rainy-day.png
+              - snowy-rainy-night: /local/main_picture/snowy-rainy-night.png
+              - windy-day: /local/main_picture/windy-day.png
+              - windy-night: /local/main_picture/windy-night.png
+              - windy-variant-day: /local/main_picture/windy-variant.png
+              - windy-variant-night: /local/main_picture/windy-variant.png
             animations:
               - state: '[[[ return (state); ]]]'
+                # image: >
+                #   [[[
+                #     var temp = 122 
+                #     if ((states["sun.sun"].state == 'below_horizon') & (temp > 20 )) return (state + '-night');
+                #     return (state + '-day');
+                #   ]]]
                 image: >
                   [[[
-                    var temp = 122 
-                    if ((states["sun.sun"].state == 'below_horizon') & (temp > 20 )) return (state + '-night');
                     return (state + '-day');
                   ]]]
 
@@ -124,18 +139,38 @@ card:
           - type: state
             position:
               cx: 90
-              cy: 62
+              cy: 63
             entity_index: 1
+            derived_entity:
+              state: |
+                [[[
+                  if (state == 'cloudy') return('Облачно');
+                  if (state == 'clear-night') return('Ясная ночь');
+                  if (state == 'fog') return('Туман');
+                  if (state == 'hail') return('Град');
+                  if (state == 'lightning') return('Молния');
+                  if (state == 'lightning-rainy') return('Молния - дождь');
+                  if (state == 'partlycloudy') return('Переменная облачность');
+                  if (state == 'pouring') return('Льет как из ведра');
+                  if (state == 'rainy') return('Дождливый');
+                  if (state == 'snowy') return('Снежный');
+                  if (state == 'snowy-rainy') return('Снежно-дождливый');
+                  if (state == 'sunny') return('Солнечно');
+                  if (state == 'windy') return('Ветрено');
+                  if (state == 'windy-variant') return('Ветреный вариант');
+                  if (state == 'exceptional') return('Исключительный');
+                ]]]
             styles:
               state:
                 font-size: 5em
                 font-weight: 500
                 text-anchor: start
+
     ####################################################    1
           - type: state
             position:
-              cx: 52
-              cy: 54.5
+              cx: 53
+              cy: 55.5
             entity_index: 2
             derived_entity:
               state: |
@@ -152,8 +187,8 @@ card:
     ####################################################    1
           - type: state
             position:
-              cx: 52
-              cy: 61.5
+              cx: 53
+              cy: 62.5
             entity_index: 2
             derived_entity:
               state: |
@@ -172,18 +207,20 @@ card:
             id: 0
             position:
               cx: 218
-              cy: 58
+              cy: 59
               radius: 6
             styles:
               circle:
-                opacity: 1
+                stroke-width: 0.5em       # width of stroke. 0 = no stroke.
+                stroke: '[[color_1]]'
                 fill: var(--primary-background-color)
+                filter: '[[shadow]]'
     ####################################################    2
           - type: 'usersvg'           
             entity_index: 3
             position:                
                 cx: 218     
-                cy: 58      
+                cy: 59      
                 height: 11
                 width: 11
             style: 'images'
@@ -225,11 +262,14 @@ card:
                 - state: '360'
                   operator: <=
                   image: wind_bearing_0
+            # styles:
+            #   usersvg:
+            #     filter: '[[shadow]]'
     ####################################################    2
           - type: state
             position:
               cx: 226
-              cy: 61.5
+              cy: 62.5
             entity_index: 3
             locale_tag: 'ui.card.weather.cardinal_direction.'
             derived_entity:
@@ -249,7 +289,7 @@ card:
           - type: line      # -30
             position:
               cx: 101
-              cy: 54.5
+              cy: 55.5
               length: 1
               orientation: vertical
             styles:
@@ -261,7 +301,7 @@ card:
           - type: line      # -20
             position:
               cx: 112
-              cy: 54.5
+              cy: 55.5
               length: 1
               orientation: vertical
             styles:
@@ -273,7 +313,7 @@ card:
           - type: line      # -10
             position:
               cx: 123
-              cy: 54.5
+              cy: 55.5
               length: 1
               orientation: vertical
             styles:
@@ -285,7 +325,7 @@ card:
           - type: line      # 0
             position:
               cx: 134
-              cy: 54.5
+              cy: 55.5
               length: 1
               orientation: vertical
             styles:
@@ -297,7 +337,7 @@ card:
           - type: line      # 10
             position:
               cx: 145
-              cy: 54.5
+              cy: 55.5
               length: 1
               orientation: vertical
             styles:
@@ -309,7 +349,7 @@ card:
           - type: line      # 20
             position:
               cx: 156
-              cy: 54.5
+              cy: 55.5
               length: 1
               orientation: vertical
             styles:
@@ -321,7 +361,7 @@ card:
           - type: line      # 30
             position:
               cx: 167
-              cy: 54.5
+              cy: 55.5
               length: 1
               orientation: vertical
             styles:
@@ -333,7 +373,7 @@ card:
           - type: 'text'              
             position:                 
                 cx: 100                
-                cy: 54.5               
+                cy: 55.5               
             text: '-30'
             styles:
                 text:
@@ -345,7 +385,7 @@ card:
           - type: 'text'              
             position:                 
                 cx: 111                
-                cy: 54.5               
+                cy: 55.5               
             text: '-20'
             styles:
                 text:
@@ -357,7 +397,7 @@ card:
           - type: 'text'              
             position:                 
                 cx: 122                
-                cy: 54.5               
+                cy: 55.5               
             text: '-10'
             styles:
                 text:
@@ -369,7 +409,7 @@ card:
           - type: 'text'              
             position:                 
                 cx: 133             
-                cy: 54.5               
+                cy: 55.5               
             text: '0'
             styles:
                 text:
@@ -381,7 +421,7 @@ card:
           - type: 'text'              
             position:                 
                 cx: 144                
-                cy: 54.5               
+                cy: 55.5               
             text: '+10'
             styles:
                 text:
@@ -393,7 +433,7 @@ card:
           - type: 'text'              
             position:                 
                 cx: 155                
-                cy: 54.5               
+                cy: 55.5               
             text: '+20'
             styles:
                 text:
@@ -405,7 +445,7 @@ card:
           - type: 'text'              
             position:                 
                 cx: 166               
-                cy: 54.5               
+                cy: 55.5               
             text: '+30'
             styles:
                 text:
@@ -418,7 +458,7 @@ card:
             position:
               orientation: 'horizontal'
               cx: 134
-              cy: 54.5
+              cy: 55.5
               capture:
                 width: 1
                 height: 1
@@ -481,7 +521,7 @@ card:
             position:
               orientation: 'horizontal'
               cx: 134
-              cy: 54.5
+              cy: 55.5
               capture:
                 width: 1
                 height: 1
@@ -543,7 +583,7 @@ card:
           - type: state
             position:
               cx: 204
-              cy: 54.5
+              cy: 55.5
             entity_index: 4
             derived_entity:
               input : '[[[ return state ]]]'
@@ -563,7 +603,7 @@ card:
           - type: icon
             position:
               cx: 208
-              cy: 54.5
+              cy: 55.5
               icon_size: 6
             entity_index: 4
             styles:
@@ -575,7 +615,7 @@ card:
           - type: state
             position:
               cx: 204
-              cy: 62
+              cy: 62.5
             entity_index: 0
             derived_entity:
               input : '[[[ return state ]]]'
@@ -595,7 +635,7 @@ card:
           - type: icon
             position:
               cx: 208
-              cy: 62
+              cy: 63
               icon_size: 6
             entity_index: 0
             styles:
@@ -607,7 +647,7 @@ card:
           - type: state
             position:
               cx: 226
-              cy: 54.5
+              cy: 55.5
             entity_index: 5
             styles:
               state:
@@ -618,7 +658,7 @@ card:
           - type: state
             position:
               cx: 178
-              cy: 62
+              cy: 62.5
             entity_index: 6
             styles:
               state:
@@ -629,7 +669,7 @@ card:
           - type: rectex
             position:
               cx: 150
-              cy: 58
+              cy: 59
               width: 200
               height: 16
               radius:

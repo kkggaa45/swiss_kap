@@ -1,0 +1,16 @@
+### протечка_ванная_ванная
+
+type: custom:decluttering-card
+template: apple_sensor_script
+variables:
+  - entity_sensor: binary_sensor.lumi_lumi_sensor_wleak_aq1_moisture_3               
+  - entity_battery: sensor.lumi_lumi_sensor_wleak_aq1_battery_3           
+  - name_sensor: Ванная
+  - picture_on: протечка_да.png
+  - picture_off: протечка_нет.png
+  - color_on: '#f2c9c9'                           
+  - text_on: 'Утечка'                           
+  - text_off: 'Сухо'    
+  - str_1: 'Под'
+  - str_2: 'ванной'
+  - run_script: 'script.script_help_vanna_protechka'

@@ -1,0 +1,249 @@
+default:
+  - run_script: 'script.none'
+  - color_on: var(--primary-background-color)
+
+card:
+  type: 'custom:swiss-army-knife-card'
+
+  entities: 
+    - entity: '[[entity_cover]]'
+      attribute: current_position
+      name: '[[name_cover]]'
+      color_on: '[[color_on]]'
+
+    - entity: '[[entity_cover]]'
+      secondary_info: last_updated
+      format: relative
+
+  aspectratio: 1/1
+  dev:
+    debug: false
+    ts: true
+  
+  layout:
+    styles:
+      toolsets:
+        filter: url(#nm-1)
+
+    toolsets:
+      - toolset: square-sensor
+        position:
+          cx: 50
+          cy: 50
+          scale: 1
+        tools:
+    ####################################################
+    # Квадрат со скругленным углом
+          - type: rectex
+            entity_index: 0
+            position:
+              cx: 50
+              cy: 50
+              width: 90
+              height: 90
+              radius:
+                top_left: 10
+                top_right: 0
+                bottom_right: 10
+                bottom_left: 0
+            styles:
+                rectex:
+                    stroke: var(--primary-background-color)
+                    fill: '[[color_on]]'
+            user_actions:
+                tap_action:
+                  haptic: success
+                  actions:
+                    - action: call-service
+                      service: '[[run_script]]'
+
+    ####################################################
+    # Картинка 
+          - type: 'usersvg'           
+            entity_index: 0 
+            position:                
+                cx: 35      
+                cy: 37         
+                height: 56    
+                width: 56  
+            style: 'images'
+            images:                 
+                - default: /local/main_picture/штора-0.png
+
+                - cover_0: /local/main_picture/штора-0.png
+                - cover_1: /local/main_picture/штора-1.png
+                - cover_2: /local/main_picture/штора-2.png
+                - cover_3: /local/main_picture/штора-3.png
+                - cover_4: /local/main_picture/штора-4.png
+                - cover_5: /local/main_picture/штора-5.png
+                - cover_6: /local/main_picture/штора-6.png
+            animations:
+                - state: '10'
+                  operator: <=
+                  image: cover_6
+                - state: '27'
+                  operator: <=
+                  image: cover_5
+                - state: '44'
+                  operator: <=
+                  image: cover_4
+                - state: '61'
+                  operator: <=
+                  image: cover_3
+                - state: '78'
+                  operator: <=
+                  image: cover_2
+                - state: '90'
+                  operator: <=
+                  image: cover_1
+                - state: '99'
+                  operator: <=
+                  image: cover_0
+            styles:
+                usersvg:
+                  stroke-width: 5em
+
+            user_actions:
+                tap_action:
+                  haptic: success
+                  actions:
+                    - action: call-service
+                      service: '[[run_script]]'
+    ####################################################
+    # Время от последнего сняти данных
+          - type: state
+            position:
+              cx: 9
+              cy: 88
+            entity_index: 1
+            styles:
+              state:
+                text-anchor: start
+                font-size: 7.5em
+                font-weight: 700
+                opacity: 0.5
+                # fill: var(--md-fg-color)
+              uom: 
+                fill: var(--primary-background-color)
+            user_actions:
+                tap_action:
+                  haptic: success
+                  actions:
+                    - action: call-service
+                      service: '[[run_script]]'
+
+    ####################################################
+    # имя сенсора
+          - type: name
+            position:
+              cx: 10
+              cy: 72
+            entity_index: 0
+            styles:
+              name:
+                text-anchor: start
+                font-size: 9em
+                font-weight: 700
+            user_actions:
+                tap_action:
+                  haptic: success
+                  actions:
+                    - action: call-service
+                      service: '[[run_script]]'
+                      
+    ####################################################
+    # разделтельные линии
+          - type: 'line'             
+            position:          
+                orientation: 'horizontal'
+                cx: 50               
+                cy: 80           
+                length: 80      
+          - type: 'line'             
+            position:          
+                orientation: 'horizontal'
+                cx: 50               
+                cy: 82           
+                length: 80      
+
+    ####################################################
+    # слайдер
+          - type: slider
+            position:
+              orientation: 'vertical'
+              cx: 83
+              cy: 37
+              capture:
+                width: 20
+                height: 54
+              track:
+                width: 6
+                height: 54
+                radius: 1
+              thumb:
+                width: 14
+                height: 6
+                radius: 1
+              label:
+                placement: position
+                cx: 75
+                cy: 14
+            entity_index: 0
+            derived_entity:
+              input : '[[[ return state ]]]'
+              state: >
+                [[[
+                  if (typeof(entity) === 'undefined') return;
+                  if (typeof(state) === 'undefined') return;
+                  
+                  var bri = Math.round(state / 1);
+                  return (bri ? bri : '0');
+                ]]]
+              unit: >
+                [[[
+                  if (typeof(state) === 'undefined') return undefined;
+                  return '%';
+                ]]]
+            user_actions:
+              drag_action:
+                update_interval: 200       
+                haptic: selection
+                actions:
+                  - action: call-service
+                    service: cover.set_cover_position
+                    parameter: position
+              tap_action:
+                haptic: selection
+                actions:
+                  - action: call-service
+                    service: cover.set_cover_position
+                    parameter: position
+            scale:
+              min: 0
+              max: 100
+              step: 1
+              steps: '[1,2,5,6,7,8,9,20]'
+              stepsnew:
+                - stop: 0
+                  step: 1
+                - stop: 10
+                  step: 5
+            styles:
+              label:
+                text-anchor: end
+                font-size: 9em
+                font-weight: 600
+              track:
+                # fill: red
+                filter: url(#is-1b)
+                fill: url(#sak-light-brightness-gradient)
+                fill-opacity: 1
+                stroke-width: 0.1em
+                stroke: white
+              thumb:
+                stroke-width: 1.2em
+                stroke: var(--primary-background-color)
+                stroke-opacity: 1
+                fill: var(--primary-text-color)
+                fill-opacity: 0.8
+

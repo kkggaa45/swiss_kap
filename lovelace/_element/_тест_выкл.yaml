@@ -1,0 +1,20 @@
+type: custom:decluttering-card
+template: new_switch_toggle
+variables:
+  - entity_switch: input_boolean.apple_4           
+  - entity_tip: input_boolean
+#   - entity_switch: switch.svet_v_spalne             
+#   - entity_tip: switch
+#   - entity_switch: light.tz3000_qewo8dlz_ts0013_light_3           
+#   - entity_tip: light
+
+  - name_switch: Вы уверены?
+  - picture_on: кран_с_водой_холод.png
+  - picture_off: кран_без_воды_холод.png
+  - color_on: '#18EDFF'                           
+  - color_stroke_on: blue
+  - text_on: 'Открыт'                           
+  - text_off: 'Закрыт'    
+  - str_1: 'Кран с'
+  - str_2: 'холодной водой'
+

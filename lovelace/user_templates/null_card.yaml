@@ -1,0 +1,48 @@
+default:
+  - run_script: 'script.none'
+  - color_0: var(--color_0)
+  - color_1: var(--color_1)
+  - color_2: var(--color_2)
+  - color_3: var(--color_3)
+  - color_4: var(--color_4)
+
+card:
+  type: 'custom:swiss-army-knife-card'
+  aspectratio: '2/0.5'
+  disable_card: false
+  dev:
+    debug: false
+  layout:
+    styles:
+      card:
+      toolsets:
+    toolsets:
+      - toolset: card-title
+        position:
+          cx: 0
+          cy: 0
+        tools:
+    ####################################################
+          - type: rectex
+            position:
+              cx: 150
+              cy: 75
+              width: 200
+              height: 50
+              radius:
+                top_left: 0
+                top_right: 0
+                bottom_right: 0
+                bottom_left: 0
+            styles:
+              rectex:
+                stroke: var(--color_0)
+               # stroke: var(--primary-background-color)
+                opacity: 0
+            user_actions:
+                tap_action:
+                  haptic: success
+                  actions:
+                    - action: call-service
+                      service: '[[run_script]]'
+    ####################################################

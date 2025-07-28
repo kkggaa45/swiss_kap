@@ -1,0 +1,19 @@
+type: custom:decluttering-card
+template: new_switch_toggle
+variables:
+#   - entity_switch: input_boolean.apple_5           
+#   - entity_tip: input_boolean
+#   - entity_switch: switch.svet_v_spalne             
+#   - entity_tip: switch
+  - entity_switch: input_boolean.danalock          
+  - entity_tip: input_boolean
+
+  - name_switch: Вы уверены?
+  - picture_on: замок_откр.png
+  - picture_off: замок_закр.png
+  - color_on: '#f2c9c9'                           
+  - color_stroke_on: red
+  - text_on: 'Открыт'                           
+  - text_off: 'Закрыт'    
+  - str_1: 'Замок'
+  - str_2: 'входной двери'

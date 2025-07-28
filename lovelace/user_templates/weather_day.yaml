@@ -1,0 +1,2854 @@
+default:
+  - run_script: 'script.none'
+  - shadow: url(#nm-1)
+  - color_0: '#E2E2E2'      ### Фон     
+  - color_1: '#757575'      ### Рамка   
+  - color_2: '#363636'      ### Текст   
+  - color_3: '#B1B1B1'      ### Заливка графика  
+  - color_4: '#757575'      ### Линия графика
+  #- color_0: var(--color_0)
+  #- color_1: var(--color_1)
+  #- color_2: var(--color_2)
+  #- color_3: var(--color_3)
+  #- color_4: var(--color_1)     # линия графика
+#   - shadow: url(#filter)
+
+card:
+  type: 'custom:swiss-army-knife-card'
+  entities:
+    - entity: input_boolean.apple_1
+    - entity: sensor.forecast_home_hourly
+      attribute: forecast[1].datetime
+    - entity: sensor.forecast_home_hourly
+      attribute: forecast[1].condition
+    - entity: sensor.forecast_home_hourly
+      attribute: forecast[1].temperature
+      decimals: 1
+      unit: '°C'
+      icon: mdi:thermometer
+    - entity: sensor.forecast_home_hourly
+      attribute: forecast[1].humidity
+      decimals: 0
+      unit: '%'
+      icon: mdi:water-percent
+    - entity: sensor.forecast_home_hourly
+      attribute: forecast[1].wind_speed
+      decimals: 1
+      unit: 'м/с'
+      icon: mdi:weather-windy
+    - entity: sensor.forecast_home_hourly
+      attribute: forecast[1].wind_bearing
+    - entity: sensor.forecast_home_hourly
+      attribute: forecast[1].precipitation
+      decimals: 1
+      unit: 'мм'
+      icon: mdi:weather-rainy
+      #entity_indexes 8-14
+    - entity: sensor.forecast_home_hourly
+      attribute: forecast[2].datetime
+    - entity: sensor.forecast_home_hourly
+      attribute: forecast[2].condition
+    - entity: sensor.forecast_home_hourly
+      attribute: forecast[2].temperature
+      decimals: 1
+      unit: '°C'
+      icon: mdi:thermometer
+    - entity: sensor.forecast_home_hourly
+      attribute: forecast[2].humidity
+      decimals: 0
+      unit: '%'
+      icon: mdi:water-percent
+    - entity: sensor.forecast_home_hourly
+      attribute: forecast[2].wind_speed
+      decimals: 1
+      unit: 'м/с'
+      icon: mdi:weather-windy
+    - entity: sensor.forecast_home_hourly
+      attribute: forecast[2].wind_bearing
+    - entity: sensor.forecast_home_hourly
+      attribute: forecast[2].precipitation
+      decimals: 1
+      unit: 'мм'
+      icon: mdi:weather-rainy
+
+      #entity_indexes 25-31
+    - entity: sensor.forecast_home_hourly
+      attribute: forecast[3].datetime
+    - entity: sensor.forecast_home_hourly
+      attribute: forecast[3].condition
+    - entity: sensor.forecast_home_hourly
+      attribute: forecast[3].temperature
+      decimals: 1
+      unit: '°C'
+      icon: mdi:thermometer
+    - entity: sensor.forecast_home_hourly
+      attribute: forecast[3].humidity
+      decimals: 0
+      unit: '%'
+      icon: mdi:water-percent
+    - entity: sensor.forecast_home_hourly
+      attribute: forecast[3].wind_speed
+      decimals: 1
+      unit: 'м/с'
+      icon: mdi:weather-windy
+    - entity: sensor.forecast_home_hourly
+      attribute: forecast[3].wind_bearing
+    - entity: sensor.forecast_home_hourly
+      attribute: forecast[3].precipitation
+      decimals: 1
+      unit: 'мм'
+      icon: mdi:weather-rainy
+
+      #entity_indexes 32-38
+    - entity: sensor.forecast_home_hourly
+      attribute: forecast[4].datetime
+    - entity: sensor.forecast_home_hourly
+      attribute: forecast[4].condition
+    - entity: sensor.forecast_home_hourly
+      attribute: forecast[4].temperature
+      decimals: 1
+      unit: '°C'
+      icon: mdi:thermometer
+    - entity: sensor.forecast_home_hourly
+      attribute: forecast[4].humidity
+      decimals: 0
+      unit: '%'
+      icon: mdi:water-percent
+    - entity: sensor.forecast_home_hourly
+      attribute: forecast[4].wind_speed
+      decimals: 1
+      unit: 'м/с'
+      icon: mdi:weather-windy
+    - entity: sensor.forecast_home_hourly
+      attribute: forecast[4].wind_bearing
+    - entity: sensor.forecast_home_hourly
+      attribute: forecast[4].precipitation
+      decimals: 1
+      unit: 'мм'
+      icon: mdi:weather-rainy
+
+      #entity_indexes 39-45
+    - entity: sensor.forecast_home_hourly
+      attribute: forecast[5].datetime       # 39
+    - entity: sensor.forecast_home_hourly
+      attribute: forecast[5].condition      # 40
+    - entity: sensor.forecast_home_hourly
+      attribute: forecast[5].temperature    # 41
+      decimals: 1
+      unit: '°C'
+      icon: mdi:thermometer
+    - entity: sensor.forecast_home_hourly
+      attribute: forecast[5].humidity        # 42
+      decimals: 0
+      unit: '%'
+      icon: mdi:water-percent
+    - entity: sensor.forecast_home_hourly
+      attribute: forecast[5].wind_speed     # 43
+      decimals: 1
+      unit: 'м/с'
+      icon: mdi:weather-windy
+    - entity: sensor.forecast_home_hourly
+      attribute: forecast[5].wind_bearing   # 44
+    - entity: sensor.forecast_home_hourly
+      attribute: forecast[5].precipitation  # 45
+      decimals: 1
+      unit: 'мм'
+      icon: mdi:weather-rainy
+
+      #entity_indexes 46-53
+    - entity: sensor.forecast_home_hourly
+      attribute: forecast[6].datetime       # 39
+    - entity: sensor.forecast_home_hourly
+      attribute: forecast[6].condition      # 40
+    - entity: sensor.forecast_home_hourly
+      attribute: forecast[6].temperature    # 41
+      decimals: 1
+      unit: '°C'
+      icon: mdi:thermometer
+    - entity: sensor.forecast_home_hourly
+      attribute: forecast[6].humidity        # 42
+      decimals: 0
+      unit: '%'
+      icon: mdi:water-percent
+    - entity: sensor.forecast_home_hourly
+      attribute: forecast[6].wind_speed     # 43
+      decimals: 1
+      unit: 'м/с'
+      icon: mdi:weather-windy
+    - entity: sensor.forecast_home_hourly
+      attribute: forecast[6].wind_bearing   # 44
+    - entity: sensor.forecast_home_hourly
+      attribute: forecast[6].precipitation  # 45
+      decimals: 1
+      unit: 'мм'
+      icon: mdi:weather-rainy
+
+      #entity_indexes 54-61
+    - entity: sensor.forecast_home_hourly
+      attribute: forecast[7].datetime       # 39
+    - entity: sensor.forecast_home_hourly
+      attribute: forecast[7].condition      # 40
+    - entity: sensor.forecast_home_hourly
+      attribute: forecast[7].temperature    # 41
+      decimals: 1
+      unit: '°C'
+      icon: mdi:thermometer
+    - entity: sensor.forecast_home_hourly
+      attribute: forecast[7].humidity        # 42
+      decimals: 0
+      unit: '%'
+      icon: mdi:water-percent
+    - entity: sensor.forecast_home_hourly
+      attribute: forecast[7].wind_speed     # 43
+      decimals: 1
+      unit: 'м/с'
+      icon: mdi:weather-windy
+    - entity: sensor.forecast_home_hourly
+      attribute: forecast[7].wind_bearing   # 44
+    - entity: sensor.forecast_home_hourly
+      attribute: forecast[7].precipitation  # 45
+      decimals: 1
+      unit: 'мм'
+      icon: mdi:weather-rainy
+
+      #entity_indexes 62-69
+    - entity: sensor.forecast_home_hourly
+      attribute: forecast[8].datetime       # 39
+    - entity: sensor.forecast_home_hourly
+      attribute: forecast[8].condition      # 40
+    - entity: sensor.forecast_home_hourly
+      attribute: forecast[8].temperature    # 41
+      decimals: 1
+      unit: '°C'
+      icon: mdi:thermometer
+    - entity: sensor.forecast_home_hourly
+      attribute: forecast[8].humidity        # 42
+      decimals: 0
+      unit: '%'
+      icon: mdi:water-percent
+    - entity: sensor.forecast_home_hourly
+      attribute: forecast[8].wind_speed     # 43
+      decimals: 1
+      unit: 'м/с'
+      icon: mdi:weather-windy
+    - entity: sensor.forecast_home_hourly
+      attribute: forecast[8].wind_bearing   # 44
+    - entity: sensor.forecast_home_hourly
+      attribute: forecast[8].precipitation  # 45
+      decimals: 1
+      unit: 'мм'
+      icon: mdi:weather-rainy
+
+
+  #aspectratio: '2/1.27'		# 5
+  aspectratio: '3.17/1.27'		# 8
+  #aspectratio: '2.38/1.27'		# 6
+  disable_card: false
+  dev:
+    debug: false
+  layout:
+    toolsets:
+
+###################################################################### -0
+      - toolset: weather-forecast-0
+        position:
+          cx: 22
+          cy: 49      
+        tools:
+         ####################################################
+          # Day
+          - type: state
+            id: 3
+            position:
+              cx: 50
+              cy: 8  
+            entity_index: 1
+            derived_entity:
+              state: |
+                [[[
+                  if (typeof(entity) === 'undefined') return('?');
+                  return (new Date(state).toLocaleTimeString('ru-RU',{ hour: '2-digit', minute: '2-digit' }));
+                ]]]
+            styles:
+              state:
+                font-size: 11em
+                font-weight: 800
+                text-anchor: middle
+                text-transform: capitalize
+         ####################################################
+          - type: rectex
+            position:
+              cx: 50
+              cy: 69
+              height: 109
+              width: 35
+              radius:
+                all: 1
+            styles:
+              rectex:
+                stroke-width: 0.75em       # width of stroke. 0 = no stroke.
+                stroke: '[[color_1]]'
+                fill: '[[color_0]]'
+         ####################################################
+          - type: circle
+            position:
+              cx: 50
+              cy: 30
+              radius: 12.5
+            styles:
+              circle:
+                stroke-width: 0.75em       # width of stroke. 0 = no stroke.
+                stroke: '[[color_1]]'
+                fill: var(--primary-background-color)
+         ####################################################
+          - type: circle
+            position:
+              cx: 50
+              cy: 100
+              radius: 12.5
+            styles:
+              circle:
+                stroke-width: 0.75em       # width of stroke. 0 = no stroke.
+                stroke: '[[color_1]]'
+                fill: var(--primary-background-color)
+         ####################################################
+          - type: icon
+            position:
+              cx: 36
+              cy: 47
+              icon_size: 5
+            entity_index: 3
+            styles:
+              icon:
+                fill: gray
+                opacity: 1
+         ####################################################
+          - type: icon
+            position:
+              cx: 36
+              cy: 80
+              icon_size: 5
+            entity_index: 5
+            styles:
+              icon:
+                fill: gray
+                opacity: 1
+         ####################################################
+          - type: icon
+            position:
+              cx: 36
+              cy: 68
+              icon_size: 5
+            entity_index: 7
+            styles:
+              icon:
+                fill: gray
+                opacity: 1
+         ####################################################
+          - type: icon
+            position:
+              cx: 36
+              cy: 56
+              icon_size: 5
+            entity_index: 4
+            styles:
+              icon:
+                fill: gray
+                opacity: 1
+         ####################################################
+          - type: 'usersvg'
+            id: 10
+            entity_index: 2
+            position:
+              cx: 50
+              cy: 30
+              height: 23
+              width: 23
+            style: 'images'
+            images:
+              - clear-night-night: /local/main_picture/clear-night.png
+              - cloudy-day: /local/main_picture/cloudy-day.png
+              - cloudy-night: /local/main_picture/cloudy-night.png
+              - fog-day: /local/main_picture/fog-day.png
+              - fog-night: /local/main_picture/fog-night.png
+              - hail-day: /local/main_picture/hail-day.png
+              - hail-night: /local/main_picture/hail-night.png
+              - lightning-day: /local/main_picture/lightning.png
+              - lightning-night: /local/main_picture/lightning.png
+              - partlycloudy-day: /local/main_picture/partlycloudy-day.png
+              - partlycloudy-night: /local/main_picture/partlycloudy-night.png
+              - pouring-day: /local/main_picture/pouring.png
+              - pouring-night: /local/main_picture/pouring-night.png
+              - rainy-day: /local/main_picture/rainy-day.png
+              - rainy-night: /local/main_picture/rainy-night.png
+              - snowy-day: /local/main_picture/snowy-day.png
+              - snowy-night: /local/main_picture/snowy-night.png
+              - snowy-rainy-day: /local/main_picture/snowy-rainy-day.png
+              - snowy-rainy-night: /local/main_picture/snowy-rainy-night.png
+              - sunny-day: /local/main_picture/sunny-day.png
+              - sunny-night: /local/main_picture/clear-night.png
+              - snowy-rainy-day: /local/main_picture/snowy-rainy-day.png
+              - snowy-rainy-night: /local/main_picture/snowy-rainy-night.png
+              - windy-day: /local/main_picture/windy-day.png
+              - windy-night: /local/main_picture/windy-night.png
+              - windy-variant-day: /local/main_picture/windy-variant.png
+              - windy-variant-night: /local/main_picture/windy-variant.png
+            animations:
+              - state: '[[[ return (state); ]]]'
+                image: >
+                  [[[
+                    if (states["sun.sun"].state == 'below_horizon') return (state + '-night');
+                    return (state + '-day');
+                  ]]]
+         ####################################################
+          # temperature
+          - type: state
+            id: 3
+            position:
+              cx: 66
+              cy: 48
+            entity_index: 3
+            derived_entity:
+              state:  |
+                [[[
+                  var temp = entity.attributes.forecast[1].temperature;
+                  return temp;
+                ]]]
+            styles:
+              state:
+                font-size: 9.5em
+                font-weight: 700
+                text-anchor: end
+                opacity: 0.9
+         ####################################################
+          # templow
+          - type: state
+            id: 3
+            position:
+              cx: 65
+              cy: 57
+            entity_index: 4
+            derived_entity:
+              state:  |
+                [[[
+                  var temp = entity.attributes.forecast[1].humidity;
+                  return temp;
+                ]]]
+            styles:
+              state:
+                font-size: 9.5em
+                font-weight: 600
+                text-anchor: end
+                opacity: 0.9
+         ####################################################
+          - type: line
+            position:
+              cx: 50
+              cy: 63
+              length: 30
+              orientation: horizontal
+            styles:
+              line:
+                stroke: '[[color_1]]'
+                stroke-opacity: 1
+                stroke-width: 3
+         ####################################################
+          - type: line
+            position:
+              cx: 50
+              cy: 75
+              length: 30
+              orientation: horizontal
+            styles:
+              line:
+                stroke: '[[color_1]]'
+                stroke-opacity: 1
+                stroke-width: 3
+         ####################################################
+          # wind_speed - скорость ветра
+          - type: state
+            id: 3
+            position:
+              cx: 66
+              cy: 81
+            entity_index: 5
+            styles:
+              state:
+                font-size: 9.5em
+                font-weight: 600
+                text-anchor: end
+                opacity: 0.9
+         ####################################################
+          - type: 'usersvg'           
+            entity_index: 6
+            position:                
+                cx: 50      
+                cy: 100        
+                height: 23  
+                width: 23 
+            style: 'images'
+            images:                 
+                - default: /local/main_picture/н1.png
+
+                - wind_bearing_0: /local/main_picture/н1-ю.png
+                - wind_bearing_1: /local/main_picture/н1-юз.png
+                - wind_bearing_2: /local/main_picture/н1-з.png
+                - wind_bearing_3: /local/main_picture/н1-сз.png
+                - wind_bearing_4: /local/main_picture/н1-с.png
+                - wind_bearing_5: /local/main_picture/н1-св.png
+                - wind_bearing_6: /local/main_picture/н1-в.png
+                - wind_bearing_7: /local/main_picture/н1-юв.png
+            animations:
+                - state: '26'
+                  operator: <=
+                  image: wind_bearing_0
+                - state: '68'
+                  operator: <=
+                  image: wind_bearing_1
+                - state: '113'
+                  operator: <=
+                  image: wind_bearing_2
+                - state: '158'
+                  operator: <=
+                  image: wind_bearing_3
+                - state: '203'
+                  operator: <=
+                  image: wind_bearing_4
+                - state: '248'
+                  operator: <=
+                  image: wind_bearing_5
+                - state: '293'
+                  operator: <=
+                  image: wind_bearing_6
+                - state: '338'
+                  operator: <=
+                  image: wind_bearing_7
+                - state: '360'
+                  operator: <=
+                  image: wind_bearing_0
+            styles:
+                usersvg:
+                  stroke-width: 5em
+         ####################################################
+          # wind_bearing - направление ветра
+          - type: state
+            id: 3
+            position:
+              cx: 50
+              cy: 118
+            entity_index: 6
+            locale_tag: 'ui.card.weather.cardinal_direction.'
+            derived_entity:
+              state: |
+                [[[
+                  //const DIRECTION = ["n", "nne", "ne", "ene", "e", "ese", "se", "sse", "s", "ssw", "sw", "wsw", "w", "wnw", "nw", "nnw", ];
+                  const DIRECTION = ["N", "NNE", "NE", "ENE", "E", "ESE", "SE", "SSE", "S", "SSW", "SW", "WSW", "W", "WNW", "NW", "NNW", ];
+                  const dir = Math.floor((state / 22.5) + .5);
+                  return DIRECTION[(dir % 16)];
+                ]]]
+            styles:
+              state:
+                font-size: 7em
+                font-weight: 600
+                text-anchor: middle
+                opacity: 0.9
+         ####################################################
+          # precipitation - осадки в мм
+          - type: state
+            id: 3
+            position:
+              cx: 66
+              cy: 69
+            entity_index: 7
+            derived_entity:
+              state: >
+                [[[
+                  if (typeof(state) === 'undefined') return('0');
+                  return (state);
+                ]]]
+            styles:
+              state:
+                font-size: 9.5em
+                font-weight: 600
+                text-anchor: end
+                opacity: 0.9
+         ####################################################
+###################################################################### -1
+#entity_indexes 8-15
+###################################################################### -1
+      - toolset: weather-forecast-1
+        position:
+          cx: 61
+          cy: 49   
+        tools:
+         ####################################################
+          # Day
+          - type: state
+            id: 3
+            position:
+              cx: 50
+              cy: 8  
+            entity_index: 8
+            derived_entity:
+              state: >
+                [[[
+                  if (typeof(entity) === 'undefined') return('?');
+                  return (new Date(state).toLocaleTimeString('ru-RU',{ hour: '2-digit', minute: '2-digit' }));
+                ]]]
+            styles:
+              state:
+                font-size: 11em
+                font-weight: 800
+                text-anchor: middle
+                text-transform: capitalize
+         ####################################################
+          - type: rectex
+            position:
+              cx: 50
+              cy: 69
+              height: 109
+              width: 35
+              radius:
+                all: 1
+            styles:
+              rectex:
+                stroke-width: 0.75em       # width of stroke. 0 = no stroke.
+                stroke: '[[color_1]]'
+                fill: '[[color_0]]'
+         ####################################################
+          - type: circle
+            position:
+              cx: 50
+              cy: 30
+              radius: 12.5
+            styles:
+              circle:
+                stroke-width: 0.75em       # width of stroke. 0 = no stroke.
+                stroke: '[[color_1]]'
+                fill: var(--primary-background-color)
+         ####################################################
+          - type: circle
+            position:
+              cx: 50
+              cy: 100
+              radius: 12.5
+            styles:
+              circle:
+                stroke-width: 0.75em       # width of stroke. 0 = no stroke.
+                stroke: '[[color_1]]'
+                fill: var(--primary-background-color)
+         ####################################################
+          - type: icon
+            position:
+              cx: 36
+              cy: 47
+              icon_size: 5
+            entity_index: 10
+            styles:
+              icon:
+                fill: gray
+                opacity: 1
+         ####################################################
+          - type: icon
+            position:
+              cx: 36
+              cy: 80
+              icon_size: 5
+            entity_index: 12
+            styles:
+              icon:
+                fill: gray
+                opacity: 1
+         ####################################################
+          - type: icon
+            position:
+              cx: 36
+              cy: 68
+              icon_size: 5
+            entity_index: 14
+            styles:
+              icon:
+                fill: gray
+                opacity: 1
+         ####################################################
+          - type: icon
+            position:
+              cx: 36
+              cy: 56
+              icon_size: 5
+            entity_index: 11
+            styles:
+              icon:
+                fill: gray
+                opacity: 1
+         ####################################################
+          - type: 'usersvg'
+            id: 10
+            entity_index: 9
+            position:
+              cx: 50
+              cy: 30
+              height: 23
+              width: 23
+            style: 'images'
+            images:
+              - clear-night-night: /local/main_picture/clear-night.png
+              - cloudy-day: /local/main_picture/cloudy-day.png
+              - cloudy-night: /local/main_picture/cloudy-night.png
+              - fog-day: /local/main_picture/fog-day.png
+              - fog-night: /local/main_picture/fog-night.png
+              - hail-day: /local/main_picture/hail-day.png
+              - hail-night: /local/main_picture/hail-night.png
+              - lightning-day: /local/main_picture/lightning.png
+              - lightning-night: /local/main_picture/lightning.png
+              - partlycloudy-day: /local/main_picture/partlycloudy-day.png
+              - partlycloudy-night: /local/main_picture/partlycloudy-night.png
+              - pouring-day: /local/main_picture/pouring.png
+              - pouring-night: /local/main_picture/pouring-night.png
+              - rainy-day: /local/main_picture/rainy-day.png
+              - rainy-night: /local/main_picture/rainy-night.png
+              - snowy-day: /local/main_picture/snowy-day.png
+              - snowy-night: /local/main_picture/snowy-night.png
+              - snowy-rainy-day: /local/main_picture/snowy-rainy-day.png
+              - snowy-rainy-night: /local/main_picture/snowy-rainy-night.png
+              - sunny-day: /local/main_picture/sunny-day.png
+              - sunny-night: /local/main_picture/clear-night.png
+              - snowy-rainy-day: /local/main_picture/snowy-rainy-day.png
+              - snowy-rainy-night: /local/main_picture/snowy-rainy-night.png
+              - windy-day: /local/main_picture/windy-day.png
+              - windy-night: /local/main_picture/windy-night.png
+              - windy-variant-day: /local/main_picture/windy-variant.png
+              - windy-variant-night: /local/main_picture/windy-variant.png
+            animations:
+              - state: '[[[ return (state); ]]]'
+                image: >
+                  [[[
+                    if (states["sun.sun"].state == 'below_horizon') return (state + '-night');
+                    return (state + '-day');
+                  ]]]
+         ####################################################
+          # temperature
+          - type: state
+            id: 3
+            position:
+              cx: 66
+              cy: 48
+            entity_index: 10
+            derived_entity:
+              state:  |
+                [[[
+                  var temp = entity.attributes.forecast[2].temperature;
+                  return temp;
+                ]]]
+            styles:
+              state:
+                font-size: 9.5em
+                font-weight: 700
+                text-anchor: end
+                opacity: 0.9
+         ####################################################
+          # templow
+          - type: state
+            id: 3
+            position:
+              cx: 65
+              cy: 57
+            entity_index: 11
+            derived_entity:
+              state:  |
+                [[[
+                  var temp = entity.attributes.forecast[2].humidity;
+                  return temp;
+                ]]]
+            styles:
+              state:
+                font-size: 9.5em
+                font-weight: 600
+                text-anchor: end
+                opacity: 0.9
+         ####################################################
+          - type: line
+            position:
+              cx: 50
+              cy: 63
+              length: 30
+              orientation: horizontal
+            styles:
+              line:
+                stroke: '[[color_1]]'
+                stroke-opacity: 1
+                stroke-width: 3
+         ####################################################
+          - type: line
+            position:
+              cx: 50
+              cy: 75
+              length: 30
+              orientation: horizontal
+            styles:
+              line:
+                stroke: '[[color_1]]'
+                stroke-opacity: 1
+                stroke-width: 3
+         ####################################################
+          # wind_speed - скорость ветра
+          - type: state
+            id: 3
+            position:
+              cx: 66
+              cy: 81
+            entity_index: 12
+            styles:
+              state:
+                font-size: 9.5em
+                font-weight: 600
+                text-anchor: end
+                opacity: 0.9
+         ####################################################
+          - type: 'usersvg'           
+            entity_index: 13
+            position:                
+                cx: 50      
+                cy: 100        
+                height: 23  
+                width: 23 
+            style: 'images'
+            images:                 
+                - default: /local/main_picture/н1.png
+
+                - wind_bearing_0: /local/main_picture/н1-ю.png
+                - wind_bearing_1: /local/main_picture/н1-юз.png
+                - wind_bearing_2: /local/main_picture/н1-з.png
+                - wind_bearing_3: /local/main_picture/н1-сз.png
+                - wind_bearing_4: /local/main_picture/н1-с.png
+                - wind_bearing_5: /local/main_picture/н1-св.png
+                - wind_bearing_6: /local/main_picture/н1-в.png
+                - wind_bearing_7: /local/main_picture/н1-юв.png
+            animations:
+                - state: '26'
+                  operator: <=
+                  image: wind_bearing_0
+                - state: '68'
+                  operator: <=
+                  image: wind_bearing_1
+                - state: '113'
+                  operator: <=
+                  image: wind_bearing_2
+                - state: '158'
+                  operator: <=
+                  image: wind_bearing_3
+                - state: '203'
+                  operator: <=
+                  image: wind_bearing_4
+                - state: '248'
+                  operator: <=
+                  image: wind_bearing_5
+                - state: '293'
+                  operator: <=
+                  image: wind_bearing_6
+                - state: '338'
+                  operator: <=
+                  image: wind_bearing_7
+                - state: '360'
+                  operator: <=
+                  image: wind_bearing_0
+            styles:
+                usersvg:
+                  stroke-width: 5em
+         ####################################################
+          # wind_bearing - направление ветра
+          - type: state
+            id: 3
+            position:
+              cx: 50
+              cy: 118
+            entity_index: 13
+            locale_tag: 'ui.card.weather.cardinal_direction.'
+            derived_entity:
+              state: |
+                [[[
+                  //const DIRECTION = ["n", "nne", "ne", "ene", "e", "ese", "se", "sse", "s", "ssw", "sw", "wsw", "w", "wnw", "nw", "nnw", ];
+                  const DIRECTION = ["N", "NNE", "NE", "ENE", "E", "ESE", "SE", "SSE", "S", "SSW", "SW", "WSW", "W", "WNW", "NW", "NNW", ];
+                  const dir = Math.floor((state / 22.5) + .5);
+                  return DIRECTION[(dir % 16)];
+                ]]]
+            styles:
+              state:
+                font-size: 7em
+                font-weight: 600
+                text-anchor: middle
+                opacity: 0.9
+         ####################################################
+          # precipitation - осадки в мм
+          - type: state
+            id: 3
+            position:
+              cx: 66
+              cy: 69
+            entity_index: 14
+            derived_entity:
+              state: >
+                [[[
+                  if (typeof(state) === 'undefined') return('0');
+                  return (state);
+                ]]]
+            styles:
+              state:
+                font-size: 9.5em
+                font-weight: 600
+                text-anchor: end
+                opacity: 0.9
+         ####################################################
+###################################################################### -2
+###################################################################### -2
+      - toolset: weather-forecast-2
+        position:
+          cx: 100
+          cy: 49   
+        tools:
+         ####################################################
+          # Day
+          - type: state
+            id: 3
+            position:
+              cx: 50
+              cy: 8  
+            entity_index: 15
+            derived_entity:
+              state: >
+                [[[
+                  if (typeof(entity) === 'undefined') return('?');
+                  return (new Date(state).toLocaleTimeString('ru-RU',{ hour: '2-digit', minute: '2-digit' }));
+                ]]]
+            styles:
+              state:
+                font-size: 11em
+                font-weight: 800
+                text-anchor: middle
+                text-transform: capitalize
+         ####################################################
+          - type: rectex
+            position:
+              cx: 50
+              cy: 69
+              height: 109
+              width: 35
+              radius:
+                all: 1
+            styles:
+              rectex:
+                stroke-width: 0.75em       # width of stroke. 0 = no stroke.
+                stroke: '[[color_1]]'
+                fill: '[[color_0]]'
+         ####################################################
+          - type: circle
+            position:
+              cx: 50
+              cy: 30
+              radius: 12.5
+            styles:
+              circle:
+                stroke-width: 0.75em       # width of stroke. 0 = no stroke.
+                stroke: '[[color_1]]'
+                fill: var(--primary-background-color)
+         ####################################################
+          - type: circle
+            position:
+              cx: 50
+              cy: 100
+              radius: 12.5
+            styles:
+              circle:
+                stroke-width: 0.75em       # width of stroke. 0 = no stroke.
+                stroke: '[[color_1]]'
+                fill: var(--primary-background-color)
+         ####################################################
+          - type: icon
+            position:
+              cx: 36
+              cy: 47
+              icon_size: 5
+            entity_index: 17
+            styles:
+              icon:
+                fill: gray
+                opacity: 1
+         ####################################################
+          - type: icon
+            position:
+              cx: 36
+              cy: 80
+              icon_size: 5
+            entity_index: 19
+            styles:
+              icon:
+                fill: gray
+                opacity: 1
+         ####################################################
+          - type: icon
+            position:
+              cx: 36
+              cy: 68
+              icon_size: 5
+            entity_index: 21
+            styles:
+              icon:
+                fill: gray
+                opacity: 1
+         ####################################################
+          - type: icon
+            position:
+              cx: 36
+              cy: 56
+              icon_size: 5
+            entity_index: 18
+            styles:
+              icon:
+                fill: gray
+                opacity: 1
+         ####################################################
+          - type: 'usersvg'
+            id: 10
+            entity_index: 16
+            position:
+              cx: 50
+              cy: 30
+              height: 23
+              width: 23
+            style: 'images'
+            images:
+              - clear-night-night: /local/main_picture/clear-night.png
+              - cloudy-day: /local/main_picture/cloudy-day.png
+              - cloudy-night: /local/main_picture/cloudy-night.png
+              - fog-day: /local/main_picture/fog-day.png
+              - fog-night: /local/main_picture/fog-night.png
+              - hail-day: /local/main_picture/hail-day.png
+              - hail-night: /local/main_picture/hail-night.png
+              - lightning-day: /local/main_picture/lightning.png
+              - lightning-night: /local/main_picture/lightning.png
+              - partlycloudy-day: /local/main_picture/partlycloudy-day.png
+              - partlycloudy-night: /local/main_picture/partlycloudy-night.png
+              - pouring-day: /local/main_picture/pouring.png
+              - pouring-night: /local/main_picture/pouring-night.png
+              - rainy-day: /local/main_picture/rainy-day.png
+              - rainy-night: /local/main_picture/rainy-night.png
+              - snowy-day: /local/main_picture/snowy-day.png
+              - snowy-night: /local/main_picture/snowy-night.png
+              - snowy-rainy-day: /local/main_picture/snowy-rainy-day.png
+              - snowy-rainy-night: /local/main_picture/snowy-rainy-night.png
+              - sunny-day: /local/main_picture/sunny-day.png
+              - sunny-night: /local/main_picture/clear-night.png
+              - snowy-rainy-day: /local/main_picture/snowy-rainy-day.png
+              - snowy-rainy-night: /local/main_picture/snowy-rainy-night.png
+              - windy-day: /local/main_picture/windy-day.png
+              - windy-night: /local/main_picture/windy-night.png
+              - windy-variant-day: /local/main_picture/windy-variant.png
+              - windy-variant-night: /local/main_picture/windy-variant.png
+            animations:
+              - state: '[[[ return (state); ]]]'
+                image: >
+                  [[[
+                    if (states["sun.sun"].state == 'below_horizon') return (state + '-night');
+                    return (state + '-day');
+                  ]]]
+         ####################################################
+          # temperature
+          - type: state
+            id: 3
+            position:
+              cx: 66
+              cy: 48
+            entity_index: 17
+            derived_entity:
+              state:  |
+                [[[
+                  var temp = entity.attributes.forecast[3].temperature;
+                  return temp;
+                ]]]
+            styles:
+              state:
+                font-size: 9.5em
+                font-weight: 700
+                text-anchor: end
+                opacity: 0.9
+         ####################################################
+          # templow
+          - type: state
+            id: 3
+            position:
+              cx: 65
+              cy: 57
+            entity_index: 18
+            derived_entity:
+              state:  |
+                [[[
+                  var temp = entity.attributes.forecast[3].humidity;
+                  return temp;
+                ]]]
+            styles:
+              state:
+                font-size: 9.5em
+                font-weight: 600
+                text-anchor: end
+                opacity: 0.9
+         ####################################################
+          - type: line
+            position:
+              cx: 50
+              cy: 63
+              length: 30
+              orientation: horizontal
+            styles:
+              line:
+                stroke: '[[color_1]]'
+                stroke-opacity: 1
+                stroke-width: 3
+         ####################################################
+          - type: line
+            position:
+              cx: 50
+              cy: 75
+              length: 30
+              orientation: horizontal
+            styles:
+              line:
+                stroke: '[[color_1]]'
+                stroke-opacity: 1
+                stroke-width: 3
+         ####################################################
+          # wind_speed - скорость ветра
+          - type: state
+            id: 3
+            position:
+              cx: 66
+              cy: 81
+            entity_index: 19
+            styles:
+              state:
+                font-size: 9.5em
+                font-weight: 600
+                text-anchor: end
+                opacity: 0.9
+         ####################################################
+          - type: 'usersvg'           
+            entity_index: 20
+            position:                
+                cx: 50      
+                cy: 100        
+                height: 23  
+                width: 23 
+            style: 'images'
+            images:                 
+                - default: /local/main_picture/н1.png
+
+                - wind_bearing_0: /local/main_picture/н1-ю.png
+                - wind_bearing_1: /local/main_picture/н1-юз.png
+                - wind_bearing_2: /local/main_picture/н1-з.png
+                - wind_bearing_3: /local/main_picture/н1-сз.png
+                - wind_bearing_4: /local/main_picture/н1-с.png
+                - wind_bearing_5: /local/main_picture/н1-св.png
+                - wind_bearing_6: /local/main_picture/н1-в.png
+                - wind_bearing_7: /local/main_picture/н1-юв.png
+            animations:
+                - state: '26'
+                  operator: <=
+                  image: wind_bearing_0
+                - state: '68'
+                  operator: <=
+                  image: wind_bearing_1
+                - state: '113'
+                  operator: <=
+                  image: wind_bearing_2
+                - state: '158'
+                  operator: <=
+                  image: wind_bearing_3
+                - state: '203'
+                  operator: <=
+                  image: wind_bearing_4
+                - state: '248'
+                  operator: <=
+                  image: wind_bearing_5
+                - state: '293'
+                  operator: <=
+                  image: wind_bearing_6
+                - state: '338'
+                  operator: <=
+                  image: wind_bearing_7
+                - state: '360'
+                  operator: <=
+                  image: wind_bearing_0
+            styles:
+                usersvg:
+                  stroke-width: 5em
+         ####################################################
+          # wind_bearing - направление ветра
+          - type: state
+            id: 3
+            position:
+              cx: 50
+              cy: 118
+            entity_index: 20
+            locale_tag: 'ui.card.weather.cardinal_direction.'
+            derived_entity:
+              state: |
+                [[[
+                  //const DIRECTION = ["n", "nne", "ne", "ene", "e", "ese", "se", "sse", "s", "ssw", "sw", "wsw", "w", "wnw", "nw", "nnw", ];
+                  const DIRECTION = ["N", "NNE", "NE", "ENE", "E", "ESE", "SE", "SSE", "S", "SSW", "SW", "WSW", "W", "WNW", "NW", "NNW", ];
+                  const dir = Math.floor((state / 22.5) + .5);
+                  return DIRECTION[(dir % 16)];
+                ]]]
+            styles:
+              state:
+                font-size: 7em
+                font-weight: 600
+                text-anchor: middle
+                opacity: 0.9
+         ####################################################
+          # precipitation - осадки в мм
+          - type: state
+            id: 3
+            position:
+              cx: 66
+              cy: 69
+            entity_index: 21
+            derived_entity:
+              state: >
+                [[[
+                  if (typeof(state) === 'undefined') return('0');
+                  return (state);
+                ]]]
+            styles:
+              state:
+                font-size: 9.5em
+                font-weight: 600
+                text-anchor: end
+                opacity: 0.9
+         ####################################################
+###################################################################### -3
+###################################################################### -3
+      - toolset: weather-forecast-3
+        position:
+          cx: 139
+          cy: 49  
+        tools:
+         ####################################################
+          # Day
+          - type: state
+            id: 3
+            position:
+              cx: 50
+              cy: 8  
+            entity_index: 22
+            derived_entity:
+              state: >
+                [[[
+                  if (typeof(entity) === 'undefined') return('?');
+                  return (new Date(state).toLocaleTimeString('ru-RU',{ hour: '2-digit', minute: '2-digit' }));
+                ]]]
+            styles:
+              state:
+                font-size: 11em
+                font-weight: 800
+                text-anchor: middle
+                text-transform: capitalize
+         ####################################################
+          - type: rectex
+            position:
+              cx: 50
+              cy: 69
+              height: 109
+              width: 35
+              radius:
+                all: 1
+            styles:
+              rectex:
+                stroke-width: 0.75em       # width of stroke. 0 = no stroke.
+                stroke: '[[color_1]]'
+                fill: '[[color_0]]'
+         ####################################################
+          - type: circle
+            position:
+              cx: 50
+              cy: 30
+              radius: 12.5
+            styles:
+              circle:
+                stroke-width: 0.75em       # width of stroke. 0 = no stroke.
+                stroke: '[[color_1]]'
+                fill: var(--primary-background-color)
+         ####################################################
+          - type: circle
+            position:
+              cx: 50
+              cy: 100
+              radius: 12.5
+            styles:
+              circle:
+                stroke-width: 0.75em       # width of stroke. 0 = no stroke.
+                stroke: '[[color_1]]'
+                fill: var(--primary-background-color)
+         ####################################################
+          - type: icon
+            position:
+              cx: 36
+              cy: 47
+              icon_size: 5
+            entity_index: 24
+            styles:
+              icon:
+                fill: gray
+                opacity: 1
+         ####################################################
+          - type: icon
+            position:
+              cx: 36
+              cy: 80
+              icon_size: 5
+            entity_index: 26
+            styles:
+              icon:
+                fill: gray
+                opacity: 1
+         ####################################################
+          - type: icon
+            position:
+              cx: 36
+              cy: 68
+              icon_size: 5
+            entity_index: 28
+            styles:
+              icon:
+                fill: gray
+                opacity: 1
+         ####################################################
+          - type: icon
+            position:
+              cx: 36
+              cy: 56
+              icon_size: 5
+            entity_index: 18
+            styles:
+              icon:
+                fill: gray
+                opacity: 1
+         ####################################################
+          - type: 'usersvg'
+            id: 10
+            entity_index: 23
+            position:
+              cx: 50
+              cy: 30
+              height: 23
+              width: 23
+            style: 'images'
+            images:
+              - clear-night-night: /local/main_picture/clear-night.png
+              - cloudy-day: /local/main_picture/cloudy-day.png
+              - cloudy-night: /local/main_picture/cloudy-night.png
+              - fog-day: /local/main_picture/fog-day.png
+              - fog-night: /local/main_picture/fog-night.png
+              - hail-day: /local/main_picture/hail-day.png
+              - hail-night: /local/main_picture/hail-night.png
+              - lightning-day: /local/main_picture/lightning.png
+              - lightning-night: /local/main_picture/lightning.png
+              - partlycloudy-day: /local/main_picture/partlycloudy-day.png
+              - partlycloudy-night: /local/main_picture/partlycloudy-night.png
+              - pouring-day: /local/main_picture/pouring.png
+              - pouring-night: /local/main_picture/pouring-night.png
+              - rainy-day: /local/main_picture/rainy-day.png
+              - rainy-night: /local/main_picture/rainy-night.png
+              - snowy-day: /local/main_picture/snowy-day.png
+              - snowy-night: /local/main_picture/snowy-night.png
+              - snowy-rainy-day: /local/main_picture/snowy-rainy-day.png
+              - snowy-rainy-night: /local/main_picture/snowy-rainy-night.png
+              - sunny-day: /local/main_picture/sunny-day.png
+              - sunny-night: /local/main_picture/clear-night.png
+              - snowy-rainy-day: /local/main_picture/snowy-rainy-day.png
+              - snowy-rainy-night: /local/main_picture/snowy-rainy-night.png
+              - windy-day: /local/main_picture/windy-day.png
+              - windy-night: /local/main_picture/windy-night.png
+              - windy-variant-day: /local/main_picture/windy-variant.png
+              - windy-variant-night: /local/main_picture/windy-variant.png
+            animations:
+              - state: '[[[ return (state); ]]]'
+                image: >
+                  [[[
+                    if (states["sun.sun"].state == 'below_horizon') return (state + '-night');
+                    return (state + '-day');
+                  ]]]
+         ####################################################
+          # temperature
+          - type: state
+            id: 3
+            position:
+              cx: 66
+              cy: 48
+            entity_index: 24
+            derived_entity:
+              state:  |
+                [[[
+                  var temp = entity.attributes.forecast[4].temperature;
+                  return temp;
+                ]]]
+            styles:
+              state:
+                font-size: 9.5em
+                font-weight: 700
+                text-anchor: end
+                opacity: 0.9
+         ####################################################
+          # templow
+          - type: state
+            id: 3
+            position:
+              cx: 65
+              cy: 57
+            entity_index: 25
+            derived_entity:
+              state:  |
+                [[[
+                  var temp = entity.attributes.forecast[4].humidity;
+                  return temp;
+                ]]]
+            styles:
+              state:
+                font-size: 9.5em
+                font-weight: 600
+                text-anchor: end
+                opacity: 0.9
+         ####################################################
+          - type: line
+            position:
+              cx: 50
+              cy: 63
+              length: 30
+              orientation: horizontal
+            styles:
+              line:
+                stroke: '[[color_1]]'
+                stroke-opacity: 1
+                stroke-width: 3
+         ####################################################
+          - type: line
+            position:
+              cx: 50
+              cy: 75
+              length: 30
+              orientation: horizontal
+            styles:
+              line:
+                stroke: '[[color_1]]'
+                stroke-opacity: 1
+                stroke-width: 3
+         ####################################################
+          # wind_speed - скорость ветра
+          - type: state
+            id: 3
+            position:
+              cx: 66
+              cy: 81
+            entity_index: 26
+            styles:
+              state:
+                font-size: 9.5em
+                font-weight: 600
+                text-anchor: end
+                opacity: 0.9
+         ####################################################
+          - type: 'usersvg'           
+            entity_index: 27
+            position:                
+                cx: 50      
+                cy: 100        
+                height: 23  
+                width: 23 
+            style: 'images'
+            images:                 
+                - default: /local/main_picture/н1.png
+
+                - wind_bearing_0: /local/main_picture/н1-ю.png
+                - wind_bearing_1: /local/main_picture/н1-юз.png
+                - wind_bearing_2: /local/main_picture/н1-з.png
+                - wind_bearing_3: /local/main_picture/н1-сз.png
+                - wind_bearing_4: /local/main_picture/н1-с.png
+                - wind_bearing_5: /local/main_picture/н1-св.png
+                - wind_bearing_6: /local/main_picture/н1-в.png
+                - wind_bearing_7: /local/main_picture/н1-юв.png
+            animations:
+                - state: '26'
+                  operator: <=
+                  image: wind_bearing_0
+                - state: '68'
+                  operator: <=
+                  image: wind_bearing_1
+                - state: '113'
+                  operator: <=
+                  image: wind_bearing_2
+                - state: '158'
+                  operator: <=
+                  image: wind_bearing_3
+                - state: '203'
+                  operator: <=
+                  image: wind_bearing_4
+                - state: '248'
+                  operator: <=
+                  image: wind_bearing_5
+                - state: '293'
+                  operator: <=
+                  image: wind_bearing_6
+                - state: '338'
+                  operator: <=
+                  image: wind_bearing_7
+                - state: '360'
+                  operator: <=
+                  image: wind_bearing_0
+            styles:
+                usersvg:
+                  stroke-width: 5em
+         ####################################################
+          # wind_bearing - направление ветра
+          - type: state
+            id: 3
+            position:
+              cx: 50
+              cy: 118
+            entity_index: 27
+            locale_tag: 'ui.card.weather.cardinal_direction.'
+            derived_entity:
+              state: |
+                [[[
+                  //const DIRECTION = ["n", "nne", "ne", "ene", "e", "ese", "se", "sse", "s", "ssw", "sw", "wsw", "w", "wnw", "nw", "nnw", ];
+                  const DIRECTION = ["N", "NNE", "NE", "ENE", "E", "ESE", "SE", "SSE", "S", "SSW", "SW", "WSW", "W", "WNW", "NW", "NNW", ];
+                  const dir = Math.floor((state / 22.5) + .5);
+                  return DIRECTION[(dir % 16)];
+                ]]]
+            styles:
+              state:
+                font-size: 7em
+                font-weight: 600
+                text-anchor: middle
+                opacity: 0.9
+         ####################################################
+          # precipitation - осадки в мм
+          - type: state
+            id: 3
+            position:
+              cx: 66
+              cy: 69
+            entity_index: 28
+            derived_entity:
+              state: >
+                [[[
+                  if (typeof(state) === 'undefined') return('0');
+                  return (state);
+                ]]]
+            styles:
+              state:
+                font-size: 9.5em
+                font-weight: 600
+                text-anchor: end
+                opacity: 0.9
+         ####################################################
+###################################################################### -4
+###################################################################### -4
+      - toolset: weather-forecast-4
+        position:
+          cx: 178
+          cy: 49
+        tools:
+         ####################################################
+          # Day
+          - type: state
+            id: 3
+            position:
+              cx: 50
+              cy: 8  
+            entity_index: 29
+            derived_entity:
+              state: >
+                [[[
+                  if (typeof(entity) === 'undefined') return('?');
+                  return (new Date(state).toLocaleTimeString('ru-RU',{ hour: '2-digit', minute: '2-digit' }));
+                ]]]
+            styles:
+              state:
+                font-size: 11em
+                font-weight: 800
+                text-anchor: middle
+                text-transform: capitalize
+         ####################################################
+          - type: rectex
+            position:
+              cx: 50
+              cy: 69
+              height: 109
+              width: 35
+              radius:
+                all: 1
+            styles:
+              rectex:
+                stroke-width: 0.75em       # width of stroke. 0 = no stroke.
+                stroke: '[[color_1]]'
+                fill: '[[color_0]]'
+         ####################################################
+          - type: circle
+            position:
+              cx: 50
+              cy: 30
+              radius: 12.5
+            styles:
+              circle:
+                stroke-width: 0.75em       # width of stroke. 0 = no stroke.
+                stroke: '[[color_1]]'
+                fill: var(--primary-background-color)
+         ####################################################
+          - type: circle
+            position:
+              cx: 50
+              cy: 100
+              radius: 12.5
+            styles:
+              circle:
+                stroke-width: 0.75em       # width of stroke. 0 = no stroke.
+                stroke: '[[color_1]]'
+                fill: var(--primary-background-color)
+         ####################################################
+          - type: icon
+            position:
+              cx: 36
+              cy: 47
+              icon_size: 5
+            entity_index: 31
+            styles:
+              icon:
+                fill: gray
+                opacity: 1
+         ####################################################
+          - type: icon
+            position:
+              cx: 36
+              cy: 80
+              icon_size: 5
+            entity_index: 33
+            styles:
+              icon:
+                fill: gray
+                opacity: 1
+         ####################################################
+          - type: icon
+            position:
+              cx: 36
+              cy: 68
+              icon_size: 5
+            entity_index: 35
+            styles:
+              icon:
+                fill: gray
+                opacity: 1
+         ####################################################
+          - type: icon
+            position:
+              cx: 36
+              cy: 56
+              icon_size: 5
+            entity_index: 25
+            styles:
+              icon:
+                fill: gray
+                opacity: 1
+         ####################################################
+          - type: 'usersvg'
+            id: 10
+            entity_index: 30
+            position:
+              cx: 50
+              cy: 30
+              height: 23
+              width: 23
+            style: 'images'
+            images:
+              - clear-night-night: /local/main_picture/clear-night.png
+              - cloudy-day: /local/main_picture/cloudy-day.png
+              - cloudy-night: /local/main_picture/cloudy-night.png
+              - fog-day: /local/main_picture/fog-day.png
+              - fog-night: /local/main_picture/fog-night.png
+              - hail-day: /local/main_picture/hail-day.png
+              - hail-night: /local/main_picture/hail-night.png
+              - lightning-day: /local/main_picture/lightning.png
+              - lightning-night: /local/main_picture/lightning.png
+              - partlycloudy-day: /local/main_picture/partlycloudy-day.png
+              - partlycloudy-night: /local/main_picture/partlycloudy-night.png
+              - pouring-day: /local/main_picture/pouring.png
+              - pouring-night: /local/main_picture/pouring-night.png
+              - rainy-day: /local/main_picture/rainy-day.png
+              - rainy-night: /local/main_picture/rainy-night.png
+              - snowy-day: /local/main_picture/snowy-day.png
+              - snowy-night: /local/main_picture/snowy-night.png
+              - snowy-rainy-day: /local/main_picture/snowy-rainy-day.png
+              - snowy-rainy-night: /local/main_picture/snowy-rainy-night.png
+              - sunny-day: /local/main_picture/sunny-day.png
+              - sunny-night: /local/main_picture/clear-night.png
+              - snowy-rainy-day: /local/main_picture/snowy-rainy-day.png
+              - snowy-rainy-night: /local/main_picture/snowy-rainy-night.png
+              - windy-day: /local/main_picture/windy-day.png
+              - windy-night: /local/main_picture/windy-night.png
+              - windy-variant-day: /local/main_picture/windy-variant.png
+              - windy-variant-night: /local/main_picture/windy-variant.png
+            animations:
+              - state: '[[[ return (state); ]]]'
+                image: >
+                  [[[
+                    if (states["sun.sun"].state == 'below_horizon') return (state + '-night');
+                    return (state + '-day');
+                  ]]]
+         ####################################################
+          # temperature
+          - type: state
+            id: 3
+            position:
+              cx: 66
+              cy: 48
+            entity_index: 31
+            derived_entity:
+              state:  |
+                [[[
+                  var temp = entity.attributes.forecast[5].temperature;
+                  return temp;
+                ]]]
+            styles:
+              state:
+                font-size: 9.5em
+                font-weight: 700
+                text-anchor: end
+                opacity: 0.9
+         ####################################################
+          # templow
+          - type: state
+            id: 3
+            position:
+              cx: 65
+              cy: 57
+            entity_index: 32
+            derived_entity:
+              state:  |
+                [[[
+                  var temp = entity.attributes.forecast[5].humidity;
+                  return temp;
+                ]]]
+            styles:
+              state:
+                font-size: 9.5em
+                font-weight: 600
+                text-anchor: end
+                opacity: 0.9
+         ####################################################
+          - type: line
+            position:
+              cx: 50
+              cy: 63
+              length: 30
+              orientation: horizontal
+            styles:
+              line:
+                stroke: '[[color_1]]'
+                stroke-opacity: 1
+                stroke-width: 3
+         ####################################################
+          - type: line
+            position:
+              cx: 50
+              cy: 75
+              length: 30
+              orientation: horizontal
+            styles:
+              line:
+                stroke: '[[color_1]]'
+                stroke-opacity: 1
+                stroke-width: 3
+         ####################################################
+          # wind_speed - скорость ветра
+          - type: state
+            id: 3
+            position:
+              cx: 66
+              cy: 81
+            entity_index: 33
+            styles:
+              state:
+                font-size: 9.5em
+                font-weight: 600
+                text-anchor: end
+                opacity: 0.9
+         ####################################################
+          - type: 'usersvg'           
+            entity_index: 34
+            position:                
+                cx: 50      
+                cy: 100        
+                height: 23  
+                width: 23 
+            style: 'images'
+            images:                 
+                - default: /local/main_picture/н1.png
+
+                - wind_bearing_0: /local/main_picture/н1-ю.png
+                - wind_bearing_1: /local/main_picture/н1-юз.png
+                - wind_bearing_2: /local/main_picture/н1-з.png
+                - wind_bearing_3: /local/main_picture/н1-сз.png
+                - wind_bearing_4: /local/main_picture/н1-с.png
+                - wind_bearing_5: /local/main_picture/н1-св.png
+                - wind_bearing_6: /local/main_picture/н1-в.png
+                - wind_bearing_7: /local/main_picture/н1-юв.png
+            animations:
+                - state: '26'
+                  operator: <=
+                  image: wind_bearing_0
+                - state: '68'
+                  operator: <=
+                  image: wind_bearing_1
+                - state: '113'
+                  operator: <=
+                  image: wind_bearing_2
+                - state: '158'
+                  operator: <=
+                  image: wind_bearing_3
+                - state: '203'
+                  operator: <=
+                  image: wind_bearing_4
+                - state: '248'
+                  operator: <=
+                  image: wind_bearing_5
+                - state: '293'
+                  operator: <=
+                  image: wind_bearing_6
+                - state: '338'
+                  operator: <=
+                  image: wind_bearing_7
+                - state: '360'
+                  operator: <=
+                  image: wind_bearing_0
+            styles:
+                usersvg:
+                  stroke-width: 5em
+         ####################################################
+          # wind_bearing - направление ветра
+          - type: state
+            id: 3
+            position:
+              cx: 50
+              cy: 118
+            entity_index: 34
+            locale_tag: 'ui.card.weather.cardinal_direction.'
+            derived_entity:
+              state: |
+                [[[
+                  //const DIRECTION = ["n", "nne", "ne", "ene", "e", "ese", "se", "sse", "s", "ssw", "sw", "wsw", "w", "wnw", "nw", "nnw", ];
+                  const DIRECTION = ["N", "NNE", "NE", "ENE", "E", "ESE", "SE", "SSE", "S", "SSW", "SW", "WSW", "W", "WNW", "NW", "NNW", ];
+                  const dir = Math.floor((state / 22.5) + .5);
+                  return DIRECTION[(dir % 16)];
+                ]]]
+            styles:
+              state:
+                font-size: 7em
+                font-weight: 600
+                text-anchor: middle
+                opacity: 0.9
+         ####################################################
+          # precipitation - осадки в мм
+          - type: state
+            id: 3
+            position:
+              cx: 66
+              cy: 69
+            entity_index: 35
+            derived_entity:
+              state: >
+                [[[
+                  if (typeof(state) === 'undefined') return('0');
+                  return (state);
+                ]]]
+            styles:
+              state:
+                font-size: 9.5em
+                font-weight: 600
+                text-anchor: end
+                opacity: 0.9
+         ####################################################
+###################################################################### -5
+
+
+
+
+
+###################################################################### -4
+      - toolset: weather-forecast-4
+        position:
+          cx: 217
+          cy: 49
+        tools:
+         ####################################################
+          # Day
+          - type: state
+            id: 3
+            position:
+              cx: 50
+              cy: 8  
+            entity_index: 36
+            derived_entity:
+              state: >
+                [[[
+                  if (typeof(entity) === 'undefined') return('?');
+                  return (new Date(state).toLocaleTimeString('ru-RU',{ hour: '2-digit', minute: '2-digit' }));
+                ]]]
+            styles:
+              state:
+                font-size: 11em
+                font-weight: 800
+                text-anchor: middle
+                text-transform: capitalize
+         ####################################################
+          - type: rectex
+            position:
+              cx: 50
+              cy: 69
+              height: 109
+              width: 35
+              radius:
+                all: 1
+            styles:
+              rectex:
+                stroke-width: 0.75em       # width of stroke. 0 = no stroke.
+                stroke: '[[color_1]]'
+                fill: '[[color_0]]'
+         ####################################################
+         ####################################################
+          - type: circle
+            position:
+              cx: 50
+              cy: 30
+              radius: 12.5
+            styles:
+              circle:
+                stroke-width: 0.75em       # width of stroke. 0 = no stroke.
+                stroke: '[[color_1]]'
+                fill: var(--primary-background-color)
+         ####################################################
+          - type: circle
+            position:
+              cx: 50
+              cy: 100
+              radius: 12.5
+            styles:
+              circle:
+                stroke-width: 0.75em       # width of stroke. 0 = no stroke.
+                stroke: '[[color_1]]'
+                fill: var(--primary-background-color)
+         ####################################################
+          - type: icon
+            position:
+              cx: 36
+              cy: 47
+              icon_size: 5
+            entity_index: 38
+            styles:
+              icon:
+                fill: gray
+                opacity: 1
+         ####################################################
+          - type: icon
+            position:
+              cx: 36
+              cy: 80
+              icon_size: 5
+            entity_index: 40
+            styles:
+              icon:
+                fill: gray
+                opacity: 1
+         ####################################################
+          - type: icon
+            position:
+              cx: 36
+              cy: 68
+              icon_size: 5
+            entity_index: 42
+            styles:
+              icon:
+                fill: gray
+                opacity: 1
+         ####################################################
+          - type: icon
+            position:
+              cx: 36
+              cy: 56
+              icon_size: 5
+            entity_index: 32
+            styles:
+              icon:
+                fill: gray
+                opacity: 1
+         ####################################################
+          - type: 'usersvg'
+            id: 10
+            entity_index: 37
+            position:
+              cx: 50
+              cy: 30
+              height: 23
+              width: 23
+            style: 'images'
+            images:
+              - clear-night-night: /local/main_picture/clear-night.png
+              - cloudy-day: /local/main_picture/cloudy-day.png
+              - cloudy-night: /local/main_picture/cloudy-night.png
+              - fog-day: /local/main_picture/fog-day.png
+              - fog-night: /local/main_picture/fog-night.png
+              - hail-day: /local/main_picture/hail-day.png
+              - hail-night: /local/main_picture/hail-night.png
+              - lightning-day: /local/main_picture/lightning.png
+              - lightning-night: /local/main_picture/lightning.png
+              - partlycloudy-day: /local/main_picture/partlycloudy-day.png
+              - partlycloudy-night: /local/main_picture/partlycloudy-night.png
+              - pouring-day: /local/main_picture/pouring.png
+              - pouring-night: /local/main_picture/pouring-night.png
+              - rainy-day: /local/main_picture/rainy-day.png
+              - rainy-night: /local/main_picture/rainy-night.png
+              - snowy-day: /local/main_picture/snowy-day.png
+              - snowy-night: /local/main_picture/snowy-night.png
+              - snowy-rainy-day: /local/main_picture/snowy-rainy-day.png
+              - snowy-rainy-night: /local/main_picture/snowy-rainy-night.png
+              - sunny-day: /local/main_picture/sunny-day.png
+              - sunny-night: /local/main_picture/clear-night.png
+              - snowy-rainy-day: /local/main_picture/snowy-rainy-day.png
+              - snowy-rainy-night: /local/main_picture/snowy-rainy-night.png
+              - windy-day: /local/main_picture/windy-day.png
+              - windy-night: /local/main_picture/windy-night.png
+              - windy-variant-day: /local/main_picture/windy-variant.png
+              - windy-variant-night: /local/main_picture/windy-variant.png
+            animations:
+              - state: '[[[ return (state); ]]]'
+                image: >
+                  [[[
+                    if (states["sun.sun"].state == 'below_horizon') return (state + '-night');
+                    return (state + '-day');
+                  ]]]
+         ####################################################
+          # temperature
+          - type: state
+            position:
+              cx: 66
+              cy: 48
+            entity_index: 38
+            derived_entity:
+              state:  |
+                [[[
+                  var temp = entity.attributes.forecast[6].temperature;
+                  return temp;
+                ]]]
+            styles:
+              state:
+                font-size: 9.5em
+                font-weight: 700
+                text-anchor: end
+                opacity: 0.9
+         ####################################################
+          # templow
+          - type: state
+            id: 3
+            position:
+              cx: 65
+              cy: 57
+            entity_index: 39
+            derived_entity:
+              state:  |
+                [[[
+                  var temp = entity.attributes.forecast[6].humidity;
+                  return temp;
+                ]]]
+            styles:
+              state:
+                font-size: 9.5em
+                font-weight: 600
+                text-anchor: end
+                opacity: 0.9
+         ####################################################
+          - type: line
+            position:
+              cx: 50
+              cy: 63
+              length: 37
+              orientation: horizontal
+            styles:
+              line:
+                stroke: '[[color_1]]'
+                stroke-opacity: 1
+                stroke-width: 3
+         ####################################################
+          - type: line
+            position:
+              cx: 50
+              cy: 75
+              length: 30
+              orientation: horizontal
+            styles:
+              line:
+                stroke: '[[color_1]]'
+                stroke-opacity: 1
+                stroke-width: 3
+         ####################################################
+          # wind_speed - скорость ветра
+          - type: state
+            id: 3
+            position:
+              cx: 66
+              cy: 81
+            entity_index: 40
+            styles:
+              state:
+                font-size: 9.5em
+                font-weight: 600
+                text-anchor: end
+                opacity: 0.9
+         ####################################################
+          - type: 'usersvg'           
+            entity_index: 41
+            position:                
+                cx: 50      
+                cy: 100        
+                height: 23  
+                width: 23 
+            style: 'images'
+            images:                 
+                - default: /local/main_picture/н1.png
+
+                - wind_bearing_0: /local/main_picture/н1-ю.png
+                - wind_bearing_1: /local/main_picture/н1-юз.png
+                - wind_bearing_2: /local/main_picture/н1-з.png
+                - wind_bearing_3: /local/main_picture/н1-сз.png
+                - wind_bearing_4: /local/main_picture/н1-с.png
+                - wind_bearing_5: /local/main_picture/н1-св.png
+                - wind_bearing_6: /local/main_picture/н1-в.png
+                - wind_bearing_7: /local/main_picture/н1-юв.png
+            animations:
+                - state: '26'
+                  operator: <=
+                  image: wind_bearing_0
+                - state: '68'
+                  operator: <=
+                  image: wind_bearing_1
+                - state: '113'
+                  operator: <=
+                  image: wind_bearing_2
+                - state: '158'
+                  operator: <=
+                  image: wind_bearing_3
+                - state: '203'
+                  operator: <=
+                  image: wind_bearing_4
+                - state: '248'
+                  operator: <=
+                  image: wind_bearing_5
+                - state: '293'
+                  operator: <=
+                  image: wind_bearing_6
+                - state: '338'
+                  operator: <=
+                  image: wind_bearing_7
+                - state: '360'
+                  operator: <=
+                  image: wind_bearing_0
+            styles:
+                usersvg:
+                  stroke-width: 5em
+         ####################################################
+          # wind_bearing - направление ветра
+          - type: state
+            id: 3
+            position:
+              cx: 50
+              cy: 118
+            entity_index: 41
+            locale_tag: 'ui.card.weather.cardinal_direction.'
+            derived_entity:
+              state: |
+                [[[
+                  //const DIRECTION = ["n", "nne", "ne", "ene", "e", "ese", "se", "sse", "s", "ssw", "sw", "wsw", "w", "wnw", "nw", "nnw", ];
+                  const DIRECTION = ["N", "NNE", "NE", "ENE", "E", "ESE", "SE", "SSE", "S", "SSW", "SW", "WSW", "W", "WNW", "NW", "NNW", ];
+                  const dir = Math.floor((state / 22.5) + .5);
+                  return DIRECTION[(dir % 16)];
+                ]]]
+            styles:
+              state:
+                font-size: 7em
+                font-weight: 600
+                text-anchor: middle
+                opacity: 0.9
+         ####################################################
+          # precipitation - осадки в мм
+          - type: state
+            id: 3
+            position:
+              cx: 66
+              cy: 69
+            entity_index: 42
+            derived_entity:
+              state: >
+                [[[
+                  if (typeof(state) === 'undefined') return('0');
+                  return (state);
+                ]]]
+            styles:
+              state:
+                font-size: 9.5em
+                font-weight: 600
+                text-anchor: end
+                opacity: 0.9
+         ####################################################
+###################################################################### -4
+      - toolset: weather-forecast-4
+        position:
+          cx: 256
+          cy: 49
+        tools:
+         ####################################################
+          # Day
+          - type: state
+            id: 3
+            position:
+              cx: 50
+              cy: 8  
+            entity_index: 43
+            derived_entity:
+              state: >
+                [[[
+                  if (typeof(entity) === 'undefined') return('?');
+                  return (new Date(state).toLocaleTimeString('ru-RU',{ hour: '2-digit', minute: '2-digit' }));
+                ]]]
+            styles:
+              state:
+                font-size: 11em
+                font-weight: 800
+                text-anchor: middle
+                text-transform: capitalize
+         ####################################################
+          - type: rectex
+            position:
+              cx: 50
+              cy: 69
+              height: 109
+              width: 35
+              radius:
+                all: 1
+            styles:
+              rectex:
+                stroke-width: 0.75em       # width of stroke. 0 = no stroke.
+                stroke: '[[color_1]]'
+                fill: '[[color_0]]'
+         ####################################################
+         ####################################################
+          - type: circle
+            position:
+              cx: 50
+              cy: 30
+              radius: 12.5
+            styles:
+              circle:
+                stroke-width: 0.75em       # width of stroke. 0 = no stroke.
+                stroke: '[[color_1]]'
+                fill: var(--primary-background-color)
+         ####################################################
+          - type: circle
+            position:
+              cx: 50
+              cy: 100
+              radius: 12.5
+            styles:
+              circle:
+                stroke-width: 0.75em       # width of stroke. 0 = no stroke.
+                stroke: '[[color_1]]'
+                fill: var(--primary-background-color)
+         ####################################################
+          - type: icon
+            position:
+              cx: 36
+              cy: 47
+              icon_size: 5
+            entity_index: 45
+            styles:
+              icon:
+                fill: gray
+                opacity: 1
+         ####################################################
+          - type: icon
+            position:
+              cx: 36
+              cy: 80
+              icon_size: 5
+            entity_index: 47
+            styles:
+              icon:
+                fill: gray
+                opacity: 1
+         ####################################################
+          - type: icon
+            position:
+              cx: 36
+              cy: 68
+              icon_size: 5
+            entity_index: 49
+            styles:
+              icon:
+                fill: gray
+                opacity: 1
+         ####################################################
+          - type: icon
+            position:
+              cx: 36
+              cy: 56
+              icon_size: 5
+            entity_index: 32
+            styles:
+              icon:
+                fill: gray
+                opacity: 1
+         ####################################################
+          - type: 'usersvg'
+            id: 10
+            entity_index: 44
+            position:
+              cx: 50
+              cy: 30
+              height: 23
+              width: 23
+            style: 'images'
+            images:
+              - clear-night-night: /local/main_picture/clear-night.png
+              - cloudy-day: /local/main_picture/cloudy-day.png
+              - cloudy-night: /local/main_picture/cloudy-night.png
+              - fog-day: /local/main_picture/fog-day.png
+              - fog-night: /local/main_picture/fog-night.png
+              - hail-day: /local/main_picture/hail-day.png
+              - hail-night: /local/main_picture/hail-night.png
+              - lightning-day: /local/main_picture/lightning.png
+              - lightning-night: /local/main_picture/lightning.png
+              - partlycloudy-day: /local/main_picture/partlycloudy-day.png
+              - partlycloudy-night: /local/main_picture/partlycloudy-night.png
+              - pouring-day: /local/main_picture/pouring.png
+              - pouring-night: /local/main_picture/pouring-night.png
+              - rainy-day: /local/main_picture/rainy-day.png
+              - rainy-night: /local/main_picture/rainy-night.png
+              - snowy-day: /local/main_picture/snowy-day.png
+              - snowy-night: /local/main_picture/snowy-night.png
+              - snowy-rainy-day: /local/main_picture/snowy-rainy-day.png
+              - snowy-rainy-night: /local/main_picture/snowy-rainy-night.png
+              - sunny-day: /local/main_picture/sunny-day.png
+              - sunny-night: /local/main_picture/clear-night.png
+              - snowy-rainy-day: /local/main_picture/snowy-rainy-day.png
+              - snowy-rainy-night: /local/main_picture/snowy-rainy-night.png
+              - windy-day: /local/main_picture/windy-day.png
+              - windy-night: /local/main_picture/windy-night.png
+              - windy-variant-day: /local/main_picture/windy-variant.png
+              - windy-variant-night: /local/main_picture/windy-variant.png
+            animations:
+              - state: '[[[ return (state); ]]]'
+                image: >
+                  [[[
+                    if (states["sun.sun"].state == 'below_horizon') return (state + '-night');
+                    return (state + '-day');
+                  ]]]
+         ####################################################
+          # temperature
+          - type: state
+            position:
+              cx: 66
+              cy: 48
+            entity_index: 45
+            derived_entity:
+              state:  |
+                [[[
+                  var temp = entity.attributes.forecast[7].temperature;
+                  return temp;
+                ]]]
+            styles:
+              state:
+                font-size: 9.5em
+                font-weight: 700
+                text-anchor: end
+                opacity: 0.9
+         ####################################################
+          # templow
+          - type: state
+            id: 3
+            position:
+              cx: 65
+              cy: 57
+            entity_index: 46
+            derived_entity:
+              state:  |
+                [[[
+                  var temp = entity.attributes.forecast[7].humidity;
+                  return temp;
+                ]]]
+            styles:
+              state:
+                font-size: 9.5em
+                font-weight: 600
+                text-anchor: end
+                opacity: 0.9
+         ####################################################
+          - type: line
+            position:
+              cx: 50
+              cy: 63
+              length: 37
+              orientation: horizontal
+            styles:
+              line:
+                stroke: '[[color_1]]'
+                stroke-opacity: 1
+                stroke-width: 3
+         ####################################################
+          - type: line
+            position:
+              cx: 50
+              cy: 75
+              length: 30
+              orientation: horizontal
+            styles:
+              line:
+                stroke: '[[color_1]]'
+                stroke-opacity: 1
+                stroke-width: 3
+         ####################################################
+          # wind_speed - скорость ветра
+          - type: state
+            id: 3
+            position:
+              cx: 66
+              cy: 81
+            entity_index: 47
+            styles:
+              state:
+                font-size: 9.5em
+                font-weight: 600
+                text-anchor: end
+                opacity: 0.9
+         ####################################################
+          - type: 'usersvg'           
+            entity_index: 48
+            position:                
+                cx: 50      
+                cy: 100        
+                height: 23  
+                width: 23 
+            style: 'images'
+            images:                 
+                - default: /local/main_picture/н1.png
+
+                - wind_bearing_0: /local/main_picture/н1-ю.png
+                - wind_bearing_1: /local/main_picture/н1-юз.png
+                - wind_bearing_2: /local/main_picture/н1-з.png
+                - wind_bearing_3: /local/main_picture/н1-сз.png
+                - wind_bearing_4: /local/main_picture/н1-с.png
+                - wind_bearing_5: /local/main_picture/н1-св.png
+                - wind_bearing_6: /local/main_picture/н1-в.png
+                - wind_bearing_7: /local/main_picture/н1-юв.png
+            animations:
+                - state: '26'
+                  operator: <=
+                  image: wind_bearing_0
+                - state: '68'
+                  operator: <=
+                  image: wind_bearing_1
+                - state: '113'
+                  operator: <=
+                  image: wind_bearing_2
+                - state: '158'
+                  operator: <=
+                  image: wind_bearing_3
+                - state: '203'
+                  operator: <=
+                  image: wind_bearing_4
+                - state: '248'
+                  operator: <=
+                  image: wind_bearing_5
+                - state: '293'
+                  operator: <=
+                  image: wind_bearing_6
+                - state: '338'
+                  operator: <=
+                  image: wind_bearing_7
+                - state: '360'
+                  operator: <=
+                  image: wind_bearing_0
+            styles:
+                usersvg:
+                  stroke-width: 5em
+         ####################################################
+          # wind_bearing - направление ветра
+          - type: state
+            id: 3
+            position:
+              cx: 50
+              cy: 118
+            entity_index: 48
+            locale_tag: 'ui.card.weather.cardinal_direction.'
+            derived_entity:
+              state: |
+                [[[
+                  //const DIRECTION = ["n", "nne", "ne", "ene", "e", "ese", "se", "sse", "s", "ssw", "sw", "wsw", "w", "wnw", "nw", "nnw", ];
+                  const DIRECTION = ["N", "NNE", "NE", "ENE", "E", "ESE", "SE", "SSE", "S", "SSW", "SW", "WSW", "W", "WNW", "NW", "NNW", ];
+                  const dir = Math.floor((state / 22.5) + .5);
+                  return DIRECTION[(dir % 16)];
+                ]]]
+            styles:
+              state:
+                font-size: 7em
+                font-weight: 600
+                text-anchor: middle
+                opacity: 0.9
+         ####################################################
+          # precipitation - осадки в мм
+          - type: state
+            id: 3
+            position:
+              cx: 66
+              cy: 69
+            entity_index: 49
+            derived_entity:
+              state: >
+                [[[
+                  if (typeof(state) === 'undefined') return('0');
+                  return (state);
+                ]]]
+            styles:
+              state:
+                font-size: 9.5em
+                font-weight: 600
+                text-anchor: end
+                opacity: 0.9
+         ####################################################
+###################################################################### -4
+      - toolset: weather-forecast-4
+        position:
+          cx: 295
+          cy: 49
+        tools:
+         ####################################################
+          # Day
+          - type: state
+            id: 3
+            position:
+              cx: 50
+              cy: 8  
+            entity_index: 50
+            derived_entity:
+              state: >
+                [[[
+                  if (typeof(entity) === 'undefined') return('?');
+                  return (new Date(state).toLocaleTimeString('ru-RU',{ hour: '2-digit', minute: '2-digit' }));
+                ]]]
+            styles:
+              state:
+                font-size: 11em
+                font-weight: 800
+                text-anchor: middle
+                text-transform: capitalize
+         ####################################################
+          - type: rectex
+            position:
+              cx: 50
+              cy: 69
+              height: 109
+              width: 35
+              radius:
+                all: 1
+            styles:
+              rectex:
+                stroke-width: 0.75em       # width of stroke. 0 = no stroke.
+                stroke: '[[color_1]]'
+                fill: '[[color_0]]'
+         ####################################################
+         ####################################################
+          - type: circle
+            position:
+              cx: 50
+              cy: 30
+              radius: 12.5
+            styles:
+              circle:
+                stroke-width: 0.75em       # width of stroke. 0 = no stroke.
+                stroke: '[[color_1]]'
+                fill: var(--primary-background-color)
+         ####################################################
+          - type: circle
+            position:
+              cx: 50
+              cy: 100
+              radius: 12.5
+            styles:
+              circle:
+                stroke-width: 0.75em       # width of stroke. 0 = no stroke.
+                stroke: '[[color_1]]'
+                fill: var(--primary-background-color)
+         ####################################################
+          - type: icon
+            position:
+              cx: 36
+              cy: 47
+              icon_size: 5
+            entity_index: 52
+            styles:
+              icon:
+                fill: gray
+                opacity: 1
+         ####################################################
+          - type: icon
+            position:
+              cx: 36
+              cy: 80
+              icon_size: 5
+            entity_index: 53
+            styles:
+              icon:
+                fill: gray
+                opacity: 1
+         ####################################################
+          - type: icon
+            position:
+              cx: 36
+              cy: 68
+              icon_size: 5
+            entity_index: 56
+            styles:
+              icon:
+                fill: gray
+                opacity: 1
+         ####################################################
+          - type: icon
+            position:
+              cx: 36
+              cy: 56
+              icon_size: 5
+            entity_index: 32
+            styles:
+              icon:
+                fill: gray
+                opacity: 1
+         ####################################################
+          - type: 'usersvg'
+            id: 10
+            entity_index: 51
+            position:
+              cx: 50
+              cy: 30
+              height: 23
+              width: 23
+            style: 'images'
+            images:
+              - clear-night-night: /local/main_picture/clear-night.png
+              - cloudy-day: /local/main_picture/cloudy-day.png
+              - cloudy-night: /local/main_picture/cloudy-night.png
+              - fog-day: /local/main_picture/fog-day.png
+              - fog-night: /local/main_picture/fog-night.png
+              - hail-day: /local/main_picture/hail-day.png
+              - hail-night: /local/main_picture/hail-night.png
+              - lightning-day: /local/main_picture/lightning.png
+              - lightning-night: /local/main_picture/lightning.png
+              - partlycloudy-day: /local/main_picture/partlycloudy-day.png
+              - partlycloudy-night: /local/main_picture/partlycloudy-night.png
+              - pouring-day: /local/main_picture/pouring.png
+              - pouring-night: /local/main_picture/pouring-night.png
+              - rainy-day: /local/main_picture/rainy-day.png
+              - rainy-night: /local/main_picture/rainy-night.png
+              - snowy-day: /local/main_picture/snowy-day.png
+              - snowy-night: /local/main_picture/snowy-night.png
+              - snowy-rainy-day: /local/main_picture/snowy-rainy-day.png
+              - snowy-rainy-night: /local/main_picture/snowy-rainy-night.png
+              - sunny-day: /local/main_picture/sunny-day.png
+              - sunny-night: /local/main_picture/clear-night.png
+              - snowy-rainy-day: /local/main_picture/snowy-rainy-day.png
+              - snowy-rainy-night: /local/main_picture/snowy-rainy-night.png
+              - windy-day: /local/main_picture/windy-day.png
+              - windy-night: /local/main_picture/windy-night.png
+              - windy-variant-day: /local/main_picture/windy-variant.png
+              - windy-variant-night: /local/main_picture/windy-variant.png
+            animations:
+              - state: '[[[ return (state); ]]]'
+                image: >
+                  [[[
+                    if (states["sun.sun"].state == 'below_horizon') return (state + '-night');
+                    return (state + '-day');
+                  ]]]
+         ####################################################
+          # temperature
+          - type: state
+            position:
+              cx: 66
+              cy: 48
+            entity_index: 52
+            derived_entity:
+              state:  |
+                [[[
+                  var temp = entity.attributes.forecast[8].temperature;
+                  return temp;
+                ]]]
+            styles:
+              state:
+                font-size: 9.5em
+                font-weight: 700
+                text-anchor: end
+                opacity: 0.9
+         ####################################################
+          # templow
+          - type: state
+            id: 3
+            position:
+              cx: 65
+              cy: 57
+            entity_index: 53
+            derived_entity:
+              state:  |
+                [[[
+                  var temp = entity.attributes.forecast[8].humidity;
+                  return temp;
+                ]]]
+            styles:
+              state:
+                font-size: 9.5em
+                font-weight: 600
+                text-anchor: end
+                opacity: 0.9
+         ####################################################
+          - type: line
+            position:
+              cx: 50
+              cy: 63
+              length: 37
+              orientation: horizontal
+            styles:
+              line:
+                stroke: '[[color_1]]'
+                stroke-opacity: 1
+                stroke-width: 3
+         ####################################################
+          - type: line
+            position:
+              cx: 50
+              cy: 75
+              length: 30
+              orientation: horizontal
+            styles:
+              line:
+                stroke: '[[color_1]]'
+                stroke-opacity: 1
+                stroke-width: 3
+         ####################################################
+          # wind_speed - скорость ветра
+          - type: state
+            id: 3
+            position:
+              cx: 66
+              cy: 81
+            entity_index: 54
+            styles:
+              state:
+                font-size: 9.5em
+                font-weight: 600
+                text-anchor: end
+                opacity: 0.9
+         ####################################################
+          - type: 'usersvg'           
+            entity_index: 55
+            position:                
+                cx: 50      
+                cy: 100        
+                height: 23  
+                width: 23 
+            style: 'images'
+            images:                 
+                - default: /local/main_picture/н1.png
+
+                - wind_bearing_0: /local/main_picture/н1-ю.png
+                - wind_bearing_1: /local/main_picture/н1-юз.png
+                - wind_bearing_2: /local/main_picture/н1-з.png
+                - wind_bearing_3: /local/main_picture/н1-сз.png
+                - wind_bearing_4: /local/main_picture/н1-с.png
+                - wind_bearing_5: /local/main_picture/н1-св.png
+                - wind_bearing_6: /local/main_picture/н1-в.png
+                - wind_bearing_7: /local/main_picture/н1-юв.png
+            animations:
+                - state: '26'
+                  operator: <=
+                  image: wind_bearing_0
+                - state: '68'
+                  operator: <=
+                  image: wind_bearing_1
+                - state: '113'
+                  operator: <=
+                  image: wind_bearing_2
+                - state: '158'
+                  operator: <=
+                  image: wind_bearing_3
+                - state: '203'
+                  operator: <=
+                  image: wind_bearing_4
+                - state: '248'
+                  operator: <=
+                  image: wind_bearing_5
+                - state: '293'
+                  operator: <=
+                  image: wind_bearing_6
+                - state: '338'
+                  operator: <=
+                  image: wind_bearing_7
+                - state: '360'
+                  operator: <=
+                  image: wind_bearing_0
+            styles:
+                usersvg:
+                  stroke-width: 5em
+         ####################################################
+          # wind_bearing - направление ветра
+          - type: state
+            id: 3
+            position:
+              cx: 50
+              cy: 118
+            entity_index: 55
+            locale_tag: 'ui.card.weather.cardinal_direction.'
+            derived_entity:
+              state: |
+                [[[
+                  //const DIRECTION = ["n", "nne", "ne", "ene", "e", "ese", "se", "sse", "s", "ssw", "sw", "wsw", "w", "wnw", "nw", "nnw", ];
+                  const DIRECTION = ["N", "NNE", "NE", "ENE", "E", "ESE", "SE", "SSE", "S", "SSW", "SW", "WSW", "W", "WNW", "NW", "NNW", ];
+                  const dir = Math.floor((state / 22.5) + .5);
+                  return DIRECTION[(dir % 16)];
+                ]]]
+            styles:
+              state:
+                font-size: 7em
+                font-weight: 600
+                text-anchor: middle
+                opacity: 0.9
+         ####################################################
+          # precipitation - осадки в мм
+          - type: state
+            id: 3
+            position:
+              cx: 66
+              cy: 69
+            entity_index: 56
+            derived_entity:
+              state: >
+                [[[
+                  if (typeof(state) === 'undefined') return('0');
+                  return (state);
+                ]]]
+            styles:
+              state:
+                font-size: 9.5em
+                font-weight: 600
+                text-anchor: end
+                opacity: 0.9
+         ####################################################

@@ -1,13 +1,24 @@
 default:
   - run_script: 'script.none'
   - shadow: url(#nm-11)
-  - color_on: var(--primary-background-color)
-  - picture_on: fog-day.svg
+  - color_0: var(--color_0)
+  - color_1: var(--color_1)
+  - color_2: var(--color_2)
+  - color_3: var(--color_3)
+  - color_4: var(--color_4)
+  - picture_on: отменить.png
 
 card:
   type: 'custom:swiss-army-knife-card'
+  entities:
+    - entity: sensor.date_time_iso
+      color_0: '[[color_0]]'
+      color_1: '[[color_1]]'
+      color_2: '[[color_2]]'
+      color_3: '[[color_3]]'
+      color_4: '[[color_4]]'
 
-  aspectratio: '2/0.16'
+  aspectratio: '2/0.2'
   disable_card: false
   dev:
     debug: false
@@ -15,7 +26,6 @@ card:
     styles:
       card:
       toolsets:
-        filter: '[[shadow]]'
     toolsets:
       - toolset: card-forecast[0]
         position:
@@ -26,59 +36,120 @@ card:
           - type: rectex
             position:
               cx: 150
-              cy: 58
-              width: 200
-              height: 16
+              cy: 60
+              width: 198
+              height: 18
               radius:
-                top_left: 0
-                top_right: 0
-                bottom_right: 0
-                bottom_left: 0
+                top_left: 3
+                top_right: 3
+                bottom_right: 3
+                bottom_left: 3
             styles:
               rectex:
-                stroke: var(--primary-background-color)
-                fill: '[[color_on]]'
-                opacity: 0.1
-                filter: '[[shadow]]'
+                stroke-width: 1em       # width of stroke. 0 = no stroke.
+                stroke: '[[color_1]]'
+                fill: '[[color_0]]'
     ####################################################
           - type: 'circle'
             position:
               cx: 60
-              cy: 58
+              cy: 60
               radius: 6
             styles:
               circle:
-                opacity: 1
+                stroke-width: 1em       # width of stroke. 0 = no stroke.
+                stroke: '[[color_1]]'
                 fill: var(--primary-background-color)
+                # filter: '[[shadow]]'
     ####################################################    0
           - type: 'usersvg'           
             position:                
                 cx: 60     
-                cy: 58      
-                height: 11
-                width: 11
+                cy: 60      
+                height: 10
+                width: 10
             style: 'images'
             images:                 
                 - default: /local/main_picture/[[picture_on]]
+            # styles:
+            #   usersvg:
+            #     filter: '[[shadow]]'
     ###################################################
           - type: 'text'              
             position:                 
-                cx: 150        
-                cy: 58               
+                cx: 72        
+                cy: 60               
             text: '[[title]]'
             styles:
                 text:
-                  font-size: 10em
+                  font-size: 12em
                   font-weight: 600
                   opacity: 0.8
-                  text-anchor: center
+                  text-anchor: start
+                  fill: '[[color_2]]'
+                #   filter: '[[shadow]]'
+    # ####################################################
+    #       - type: state
+    #         id: 3
+    #         position:
+    #           cx: 247
+    #           cy: 56
+    #         #   cy: 60
+    #         entity_index: 0
+    #         derived_entity:
+    #           state: |
+    #             [[[
+    #               if (typeof(entity) === 'undefined') return('?');
+    #               return (new Date(state).toLocaleTimeString(undefined,{ hour: '2-digit', minute: '2-digit' }));
+    #             ]]]
+    #         styles:
+    #           state:
+    #             font-size: 8em
+    #             font-weight: 500
+    #             text-anchor: end
+    #             text-transform: capitalize
+    #             fill: '[[color_2]]'
+    #             # filter: '[[shadow]]'
+    # ####################################################
+    #       - type: state
+    #         id: 3
+    #         position:
+    #           cx: 247
+    #           cy: 64
+    #         #   cy: 60
+    #         entity_index: 0
+    #         derived_entity:
+    #           state: |
+    #             [[[
+    #               if (typeof(entity) === 'undefined') return('?');
+    #               return (new Date(state).toLocaleDateString(undefined,{ year: 'numeric', month: 'numeric', day: 'numeric' }));
+    #             ]]]
+    #         styles:
+    #           state:
+    #             font-size: 8em
+    #             font-weight: 500
+    #             text-anchor: end
+    #             text-transform: capitalize
+    #             fill: '[[color_2]]'
+    #             # filter: '[[shadow]]'
+    ####################################################
+          - type: line
+            position:
+              cx: 69
+              cy: 60
+              length: 14
+              orientation: vertical
+            styles:
+              line:
+                stroke: '[[color_1]]'
+                stroke-width: 1em
 ##############################################################################
           - type: rectex
             position:
               cx: 150
-              cy: 58
+              cy: 60
               width: 200
-              height: 16
+              height: 20
               radius:
                 top_left: 0
                 top_right: 0

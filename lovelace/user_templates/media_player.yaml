@@ -1,0 +1,405 @@
+#                       xy_pad:
+#                         'y':
+#                           invert: true
+#                           service: script.turn_on
+#                           service_data:
+#                             entity_id: >-
+#                               {{ ( y_percentage > 0 ? "script.tv_volume_up" :
+#                               "script.tv_volume_down" ) }}
+
+
+
+#   - type: custom:decluttering-card
+#     template: media_player
+#     variables:
+#       - entity_media: media_player.yandex_station_ff98f0298d158c9ba623d0c6
+#       - entity_time_start: sensor.time_media_mini_0
+#       - entity_time_end:   sensor.time_media_mini_1
+
+default:
+  - run_script: 'script.none'
+  - shadow: url(#nm-11)
+  - color_0: var(--color_0)
+  - color_1: var(--color_1)
+  - color_2: var(--color_2)
+
+card:
+  type: 'custom:swiss-army-knife-card'
+  entities:
+    - entity: '[[entity_media]]'
+      color_0: '[[color_0]]'
+      color_1: '[[color_1]]'
+    - entity: '[[entity_media]]' 
+      attribute: media_artist
+    - entity: '[[entity_media]]' 
+      attribute: media_title
+    - entity: '[[entity_time_start]]' 
+    - entity: '[[entity_time_end]]' 
+    - entity: '[[entity_media]]' 
+      attribute: volume_level
+      decimals: 0
+      unit: '%'
+      convert: multiply(100)
+
+########################################################################
+
+  aspectratio: '2/0.5'
+  disable_card: false
+  dev:
+    debug: false
+  layout:
+    styles:
+      card:
+      toolsets:
+    toolsets:
+      - toolset: card-title
+        position:
+          cx: 0
+          cy: 0
+        tools:
+    ####################################################
+          - type: rectex
+            position:
+              cx: 150
+              cy: 75
+              width: 198
+              height: 48
+              radius:
+                top_left: 3
+                top_right: 3
+                bottom_right: 3
+                bottom_left: 3
+            styles:
+              rectex:
+                stroke-width: 1em       # width of stroke. 0 = no stroke.
+                stroke: '[[color_1]]'
+                fill: '[[color_0]]'
+
+    ####################################################
+          - type: 'circle'
+            id: 0
+            position:
+              cx: 75
+              cy: 75
+              radius: 20
+            styles:
+              circle:
+                stroke-width: 1em       # width of stroke. 0 = no stroke.
+                stroke: '[[color_1]]'
+                fill: '[[color_0]]'
+                filter: '[[shadow]]'
+
+    ####################################################
+          - type: 'usersvg'           
+            entity_index: 0
+            position:                
+                cx: 75
+                cy: 75      
+                height: 45  
+                width: 45
+            clip_path:
+                position:
+                  cx: 50
+                  cy: 50
+                  height: 38 
+                  width: 38   
+                  radius:    
+                    all: 19    
+            style: 'images'
+            images:             
+              - default: >
+                  [[[
+                    {
+                      return (entity_config?.entity_picture ||
+                             entity.attributes?.entity_picture || 'none');
+                    }
+                  ]]]
+
+    ####################################################    Исполнитель
+          - type: state
+            position:
+              cx: 100
+              cy: 59
+            entity_index: 1
+            styles:
+              state:
+                text-anchor: start
+                font-size: 11em
+                font-weight: 600
+                fill: '[[color_2]]'
+    ####################################################    Композиция
+          - type: state
+            position:
+              cx: 100
+              cy: 73        # 72
+            entity_index: 2
+            text:
+              before: '"'
+              after: '"'
+            styles:
+              state:
+                text-anchor: start
+                font-size: 10em
+                font-weight: 500
+                fill: '[[color_2]]'
+    ####################################################    Время - текущая позиция
+          - type: rectex
+            position:
+              cx: 161
+              cy: 90
+              width: 44
+              height: 12
+              radius:
+                top_left: 1
+                top_right: 1
+                bottom_right: 1
+                bottom_left: 1
+            styles:
+              rectex:
+                stroke-width: .6em       # width of stroke. 0 = no stroke.
+                stroke: "#18ADFF"
+                fill: '[[color_0]]'
+                opacity: 1
+    ####################################################    Время - текущая позиция
+          - type: state
+            position:
+              cx: 167
+              cy: 90
+            entity_index: 3
+            styles:
+              state:
+                text-anchor: center
+                font-size: 10em
+                font-weight: 600
+                fill: '[[color_2]]'
+    ####################################################
+          - type: 'usersvg'           
+            position:                
+                cx: 146
+                cy: 90         
+                height: 9    
+                width: 9 
+            style: 'images'
+            images:             
+                - default: /local/main_picture/время_прошло.png
+    ####################################################
+          - type: line
+            position:
+              cx: 173
+              cy: 81
+              length: 146
+              orientation: horizontal
+            styles:
+              line:
+                stroke: '[[color_1]]'
+                stroke-width: 3
+    ####################################################    Время - осталось
+          - type: rectex
+            position:
+              cx: 224
+              cy: 90
+              width: 44
+              height: 12
+              radius:
+                top_left: 1
+                top_right: 1
+                bottom_right: 1
+                bottom_left: 1
+            styles:
+              rectex:
+                stroke-width: .6em       # width of stroke. 0 = no stroke.
+                stroke: red
+                fill: '[[color_0]]'
+                opacity: 1
+    ####################################################    Время - осталось
+          - type: state
+            position:
+              cx: 230
+              cy: 90
+            entity_index: 4
+            styles:
+              state:
+                text-anchor: center
+                font-size: 10em
+                font-weight: 600
+                fill: '[[color_2]]'
+    ####################################################    Время - осталось
+          - type: 'usersvg'           
+            position:                
+                cx: 209    
+                cy: 90         
+                height: 9    
+                width: 9 
+            style: 'images'
+            images:             
+                - default: /local/main_picture/время_осталось.png
+    ####################################################    Громкость
+          - type: rectex
+            position:
+              cx: 118
+              cy: 90
+              width: 36
+              height: 12
+              radius:
+                top_left: 1
+                top_right: 1
+                bottom_right: 1
+                bottom_left: 1
+            styles:
+              rectex:
+                stroke-width: .6em       # width of stroke. 0 = no stroke.
+                stroke: orange
+                fill: '[[color_0]]'
+                opacity: 1
+    ####################################################    Громкость
+          - type: state
+            position:
+              cx: 124
+              cy: 90
+            entity_index: 5
+            styles:
+              state:
+                text-anchor: center
+                font-size: 10em
+                font-weight: 600
+                fill: '[[color_2]]'
+              uom: 
+                fill: '[[color_2]]'
+                font-weight: 900
+
+    ####################################################    Громкость
+          - type: 'usersvg'           
+            position:                
+                cx: 107  
+                cy: 90         
+                height: 9    
+                width: 9 
+            style: 'images'
+            images:             
+                - default: /local/main_picture/громкость.png
+
+    ####################################################
+          - type: 'usersvg'           
+            entity_index: 0
+            position:                
+                cx: 192.5    
+                cy: 90       
+                height: 13    
+                width: 13
+            style: 'images'
+            images:             
+                - picture_off: /local/main_picture/кнопка_пауза.png
+                - picture_on: /local/main_picture/кнопка_играть_1.png
+                - picture_unavailable: /local/main_picture/внимание.png
+            animations:
+                - state: 'playing'
+                  image: picture_on
+                - state: 'paused'
+                  image: picture_off
+                - state: 'unavailable'
+                  image: picture_unavailable
+    ####################################################
+          - type: rectex
+            position:
+              cx: 150
+              cy: 75
+              width: 200
+              height: 50
+              radius:
+                top_left: 0
+                top_right: 0
+                bottom_right: 0
+                bottom_left: 0
+            styles:
+              rectex:
+                stroke: var(--primary-background-color)
+                opacity: 0
+            user_actions:
+                tap_action:
+                  haptic: success
+                  actions:
+                    - action: call-service
+                      service: honeycomb
+                      service_data:
+                        size: 300
+                        spacing: 10
+                        entity: entity
+                        buttons:
+                
+                          - icon: mdi:play-pause
+                            color_type: icon
+                            color: '#B718FF'
+                            styles:
+                              icon:
+                                - width: 70%
+                            tap_action:
+                              action: call-service
+                              service: media_player.media_play_pause            #Play/pause
+                              service_data:
+                                entity_id: '[[entity_media]]'
+                
+                          - icon: mdi:music-circle-outline
+                            color_type: icon
+                            color: '#B718FF'
+                            styles:
+                              icon:
+                                - width: 70%
+                            tap_action:
+                              action: call-service
+                              service: media_player.play_media 
+                              service_data:
+                                entity_id: '[[entity_media]]'
+                                media_content_id: Включи мою любимую музыку вперемешку
+                                # media_content_id: перемотай на 10 секунд вперед
+                                media_content_type: command
+
+                          - icon: mdi:volume-plus
+                            autoclose: false
+                            color_type: icon
+                            color: '#187FFF'
+                            styles:
+                              icon:
+                                - width: 70%
+                            tap_action:
+                              action: call-service
+                              service: media_player.volume_up                   #Volume down
+                              service_data:
+                                entity_id: '[[entity_media]]'
+                
+                          - icon: mdi:skip-next-outline
+                            color_type: icon
+                            color: '#B718FF'
+                            styles:
+                              icon:
+                                - width: 70%
+                            tap_action:
+                              action: call-service
+                              service: media_player.media_next_track 
+                              service_data:
+                                entity_id: '[[entity_media]]'
+                
+                          - icon: mdi:skip-previous-outline
+                            color_type: icon
+                            color: '#B718FF'
+                            # autoclose: false
+                            styles:
+                              icon:
+                                - width: 70%
+                            tap_action:
+                              action: call-service
+                              service: media_player.media_previous_track 
+                              service_data:
+                                entity_id: '[[entity_media]]'
+                
+                          - icon: mdi:volume-minus
+                            color_type: icon
+                            color: '#187FFF'
+                            autoclose: false
+                            styles:
+                              icon:
+                                - width: 70%
+                            tap_action:
+                              action: call-service
+                              service: media_player.volume_down 
+                              service_data:
+                                entity_id: '[[entity_media]]'

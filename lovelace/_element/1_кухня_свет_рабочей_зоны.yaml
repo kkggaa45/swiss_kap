@@ -1,0 +1,14 @@
+type: custom:decluttering-card
+template: apple_switch_toggle
+variables:
+  - entity_switch: switch.svet_kuhnia_rabota_left                ##### Здесь указать сенсор
+  - name_switch: Кухня
+  - picture_on: лампа-вкл.png
+  - picture_off: лампа-выкл.png
+  - shadow: url(#nm-1)                                 
+  - color_on: '#f2c9c9'                           
+  - text_on: 'Включен'                           
+  - text_off: 'Выключен'    
+  - str_1: 'Свет'
+  - str_2: 'рабочей зоны'
+  - run_script: 'script.switch_1'                  

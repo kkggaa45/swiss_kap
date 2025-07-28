@@ -1,0 +1,15 @@
+### протечка_туалет
+
+type: custom:decluttering-card
+template: apple_sensor_script
+variables:
+  - entity_sensor: binary_sensor.lumi_lumi_sensor_wleak_aq1_moisture_2               
+  - entity_battery: sensor.lumi_lumi_sensor_wleak_aq1_battery_2            
+  - name_sensor: Туалет
+  - picture_on: протечка_да.png
+  - picture_off: протечка_нет.png
+  - color_on: '#f2c9c9'                           
+  - text_on: 'Утечка'                           
+  - text_off: 'Сухо'    
+  - str_1: 'Под'
+  - str_2: 'унитазом'

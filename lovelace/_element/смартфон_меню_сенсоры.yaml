@@ -1,0 +1,80 @@
+### смартфон_меню_сенсоры
+
+type: custom:decluttering-card
+template: apple_all_sensor_1x16
+variables:
+  - run_script: 'script.script_phone_zigbee'                               
+
+  - entity_01: binary_sensor.protechka_kuhnia_water_leak      ### Протечка посудомойка
+  - picture_01_on: протечка_да.png
+  - picture_01_off: протечка_нет.png
+  - entity_02: binary_sensor.protechka_tualet_water_leak      ### Протечка унитаз
+  - picture_02_on: протечка_да.png
+  - picture_02_off: протечка_нет.png
+  - entity_03: binary_sensor.protechka_vanna_stiralka_water_leak        ### Протечка стиралка
+  - picture_03_on: протечка_да.png
+  - picture_03_off: протечка_нет.png
+  - entity_04: binary_sensor.protechka_vanna_vanna_water_leak      ### Протечка ванная
+  - picture_04_on: протечка_да.png
+  - picture_04_off: протечка_нет.png
+
+  - entity_05: binary_sensor.otkr_tualet_contact        ### Дверь в туалет
+  - picture_05_on: дверь-откр.png
+  - picture_05_off: дверь-закр.png
+
+  - entity_06: binary_sensor.otkr_vanna_contact      ### Дверь в ванная
+  - picture_06_on: дверь-откр.png
+  - picture_06_off: дверь-закр.png
+
+  - entity_07: binary_sensor.otkr_vhod_contact                         ### Дверь в коридор
+  - picture_07_on: дверь-откр.png
+  - picture_07_off: дверь-закр.png
+
+  - entity_08: binary_sensor.otkr_lyuk_vodoprovod_contact              ### Дверка люк-вода
+  - picture_08_on: люк_откр.png
+  - picture_08_off: люк_закр.png
+
+  - entity_09: switch.polotence_vanna             ### Дверка люк-вода
+  - picture_09_on: полотенцесушитель.png
+  #- picture_09_off: люк_закр.png
+
+  - entity_10: group.ventilator              ### Окно левое лоджия
+  - picture_10_on: вентилятор_1.png
+  - picture_10_off: вентилятор_2.png
+
+
+
+  - entity_11: binary_sensor.otkr_lodgia_okno_levoe_contact              ### Окно левое лоджия
+  - picture_11_on: окно_откр.png
+  - picture_11_off: окно_закр.png
+
+  - entity_12: binary_sensor.otkr_lodgia_okno_pravoe_contact              ### Окно правое лоджия
+  - picture_12_on: окно_откр.png
+  - picture_12_off: окно_закр.png
+
+  - entity_13: binary_sensor.otkr_kuhnia_okno_contact                ### Окно кухня
+  - picture_13_on: окно_откр.png
+  - picture_13_off: окно_закр.png
+
+  - entity_14: input_boolean.danalock                                    ### Замок входной двери
+  - picture_14_on: замок_откр.png
+  - picture_14_off: замок_закр.png
+
+  - entity_15: group.prisutstvie_kvartira                               ### 
+  - picture_15_on: датчик_движения_да.png
+  - picture_15_off: датчик_движения_нет.png
+
+
+
+  - entity_16: group.svet_kvartira                                      ### 
+  - picture_16_on: лампа-вкл.png
+  - picture_16_off: лампа-выкл.png
+
+
+  - entity_17: switch.voda_kholodnaia      ### Протечка ванная
+  - picture_17_on: кран_с_водой_холод.png
+  - picture_17_off: кран_без_воды_холод.png
+
+  - entity_18: switch.voda_goriachaia      ### Протечка ванная
+  - picture_18_on: кран_с_водой_тепло.png
+  - picture_18_off: кран_без_воды_тепло.png

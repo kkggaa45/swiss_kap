@@ -1,0 +1,39 @@
+type: vertical-stack
+cards:
+  - type: custom:decluttering-card
+    template: header_title_1_line
+    variables:
+      - title: Пргоноз погоды на 6 дней
+    #   - run_script: 'script.browser_exit'
+      - picture_on: fog-day.png 
+
+  - type: custom:decluttering-card
+    template: weather_1d
+    variables:
+      - shift_d: 0
+      - entity_weather: sensor.forecast_home_daily
+  - type: custom:decluttering-card
+    template: weather_1d
+    variables:
+      - shift_d: 1
+      - entity_weather: sensor.forecast_home_daily
+  - type: custom:decluttering-card
+    template: weather_1d
+    variables:
+      - shift_d: 2
+      - entity_weather: sensor.forecast_home_daily
+  - type: custom:decluttering-card
+    template: weather_1d
+    variables:
+      - shift_d: 3
+      - entity_weather: sensor.forecast_home_daily
+  - type: custom:decluttering-card
+    template: weather_1d
+    variables:
+      - shift_d: 4
+      - entity_weather: sensor.forecast_home_daily
+  - type: custom:decluttering-card
+    template: weather_1d
+    variables:
+      - shift_d: 5
+      - entity_weather: sensor.forecast_home_daily

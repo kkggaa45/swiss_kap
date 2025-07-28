@@ -1,0 +1,8 @@
+### смартфон_кнопка_погода
+
+type: custom:decluttering-card
+template: header_title_1_line_time
+variables:
+  - title: Погода
+  - run_script: 'script.browser_exit'
+  - picture_on: отменить.png 

@@ -1,0 +1,8 @@
+### смартфон_кнопка_спальня
+
+type: custom:decluttering-card
+template: header_title_1_line_time
+variables:
+  - title: Спальня
+  - run_script: 'script.browser_exit'
+  - picture_on: отменить.png 

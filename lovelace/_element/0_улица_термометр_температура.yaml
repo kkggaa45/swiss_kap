@@ -1,0 +1,12 @@
+type: custom:decluttering-card
+template: apple_termo_history_script
+variables:
+  - entity_sensor: sensor.temper_ulica_temperature
+  - entity_sensor_min: sensor.temper_ulica_temperature_min_1
+  - entity_sensor_max: sensor.temper_ulica_temperature_max_1
+  - entity_battery: sensor.temper_ulica_battery            ##### Здесь указать сенсор заряда батарейки
+  - decimals: 1
+  - name_sensor: За окном
+  #- name_sensor: Улица
+  - picture_on: температура.png
+  - run_script: 'script.m40'                               

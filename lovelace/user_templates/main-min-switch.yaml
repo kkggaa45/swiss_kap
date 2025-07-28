@@ -218,6 +218,52 @@ card:
                 stroke-linecap: butt
 
     ####################################################
+          - type: sparkline
+            position:
+              cx: 138
+              cy: 52
+              width: 115
+              height: 50
+              margin:
+                l: 0
+                x: 0
+                y: 0
+                r: 0
+                t: 0
+                b: 2
+            entity_index: 2
+            entity_indexes:
+              - entity_index: 2
+            expose_entities:
+              - min: sak_sensor.graph_0_min
+              - max: sak_sensor.graph_0_max
+              - avg: sak_sensor.graph_0_avg
+            period:
+              rolling_window:
+                duration:
+                  hour: 24
+                bins: 
+                  per_hour: 1
+            sparkline:
+              show:
+                chart_type: line
+                fill: none
+                points: true
+              line:
+                show_dots: false
+                fill: fade
+                line_width : 2
+              colorstops_transition: smooth
+              colorstops:
+                colors:
+                  - value: 0
+                    color: lightblue
+              styles:
+                area_mask_above:
+                  fill: url(#sak-sparkline-area-mask-tb-3)
+                area_mask_below:
+                  fill: url(#sak-sparkline-area-mask-tb-0)
+    ####################################################
           - type: state
             position:
               cx: 203

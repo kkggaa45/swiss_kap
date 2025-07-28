@@ -1,0 +1,1164 @@
+  type: picture-elements
+  image: /local/Plan3D/_Общий1.png
+  elements:
+### Визуализация
+### Детская - Визуализация
+    ### Визуализация - Детская-рабочая
+    - action: none
+      entity: switch.svet_detskay_left
+      hold_action:
+        action: none
+      image: /local/Plan3D/Детская-рабочая1.png
+      state_filter:
+        'off': opacity(0%)
+        'on': opacity(100%)
+      style:
+        left: 50%
+        top: 50%
+        width: 100%
+      tap_action:
+        action: none
+      type: image
+    ### Визуализация - Детская-отдыха
+    - action: none
+      entity: switch.svet_detskay_right
+      hold_action:
+        action: none
+      image: /local/Plan3D/Детская-отдыха1.png
+      state_filter:
+        'off': opacity(0%)
+        'on': opacity(100%)
+      style:
+        left: 50%
+        top: 50%
+        width: 100%
+      tap_action:
+        action: none
+      type: image
+    ### Визуализация - Детская-полка
+    - action: none
+      entity: switch.svet_polki_v_detskoi
+      hold_action:
+        action: none
+      image: /local/Plan3D/Детская-полка1.png
+      state_filter:
+        'off': opacity(0%)
+        'on': opacity(100%)
+      style:
+        left: 50%
+        top: 50%
+        width: 100%
+      tap_action:
+        action: none
+      type: image
+### Спальня - Визуализация
+    ### Визуализация - Спальня-подсветка
+    - action: none
+      entity: switch.svet_potolka_v_spalne
+      hold_action:
+        action: none
+      image: /local/Plan3D/Спальня-подсветка1.png
+      state_filter:
+        'off': opacity(0%)
+        'on': opacity(100%)
+      style:
+        left: 50%
+        top: 50%
+        width: 100%
+      tap_action:
+        action: none
+      type: image
+    ### Визуализация - Спальня
+    - action: none
+      entity: switch.svet_v_spalne
+      hold_action:
+        action: none
+      image: /local/Plan3D/Спальня1.png
+      state_filter:
+        'off': opacity(0%)
+        'on': opacity(100%)
+      style:
+        left: 50%
+        top: 50%
+        width: 100%
+      tap_action:
+        action: none
+      type: image
+### Прихожая - Визуализация
+    ### Визуализация - Ванная
+    - action: none
+      entity: switch.svet_tualet_vanna_l2
+      hold_action:
+        action: none
+      image: /local/Plan3D/Ванная1.png
+      state_filter:
+        'off': opacity(0%)
+        'on': opacity(100%)
+      style:
+        left: 50%
+        top: 50%
+        width: 100%
+      tap_action:
+        action: none
+      type: image
+    ### Визуализация - Туалет
+    - action: none
+      entity: switch.svet_tualet_vanna_l1
+      hold_action:
+        action: none
+      image: /local/Plan3D/Туалет1.png
+      state_filter:
+        'off': opacity(0%)
+        'on': opacity(100%)
+      style:
+        left: 50%
+        top: 50%
+        width: 100%
+      tap_action:
+        action: none
+      type: image
+    ### Визуализация - Кладовка
+    - action: none
+      entity: switch.svet_koridor_center
+      hold_action:
+        action: none
+      image: /local/Plan3D/Кладовка1.png
+      state_filter:
+        'off': opacity(0%)
+        'on': opacity(80%)
+      style:
+        left: 50%
+        top: 50%
+        width: 100%
+      tap_action:
+        action: none
+      type: image
+    ### Визуализация - Коридор
+    - action: none
+      entity: switch.svet_koridor_right
+      hold_action:
+        action: none
+      image: /local/Plan3D/Коридор1.png
+      state_filter:
+        'off': opacity(0%)
+        'on': opacity(100%)
+      style:
+        left: 50%
+        top: 50%
+        width: 100%
+      tap_action:
+        action: none
+      type: image
+    ### Визуализация - Коридор-подсветка
+    - action: none
+      entity: switch.svet_koridor_left
+      hold_action:
+        action: none
+      image: /local/Plan3D/Коридор-подсветка1.png
+      state_filter:
+        'off': opacity(0%)
+        'on': opacity(100%)
+      style:
+        left: 50%
+        top: 50%
+        width: 100%
+      tap_action:
+        action: none
+      type: image
+### Лоджия - Визуализация
+    ### Визуализация - Лоджия
+    - action: none
+      entity: switch.svet_trekh_lamp_na_lodzhii
+      hold_action:
+        action: none
+      image: /local/Plan3D/Лоджия1.png
+      state_filter:
+        'off': opacity(0%)
+        'on': opacity(100%)
+      style:
+        left: 50%
+        top: 50%
+        width: 100%
+      tap_action:
+        action: none
+      type: image
+    ### Визуализация - Лоджия-кладовка
+    - action: none
+      entity: switch.svet_dvukh_lamp_na_lodzhii
+      hold_action:
+        action: none
+      image: /local/Plan3D/Лоджия-кладовка1.png
+      state_filter:
+        'off': opacity(0%)
+        'on': opacity(100%)
+      style:
+        left: 50%
+        top: 50%
+        width: 100%
+      tap_action:
+        action: none
+      type: image
+### Кухня - Визуализация
+    ### Визуализация - Кухня-отдыха
+    - action: none
+      entity: switch.svet_kuhnia_otdih_right
+      hold_action:
+        action: none
+      image: /local/Plan3D/Кухня-отдыха1.png
+      state_filter:
+        'off': opacity(0%)
+        'on': opacity(100%)
+      style:
+        left: 50%
+        top: 50%
+        width: 100%
+      tap_action:
+        action: none
+      type: image
+    ### Визуализация - Кухня-рабочая
+    - action: none
+      entity: switch.svet_kuhnia_rabota_left
+      hold_action:
+        action: none
+      image: /local/Plan3D/Кухня-рабочая1.png
+      state_filter:
+        'off': opacity(0%)
+        'on': opacity(100%)
+      style:
+        left: 50%
+        top: 50%
+        width: 100%
+      tap_action:
+        action: none
+      type: image
+    ### Визуализация - Кухня-стол
+    - action: none
+      entity: switch.svet_kuhnia_rabota_right
+      hold_action:
+        action: none
+      image: /local/Plan3D/Кухня-стол1.png
+      state_filter:
+        'off': opacity(0%)
+        'on': opacity(100%)
+      style:
+        left: 50%
+        top: 50%
+        width: 100%
+      tap_action:
+        action: none
+      type: image
+    ### Визуализация - Кухня-полка
+    - action: none
+      entity: switch.svet_kuhnia_polka
+      hold_action:
+        action: none
+      image: /local/Plan3D/Кухня-полка1.png
+      state_filter:
+        'off': opacity(0%)
+        'on': opacity(100%)
+      style:
+        left: 50%
+        top: 50%
+        width: 100%
+      tap_action:
+        action: none
+      type: image
+    ### Визуализация - пустая
+    - action: none
+      entity: switch.l11_svet_rabochei_zony_kukhni
+      hold_action:
+        action: none
+      image: /local/Plan3D/null1.png
+      state_filter:
+        'off': opacity(0%)
+        'on': opacity(100%)
+      style:
+        left: 50%
+        top: 50%
+        width: 100%
+      tap_action:
+        action: none
+      type: image
+### Выключатель
+### Детская - Выключатель
+    ### Выключатель - Детская-рабочая
+    - type: image
+      entity: switch.svet_detskay_left
+      style:
+        top: 71.9%
+        left: 40%
+        width: 4%
+      tap_action:
+        action: toggle
+      hold_action:
+        action: none
+      state_image:
+        "on": /local/Plan3D/Лампа-вкл1.png
+        "off": /local/Plan3D/Лампа-выкл1.png
+    ### Выключатель - Детская-отдыха
+    - type: image
+      entity: switch.svet_detskay_right
+      style:
+        top: 71.1%
+        left: 56.3%
+        width: 4%
+      tap_action:
+        action: toggle
+      hold_action:
+        action: none
+      state_image:
+        "on": /local/Plan3D/Лампа-вкл1.png
+        "off": /local/Plan3D/Лампа-выкл1.png
+    ### Выключатель - Детская-полка
+    - type: image
+      entity: switch.svet_polki_v_detskoi
+      style:
+        top: 92%
+        left: 35%
+        width: 4%
+      tap_action:
+        action: toggle
+      hold_action:
+        action: none
+      state_image:
+        "on": /local/Plan3D/Лампа-вкл1.png
+        "off": /local/Plan3D/Лампа-выкл1.png
+### Спальня - Выключатель
+    ### Выключатель - Спальня-подсветка
+    - type: image
+      entity: switch.svet_potolka_v_spalne
+      style:
+        top: 53%
+        left: 58%
+        width: 4%
+      tap_action:
+        action: toggle
+      hold_action:
+        action: none
+      state_image:
+        "on": /local/Plan3D/Подсветка-вкл1.jpeg
+        "off": /local/Plan3D/Подсветка-выкл1.jpeg
+    ### Выключатель - Спальня
+    - type: image
+      entity: switch.svet_v_spalne
+      style:
+        top: 45%
+        left: 57.5%
+        width: 4%
+      tap_action:
+        action: toggle
+      hold_action:
+        action: none
+      state_image:
+        "on": /local/Plan3D/Лампа-вкл1.png
+        "off": /local/Plan3D/Лампа-выкл1.png
+### Прихожая - Выключатель
+    ### Выключатель - Ванная
+    - type: image
+      entity: switch.svet_tualet_vanna_l2
+      style:
+        top: 10.1%
+        left: 82.7%
+        width: 4%
+      tap_action:
+        action: toggle
+      hold_action:
+        action: none
+      state_image:
+        "on": /local/Plan3D/Лампа-вкл1.png
+        "off": /local/Plan3D/Лампа-выкл1.png
+    ### Выключатель - Туалет
+    - type: image
+      entity: switch.svet_tualet_vanna_l1
+      style:
+        top: 11.4%
+        left: 65.1%
+        width: 4%
+      tap_action:
+        action: toggle
+      hold_action:
+        action: none
+      state_image:
+        "on": /local/Plan3D/Лампа-вкл1.png
+        "off": /local/Plan3D/Лампа-выкл1.png
+    ### Выключатель - Кладовка
+    - type: image
+      entity: switch.svet_koridor_center
+      style:
+        top: 57%
+        left: 93%
+        width: 4%
+      tap_action:
+        action: toggle
+      hold_action:
+        action: none
+      state_image:
+        "on": /local/Plan3D/Лампа-вкл1.png
+        "off": /local/Plan3D/Лампа-выкл1.png
+    ### Выключатель - Коридор
+    - type: image
+      entity: switch.svet_koridor_right
+      style:
+        top: 38%
+        left: 73%
+        width: 4%
+      tap_action:
+        action: toggle
+      hold_action:
+        action: none
+      state_image:
+        "on": /local/Plan3D/Лампа-вкл1.png
+        "off": /local/Plan3D/Лампа-выкл1.png
+    ### Выключатель - Коридор-подсветка
+    - type: image
+      entity: switch.svet_koridor_left
+      style:
+        top: 46%
+        left: 73.5%
+        width: 4%
+      tap_action:
+        action: toggle
+      hold_action:
+        action: none
+      state_image:
+        "on": /local/Plan3D/Подсветка-вкл1.jpeg
+        "off": /local/Plan3D/Подсветка-выкл1.jpeg
+### Лоджия - Выключатель
+    ### Выключатель - Лоджия
+    - type: image
+      entity: switch.svet_trekh_lamp_na_lodzhii
+      style:
+        top: 47.5%
+        left: 20%
+        width: 4%
+      tap_action:
+        action: toggle
+      hold_action:
+        action: none
+      state_image:
+        "on": /local/Plan3D/Лампа-вкл1.png
+        "off": /local/Plan3D/Лампа-выкл1.png
+    ### Выключатель - Лоджия-кладовка
+    - type: image
+      entity: switch.svet_dvukh_lamp_na_lodzhii
+      style:
+        top: 55%
+        left: 19.2%
+        width: 4%
+      tap_action:
+        action: toggle
+      hold_action:
+        # action: call-service
+        # service: script.script_help_kuhnia
+
+
+
+        action: none                       ##     script_help_kuhnia
+      state_image:
+        "on": /local/Plan3D/Лампа-вкл1.png
+        "off": /local/Plan3D/Лампа-выкл1.png
+### Кухня - Выключатель
+    ### Выключатель - Кухня-отдыха
+    - type: image
+      entity: switch.svet_kuhnia_otdih_right
+      style:
+        top: 10%
+        left: 24%
+        width: 4%
+      tap_action:
+        action: toggle
+      hold_action:
+        action: none
+      state_image:
+        "on": /local/Plan3D/Лампа-вкл1.png
+        "off": /local/Plan3D/Лампа-выкл1.png
+    ### Выключатель - Кухня-рабочая
+    - type: image
+      entity: switch.svet_kuhnia_rabota_left
+      style:
+        top: 10%
+        left: 44%
+        width: 4%
+      tap_action:
+        action: toggle
+      hold_action:
+        action: none
+      state_image:
+        "on": /local/Plan3D/Лампа-вкл1.png
+        "off": /local/Plan3D/Лампа-выкл1.png
+    ### Выключатель - Кухня-стол
+    - type: image
+      entity: switch.svet_kuhnia_rabota_right
+      style:
+        top: 11.5%
+        left: 37.5%
+        width: 4%
+      tap_action:
+        action: toggle
+      hold_action:
+        action: none
+      state_image:
+        "on": /local/Plan3D/Лампа-вкл1.png
+        "off": /local/Plan3D/Лампа-выкл1.png
+    ### Выключатель - Кухня-полка
+    - type: image
+      entity: switch.svet_kuhnia_polka
+      style:
+        top: 28.5%
+        left: 22%
+        width: 4%
+      tap_action:
+        action: toggle
+      hold_action:
+
+
+
+
+
+
+
+
+        action: call-service
+        service: script.script_help_kuhnia
+        # action: none
+
+
+
+
+
+
+
+
+
+
+
+      state_image:
+        "on": /local/Plan3D/Лампа-вкл1.png
+        "off": /local/Plan3D/Лампа-выкл1.png
+        
+#     ### Датчик открытого окна
+#     - type: image
+#       entity: binary_sensor.0x000d6f00133610ac_contact
+#       style:
+#         top: 19.5%
+#         left: 10.5%
+#         width: 3%
+#       hold_action:
+#         action: none
+#       state_image:
+#         "on": /local/Plan3D/окно2.png
+#         "off": /local/Plan3D/null1.png
+#       tap_action:
+#         action: fire-dom-event
+
+#     ### Датчик утечки на кухне
+#     - type: image
+#       entity: binary_sensor.lumi_lumi_sensor_wleak_aq1_50e67a02_ias_zone
+#       style:
+#         top: 18.3%
+#         left: 48.6%
+#         width: 3%
+#       hold_action:
+#         action: none
+#       state_image:
+#         "on": /local/Plan3D/Протечка.gif
+# #        "off": /local/Plan3D/Протечка.gif
+#         "off": /local/Plan3D/null1.png
+#       tap_action:
+#         action: fire-dom-event
+
+# binary_sensor.lumi_lumi_sensor_wleak_aq1_50e67a02_ias_zone      раковина-кухня.png
+# binary_sensor.lumi_lumi_sensor_wleak_aq1_2b9cbc06_ias_zone      кнопка-туалет.png
+# binary_sensor.lumi_lumi_sensor_wleak_aq1_04b0d306_ias_zone      стиральная-машина.png
+# binary_sensor.lumi_lumi_sensor_wleak_aq1_fac94202_ias_zone      кнопка-ванная.png
+
+#     ### Кондиционер на кухне
+#     - type: image
+#       entity: climate.konditsioner_2
+#       style:
+#         top: 9%
+#         left: 14.6%
+#         width: 6%
+#       hold_action:
+#         action: none
+#       state_image:
+#         "cool": /local/Plan3D/condizionatore_soggiorno.svg
+#         "heat": /local/Plan3D/солнце.gif
+#         "off": /local/Plan3D/uv.png
+#       tap_action:
+#         action: fire-dom-event
+#         browser_mod:
+#           command: popup
+#           title: []
+#           hide_header: true
+#           large: false
+#           deviceID:
+#             - this
+#           card:
+#             type: custom:layout-card
+#             layout_type: horizontal
+#             layout:
+#               max_cols: 1
+#               width: 280
+#             cards:
+#               - type: custom:button-card
+#                 name: Управление климатом
+#                 template: button_zagolovok
+
+#               - type: thermostat
+#                 entity: climate.konditsioner_2
+#                 name: []
+
+# ### СВАП карточка 
+#               - type: custom:swipe-card
+#                 card_width: 400px
+#                 start_card: 1
+#                 parameters:
+#                   effect: cube              # coverflov, flip, cube
+#                   grabCursor: true
+#                   centeredSlides: true
+#                   slidesPerView: auto
+#                   coverflowEffect:
+#                     rotate: 50
+#                     stretch: 0
+#                     deptch: 100
+#                     modifier: 1
+#                     SlideShadows: false
+#                   pagination: null
+#                   type: bullets
+#                 cards: 
+
+#                   - type: vertical-stack
+#                     cards:
+
+#         ### Разделитель
+#                       - type: custom:button-card
+#                         name: Температура
+#                         template: button_zagolovok
+
+#                       - type: grid
+#                         columns: 2
+#                         square: false
+#                         cards:
+    
+#                           - type: custom:button-card
+#                             entity: sensor.aqara2_temperature
+#                             name: Кухня
+#                             template: button_sensor_termo_max_t
+    
+#                           - type: custom:button-card
+#                             entity: sensor.aqara5_temperature
+#                             name: Прихожая
+#                             template: button_sensor_termo_max_t
+
+#                       - type: 'custom:apexcharts-card'
+#                         header:
+#                             title: Температура
+#                             show: false
+#                             show_states: false
+#                             colorize_states: true
+#                         update_interval: 10min
+#                         graph_span: 2d
+#                         experimental:
+#                             brush: false
+#                         apex_config:
+#                             tooltip:
+#                               enabled: true
+#                             yaxis:
+#                               - show: true
+#                                 decimalsInFloat: 0   
+#                                 labels:
+#                                   style:
+#                                     fontSize: 14px
+#                                 forceNiceScale: false                  
+#                             xaxis:
+#                               axisBorder:
+#                                 show: true
+#                               labels:
+#                                 style:
+#                                   fontSize: 14px
+#                             chart:
+#                               height: 'auto'
+#                             grid:
+#                               show: true
+#                             legend:
+#                               show: true
+#                             dataLabels:
+#                               enabled: false
+#                             stroke:
+#                               width: 2          # толщина линии
+#                               curve: smooth
+#                             fill:
+#                               type: gradient
+#                               gradient:
+#                                 type: vertical
+#                                 shadeIntensity: 0.2
+#                                 inverseColors: false
+#                                 opacityFrom: 0.2
+#                                 opacityTo: 0.2
+#                                 stops:
+#                                   - [0, 50, 100]              
+#                         series:
+#                             - entity: sensor.aqara2_temperature
+#                               name: Кухня
+#                               type: area
+#                               color: green
+#                               fill_raw: last
+#                               float_precision: 1
+#                               group_by:
+#                                 duration: 30min
+#                                 func: avg
+#                               show:
+#                                 in_brush: true
+#                                 in_chart: true
+#                                 legend_value: false             # в легенде текущие показатели
+#                             - entity: sensor.aqara5_temperature
+#                               name: Прихожая
+#                               type: area
+#                               color: purple
+#                               fill_raw: last
+#                               float_precision: 1
+#                               group_by:
+#                                 duration: 30min
+#                                 func: avg
+#                               show:
+#                                 in_brush: true
+#                                 in_chart: true
+#                                 legend_value: false             # в легенде текущие показатели
+
+#                     ### Разделитель
+#                       - type: custom:button-card
+#                         aspect_ratio: 10/1       # соотношение высоты заголовка ко всему окну
+#                         template: button_zagolovok_null
+
+#                   - type: vertical-stack
+#                     cards:
+
+#         ### Разделитель
+#                       - type: custom:button-card
+#                         name: Влажность
+#                         template: button_zagolovok
+
+#                       - type: grid
+#                         columns: 2
+#                         square: false
+#                         cards:
+    
+#                           - type: custom:button-card
+#                             entity: sensor.aqara2_humidity
+#                             name: Кухня
+#                             template: button_sensor_termo_max_h
+    
+#                           - type: custom:button-card
+#                             entity: sensor.aqara5_humidity
+#                             name: Прихожая
+#                             template: button_sensor_termo_max_h
+    
+#                         ### График влажности в квартире
+#                       - type: 'custom:apexcharts-card'
+#                         header:
+#                             title: Влажность
+#                             show: false
+#                             show_states: false
+#                             colorize_states: true
+#                         update_interval: 10min
+#                         graph_span: 2d
+#                         experimental:
+#                             brush: false
+#                         apex_config:
+#                             tooltip:
+#                               enabled: true
+#                             yaxis:
+#                               - show: true
+#                                 decimalsInFloat: 0   
+#                                 labels:
+#                                   style:
+#                                     fontSize: 14px
+#                                 forceNiceScale: false                  
+#                             xaxis:
+#                               axisBorder:
+#                                 show: true
+#                               labels:
+#                                 style:
+#                                   fontSize: 14px
+#                             chart:
+#                               height: 'auto'
+#                             grid:
+#                               show: true
+#                             legend:
+#                               show: true
+#                             dataLabels:
+#                               enabled: false
+#                             stroke:
+#                               width: 2          # толщина линии
+#                               curve: smooth
+#                             fill:
+#                               type: gradient
+#                               gradient:
+#                                 type: vertical
+#                                 shadeIntensity: 0.2
+#                                 inverseColors: false
+#                                 opacityFrom: 0.2
+#                                 opacityTo: 0.2
+#                                 stops:
+#                                   - [0, 50, 100]              
+#                         series:
+#                             - entity: sensor.aqara2_humidity
+#                               name: Кухня
+#                               type: area
+#                               color: green
+#                               fill_raw: last
+#                               float_precision: 1
+#                               group_by:
+#                                 duration: 30min
+#                                 func: avg
+#                               show:
+#                                 in_brush: true
+#                                 in_chart: true
+#                                 legend_value: false             # в легенде текущие показатели
+#                             - entity: sensor.aqara5_humidity
+#                               name: Прихожая
+#                               type: area
+#                               color: purple
+#                               fill_raw: last
+#                               float_precision: 1
+#                               group_by:
+#                                 duration: 30min
+#                                 func: avg
+#                               show:
+#                                 in_brush: true
+#                                 in_chart: true
+#                                 legend_value: false             # в легенде текущие показатели
+
+#                     ### Разделитель
+#                       - type: custom:button-card
+#                         aspect_ratio: 10/1       # соотношение высоты заголовка ко всему окну
+#                         template: button_zagolovok_null
+
+# ########################################
+
+#     ### Подробно - спальня
+#     - type: image
+#       entity: group.switch_spalne
+#       style:
+#         top: 34.3%
+#         left: 65.6%
+#         width: 5%
+#       hold_action:
+#         action: none
+#       state_image:
+#         "on": /local/Plan3D/remote_11.png
+#         "off": /local/Plan3D/remote_11.png
+#       tap_action:
+#         action: fire-dom-event
+#         browser_mod:
+#           command: popup
+#           title: []
+#           hide_header: true
+#           large: false
+#           deviceID:
+#             - this
+#           card:
+#             type: custom:layout-card
+#             layout_type: horizontal
+#             layout:
+#               max_cols: 1
+#               width: 280
+#             cards:
+#               - !include /config/lovelace/ui-кнопка-спальня.yaml
+
+#     ### Подробно - детская
+#     - type: image
+#       entity: group.switch_detskoi
+#       style:
+#         top: 62%
+#         left: 79.1%
+#         width: 5%
+#       hold_action:
+#         action: none
+#       state_image:
+#         "on": /local/Plan3D/remote_11.png
+#         "off": /local/Plan3D/remote_11.png
+#       tap_action:
+#         action: fire-dom-event
+#         browser_mod:
+#           command: popup
+#           title: []
+#           hide_header: true
+#           large: false
+#           deviceID:
+#             - this
+#           card:
+#             type: custom:layout-card
+#             layout_type: horizontal
+#             layout:
+#               max_cols: 1
+#               width: 280
+#             cards:
+#               - !include /config/lovelace/ui-кнопка-детская.yaml
+
+#     ### Подробно - лоджия
+#     - type: image
+#       entity: group.switch_lodzhii
+#       style:
+#         top: 36%
+#         left: 23.4%
+#         width: 5%
+#       hold_action:
+#         action: none
+#       state_image:
+#         "on": /local/Plan3D/remote_11.png
+#         "off": /local/Plan3D/remote_11.png
+#       tap_action:
+#         action: fire-dom-event
+#         browser_mod:
+#           command: popup
+#           title: []
+#           hide_header: true
+#           large: false
+#           deviceID:
+#             - this
+#           card:
+#             type: custom:layout-card
+#             layout_type: horizontal
+#             layout:
+#               max_cols: 1
+#               width: 280
+#             cards:
+#               - !include /config/lovelace/ui-кнопка-лоджия.yaml
+
+#     ### Подробно - прихожая
+#     - type: image
+#       entity: group.switch_koridore
+#       style:
+#         top: 24.8%
+#         left: 86.9%
+#         width: 5%
+#       hold_action:
+#         action: none
+#       state_image:
+#         "on": /local/Plan3D/remote_11.png
+#         "off": /local/Plan3D/remote_11.png
+#       tap_action:
+#         action: fire-dom-event
+#         browser_mod:
+#           command: popup
+#           title: []
+#           hide_header: true
+#           large: false
+#           deviceID:
+#             - this
+#           card:
+#             type: custom:layout-card
+#             layout_type: horizontal
+#             layout:
+#               max_cols: 1
+#               width: 280
+#             cards:
+#               - !include /config/lovelace/ui-кнопка-прихожая.yaml
+
+#     ### Подробно - кухня
+#     - type: image
+#       entity: group.switch_kukhne
+#       style:
+#         top: 8.5%
+#         left: 53.7%
+#         width: 5%
+#       hold_action:
+#         action: none
+#       state_image:
+#         "on": /local/Plan3D/remote_11.png
+#         "off": /local/Plan3D/remote_11.png
+#       tap_action:
+#         action: fire-dom-event
+#         browser_mod:
+#           service: browser_mod.popup
+#           data:
+#             style: |
+#               --popup-min-width: 694px;
+#               --popup-max-width: 694px;
+#               --popup-border-width: var(--ha-card-border-width, 10px);
+#               --popup-border-color: var(--ha-card-border-color, var(--divider-color, #eee));
+#               --popup-border-radius: 2px;
+#               --popup-background-color: var(--ha-card-background, var(--card-background-color, #eee));
+#               --popup-padding-x: 10px;
+#               --popup-padding-y: 8px;
+#             content:
+#                 !include /config/lovelace/ui-планшет-кнопка-кухня.yaml
+
+
+
+
+# # #### Весь свет в квартире
+# #     - type: image
+# #       entity: group.switch_all
+# #       style:
+# #         top: 10.5%
+# #         left: 94.5%
+# #         width: 15%
+# #       hold_action:
+# #         action: none
+# #       state_image:
+# #         "on": /local/Plan3D/switchon1.png
+# #         "off": /local/Plan3D/null1.png
+# #       tap_action:
+# #         action: call-service
+# #         service: switch.turn_off
+# #         service_data:
+# #           entity_id: group.switch_all
+# #         confirmation:
+# #           text: 'Выключить свет во всей квартире?'
+          
+# #### Весь свет в квартире
+#     - type: image
+#       entity: input_boolean.power_all
+#       style:
+#         top: 10.5%
+#         left: 94.5%
+#         width: 15%
+#       hold_action:
+#         action: none
+#       state_image:
+#         "on": /local/Plan3D/switchon1.png
+#         "off": /local/Plan3D/null1.png
+#       tap_action:
+#         action: call-service
+#         service: input_boolean.turn_off
+#         service_data:
+#           entity_id: input_boolean.power_all
+#         confirmation:
+#           text: 'Выключить свет во всей квартире?'
+          
+          
+# #### ночник-0.png
+#     - type: image
+#       entity: light.nochnik
+#       style:
+#         top: 28.9%
+#         left: 69.5%
+#         width: 3%
+#       hold_action:
+#         action: none
+#       state_image:
+#         "on": /local/Plan3D/ночник-3.png
+#         "off": /local/Plan3D/null1.png
+#       tap_action:
+#         action: none
+
+# #### стиральная-машина-2.png
+#     - type: image
+#       entity: switch.stial_mashina_94976713_on_off
+#       style:
+#         top: 67%
+#         left: 89%
+#         width: 5%
+#       hold_action:
+#         action: none
+#       state_image:
+#         "on": /local/Plan3D/стиральная-машина-0.png
+#         "off": /local/Plan3D/null1.png
+#       tap_action:
+#         action: none
+          
+# #### кулер-2.png
+#     - type: image
+#       entity: switch.l19_rozetka_3
+#       style:
+#         top: 67%
+#         left: 96%
+#         width: 5%
+#       hold_action:
+#         action: none
+#       state_image:
+#         "on": /local/Plan3D/кулер-0.png
+#         "off": /local/Plan3D/null1.png
+#       tap_action:
+#         action: none
+
+# #### na_lodjii
+#     - type: image
+#       entity: switch.l20_rozetka_1
+#       style:
+#         top: 75%
+#         left: 89%
+#         width: 5%
+#       hold_action:
+#         action: none
+#       state_image:
+#         "on": /local/Plan3D/фитолампа-0.png
+#         "off": /local/Plan3D/null1.png
+#       tap_action:
+#         action: none
+          
+# #### водонагреватель-2.png
+#     - type: image
+#       entity: switch.l18_rozetka_2
+#       style:
+#         top: 75%
+#         left: 96%
+#         width: 5%
+#       hold_action:
+#         action: none
+#       state_image:
+#         "on": /local/Plan3D/водонагреватель-0.png
+#         "off": /local/Plan3D/null1.png
+#       tap_action:
+#         action: none
+
+# #### Detskay
+#     - type: image
+#       entity: switch.tricolor_rozetka_f7836613_on_off 
+#       style:
+#         top: 83%
+#         left: 89%
+#         width: 5%
+#       hold_action:
+#         action: none
+#       state_image:
+#         "on": /local/Plan3D/гайвер-0.png
+#         "off": /local/Plan3D/null1.png
+#       tap_action:
+#         action: none
+          
+#     # - type: image
+#     #   entity: switch.l20_rozetka_1
+#     #   style:
+#     #     top: 83%
+#     #     left: 96%
+#     #     width: 5%
+#     #   hold_action:
+#     #     action: none
+#     #   state_image:
+#     #     "on": /local/Plan3D/стиральная-машина-2.png
+#     #     "off": /local/Plan3D/null1.png
+#     #   tap_action:
+#     #     action: none
+
+#     # - type: image
+#     #   entity: switch.l20_rozetka_1
+#     #   style:
+#     #     top: 91%
+#     #     left: 89%
+#     #     width: 5%
+#     #   hold_action:
+#     #     action: none
+#     #   state_image:
+#     #     "on": /local/Plan3D/кулер-2.png
+#     #     "off": /local/Plan3D/null1.png
+#     #   tap_action:
+#     #     action: none
+          
+#     # - type: image
+#     #   entity: switch.l20_rozetka_1
+#     #   style:
+#     #     top: 91%
+#     #     left: 96%
+#     #     width: 5%
+#     #   hold_action:
+#     #     action: none
+#     #   state_image:
+#     #     "on": /local/Plan3D/стиральная-машина-2.png
+#     #     "off": /local/Plan3D/null1.png
+#     #   tap_action:
+#     #     action: none
+

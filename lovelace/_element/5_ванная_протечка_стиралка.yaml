@@ -1,0 +1,15 @@
+### 5_ванная_протечка_стиралка
+
+type: custom:decluttering-card
+template: apple_sensor_script
+variables:
+  - entity_sensor: binary_sensor.protechka_vanna_stiralka_water_leak                
+  - entity_battery: sensor.protechka_vanna_stiralka_battery            
+  - name_sensor: Ванная
+  - picture_on: протечка_да.png
+  - picture_off: протечка_нет.png
+  - color_on: '#f2c9c9'                           
+  - text_on: 'Утечка'                           
+  - text_off: 'Сухо'    
+  - str_1: 'Под'
+  - str_2: 'стиралкой'

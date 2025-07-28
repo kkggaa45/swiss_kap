@@ -1,0 +1,7 @@
+type: custom:decluttering-card
+template: apple_thermostat
+variables:
+  - entity_temperature: sensor.temper_kuhnia_temperature
+  - entity_climate: climate.termo_kuhnia
+  - entity_battery: sensor.termo_kuhnia_battery
+  - name_sensor: Кухня

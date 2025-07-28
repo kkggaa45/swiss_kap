@@ -1,0 +1,10 @@
+type: custom:decluttering-card
+template: apple_termo_history_script
+variables:
+  - entity_sensor_min: sensor.system_monitor_processor_temperature_min
+  - entity_sensor_max: sensor.system_monitor_processor_temperature_max
+  - entity_sensor: sensor.system_monitor_processor_temperature                
+  - entity_battery: input_number.temp  
+  - decimals: 0
+  - name_sensor: Процессор
+  - picture_on: процессор_температура.png

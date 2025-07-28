@@ -1,0 +1,144 @@
+card:
+    type: 'custom:button-card'
+    entity: '[[entity]]'
+    label: Яндекс
+    name: макс
+    show_label: false
+    show_name: false
+    show_icon: false
+    aspect_ratio: 2/.35
+    state:
+      - value: 'playing'
+        styles:
+          card:
+            # - box-shadow: '0px 0px 0px 4px var(--color_1)'
+            # - background: var(--color_0)
+            # - padding: 4px
+            # - border-radius: 5px    
+            # - scale: 1.0
+            # - margin: 5px     
+            # - scale: 1.93
+            # - margin: 90px     
+          icon:
+            - filter: grayscale(0%)
+
+    styles:
+        card:
+            - background: var(--primary-background-color)
+            - box-shadow: '0px 4px 0px 0px #188AFF'
+            # - padding: 4px 4px 4px 4px
+            # - border-radius: 5px        
+            - padding: 4px
+            - scale: 0.98
+
+        grid:
+          - grid-template-columns: 7px auto 7px
+          - grid-template-rows: 0px 25px auto 25px 0px 
+          - grid-template-areas: >-
+                "n2 n5 n5" 
+                "n2 a1 a3" 
+                "n2 n1 n4" 
+                "n2 a2 n4" 
+                "n3 n3 n3" 
+        custom_fields:
+            a1: 
+                - justify-self: start
+            a2: 
+                - justify-self: start
+            a3: 
+                - justify-self: end
+    custom_fields:
+        a1:  |
+                [[[
+                  if (entity.state == 'playing') return `
+                    <span style="font-size: 20px; font-weight: 700">
+                    ${ (entity.attributes.media_artist) }
+                    `
+                ]]]
+        a2:  |
+                [[[
+                  if (entity.state == 'playing') return `
+                    <span style="font-size: 18px; font-weight: 600">
+                    "${ (entity.attributes.media_title) }"
+                    `
+                ]]]
+        # a3:  |
+        #         [[[
+        #           if (entity.state == 'playing') return `
+        #             <span style="font-size: 35px; font-weight: 700">
+        #             ${ (states['sensor.time_media_mini'].state) }
+        #             `
+        #         ]]]
+    tap_action:
+      action: call-service
+      service: honeycomb
+      service_data:
+        size: 400
+        spacing: 10
+        audio: /local/media/Small bell.ogg
+        entity: '[[entity]]'
+
+        buttons:
+
+          - icon: mdi:play-pause
+            styles:
+              icon:
+                - width: 70%
+            tap_action:
+              action: call-service
+              service: media_player.media_play_pause #Play/pause
+              service_data:
+                entity_id: '[[entity]]'
+
+          - icon: mdi:music-circle-outline
+            styles:
+              icon:
+                - width: 70%
+            tap_action:
+              action: call-service
+              service: media_player.turn_on #Turn ON tv
+              service_data:
+                entity_id: '[[entity]]'
+
+          - icon: mdi:volume-plus
+            autoclose: false
+            styles:
+              icon:
+                - width: 70%
+            tap_action:
+              action: call-service
+              service: media_player.volume_up #Volume down
+              service_data:
+                entity_id: '[[entity]]'
+
+          - icon: mdi:skip-next-outline
+            styles:
+              icon:
+                - width: 70%
+            tap_action:
+              action: call-service
+              service: media_player.media_next_track 
+              service_data:
+                entity_id: '[[entity]]'
+
+          - icon: mdi:skip-previous-outline
+            # autoclose: false
+            styles:
+              icon:
+                - width: 70%
+            tap_action:
+              action: call-service
+              service: media_player.media_previous_track 
+              service_data:
+                entity_id: '[[entity]]'
+
+          - icon: mdi:volume-minus
+            autoclose: false
+            styles:
+              icon:
+                - width: 70%
+            tap_action:
+              action: call-service
+              service: media_player.volume_down 
+              service_data:
+                entity_id: '[[entity]]'

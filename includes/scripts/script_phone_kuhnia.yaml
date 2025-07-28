@@ -1,0 +1,84 @@
+script_phone_kuhnia:
+    alias: script_phone_kuhnia
+    sequence:
+      - service: input_boolean.turn_off
+        target:
+            entity_id: input_boolean.m00
+      - service: input_boolean.turn_off
+        target:
+            entity_id: input_boolean.m01
+      - service: input_boolean.turn_off
+        target:
+            entity_id: input_boolean.m02
+      - service: input_boolean.turn_off
+        target:
+            entity_id: input_boolean.m03
+      - service: browser_mod.popup
+        data:
+            style: |
+              --popup-border-radius: 2px;
+              --popup-min-width: 800px;
+            content:
+                type: vertical-stack
+                cards:
+
+                  - !include /config/lovelace/_element/смартфон_кнопка_кухня.yaml
+
+                  - type: grid
+                    columns: 3
+                    square: false
+                    cards:
+                      - !include /config/lovelace/_element/1_кухня_термометр_температура.yaml
+                      - !include /config/lovelace/_element/1_кухня_термометр_влажность.yaml
+                      - !include /config/lovelace/_element/1_кухня_термометр_давление.yaml
+                  - type: conditional
+                    conditions:
+                      - entity: input_boolean.m00
+                        state: "on"
+                    card:
+                        type: vertical-stack
+                        cards:
+                          - !include /config/lovelace/_element/1_кухня_термометр_температура_1дн.yaml
+                          - !include /config/lovelace/_element/1_кухня_термометр_температура_7дн.yaml
+                  - type: conditional
+                    conditions:
+                      - entity: input_boolean.m01
+                        state: "on"
+                    card:
+                        type: vertical-stack
+                        cards:
+                          - !include /config/lovelace/_element/1_кухня_термометр_влажность_1дн.yaml
+                          - !include /config/lovelace/_element/1_кухня_термометр_влажность_7дн.yaml
+                  - type: conditional
+                    conditions:
+                      - entity: input_boolean.m02
+                        state: "on"
+                    card:
+                        type: vertical-stack
+                        cards:
+                          - !include /config/lovelace/_element/1_кухня_термометр_давление_1дн.yaml
+                          - !include /config/lovelace/_element/1_кухня_термометр_давление_7дн.yaml
+
+                  - type: grid
+                    columns: 3
+                    square: false
+                    cards:
+                      - !include /config/lovelace/_element/1_кухня_свет_над_столом.yaml
+                      - !include /config/lovelace/_element/1_кухня_свет_над_плитой.yaml
+                      - !include /config/lovelace/_element/1_кухня_свет_рабочей_зоны.yaml
+                      - !include /config/lovelace/_element/1_кухня_свет_зоны_отдыха.yaml
+                      - !include /config/lovelace/_element/1_кухня_свет_полки.yaml
+                      - !include /config/lovelace/_element/1_кухня_свет_потолка.yaml
+                      - !include /config/lovelace/_element/1_кухня_розетка_тв.yaml
+                      - !include /config/lovelace/_element/1_кухня_розетка_кулер.yaml
+                      - !include /config/lovelace/_element/1_кухня_розетка_посудомойка.yaml
+                      - !include /config/lovelace/_element/1_кухня_окно.yaml
+                      - !include /config/lovelace/_element/1_кухня_протечка_посудомойка.yaml
+                      - !include /config/lovelace/_element/1_кухня_присутствие.yaml
+                      - !include /config/lovelace/_element/1_кухня_штора.yaml
+                      - !include /config/lovelace/_element/1_кухня_кондиционер.yaml
+                      - !include /config/lovelace/_element/1_кухня_термостат.yaml
+
+                  - !include /config/lovelace/_element/1_кухня_медиаплеер.yaml
+
+

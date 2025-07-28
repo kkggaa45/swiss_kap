@@ -1,0 +1,19 @@
+volume_alisa:
+    name: Громкость Алисы
+    icon: mdi:volume-high
+    options:
+      - 24
+      - 48
+      - 72
+      - 96
+      - 120
+      - 144
+
+main_help:
+    options:
+      - 1
+      - 2
+      - 3
+      - 4
+      - 5
+

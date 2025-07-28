@@ -1,0 +1,14 @@
+type: custom:decluttering-card
+template: apple_sensor_script
+variables:
+  - entity_sensor: binary_sensor.otkr_kuhnia_okno_contact                ##### Здесь указать сенсор
+  - entity_battery: sensor.otkr_kuhnia_okno_battery            ##### Здесь указать сенсор заряда батарейки
+  - name_sensor: Кухня
+  - picture_on: окно_откр.png
+  - picture_off: окно_закр.png
+  - shadow: url(#nm-1)                                 
+  - color_on: '#f2c9c9'                           
+  - text_on: 'Открыто'                           
+  - text_off: 'Закрыто'    
+  - str_1: ''
+  - str_2: 'Окно'

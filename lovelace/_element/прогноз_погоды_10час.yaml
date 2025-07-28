@@ -1,0 +1,60 @@
+type: vertical-stack
+cards:
+  - type: custom:decluttering-card
+    template: header_title_1_line
+    variables:
+      - title: Пргоноз погоды на 10 часов
+    #   - run_script: 'script.browser_exit'
+      - picture_on: fog-day.png 
+
+
+  - type: custom:decluttering-card
+    template: weather_1h
+    variables:
+      - shift_h: 0
+      - entity_weather: sensor.forecast_home_hourly
+  - type: custom:decluttering-card
+    template: weather_1h
+    variables:
+      - shift_h: 1
+      - entity_weather: sensor.forecast_home_hourly
+  - type: custom:decluttering-card
+    template: weather_1h
+    variables:
+      - shift_h: 2
+      - entity_weather: sensor.forecast_home_hourly
+  - type: custom:decluttering-card
+    template: weather_1h
+    variables:
+      - shift_h: 3
+      - entity_weather: sensor.forecast_home_hourly
+  - type: custom:decluttering-card
+    template: weather_1h
+    variables:
+      - shift_h: 4
+      - entity_weather: sensor.forecast_home_hourly
+  - type: custom:decluttering-card
+    template: weather_1h
+    variables:
+      - shift_h: 5
+      - entity_weather: sensor.forecast_home_hourly
+  - type: custom:decluttering-card
+    template: weather_1h
+    variables:
+      - shift_h: 6
+      - entity_weather: sensor.forecast_home_hourly
+  - type: custom:decluttering-card
+    template: weather_1h
+    variables:
+      - shift_h: 7
+      - entity_weather: sensor.forecast_home_hourly
+  - type: custom:decluttering-card
+    template: weather_1h
+    variables:
+      - shift_h: 8
+      - entity_weather: sensor.forecast_home_hourly
+  - type: custom:decluttering-card
+    template: weather_1h
+    variables:
+      - shift_h: 9
+      - entity_weather: sensor.forecast_home_hourly

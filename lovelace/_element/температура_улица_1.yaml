@@ -1,0 +1,22 @@
+### температура_улица_1
+
+type: custom:decluttering-card
+template: apple_termo_history_script
+variables:
+  - entity_sensor: sensor.yandex_temperature_1
+  - entity_sensor_min: sensor.yandex_temperature_1_min_1
+  - entity_sensor_max: sensor.yandex_temperature_1_max_1
+  - entity_battery: input_number.temp            
+  - decimals: 1
+  - name_sensor: Yandex
+  - picture_on: температура.png
+  - run_script: 'script.m00'                               
+
+  #- entity_sensor: sensor.openweathermap_temperature_1
+  #- entity_sensor_min: sensor.openweathermap_temperature_1_min_1
+  #- entity_sensor_max: sensor.openweathermap_temperature_1_max_1
+  #- entity_battery: input_number.temp            
+  #- decimals: 1
+  #- name_sensor: Openweather
+  #- picture_on: температура.png
+  #- run_script: 'script.m00'                               

@@ -1,0 +1,33 @@
+
+
+type: custom:decluttering-card
+template: apple_sensor_script
+variables:
+  - entity_sensor: input_boolean.danalock
+  - name_sensor: Коридор
+  - entity_battery: sensor.nexturn_door_sensor_battery            ##### Здесь указать сенсор заряда батарейки
+  - picture_on: замок_откр.png
+  - picture_off: замок_закр.png
+#   - shadow: url(#nm-1)                                 
+  - color_on: '#f2c9c9'                           
+  - text_on: 'Открыт'                           
+  - text_off: 'Закрыт'    
+  - str_1: 'Замок'
+  - str_2: 'входной двери'
+  - run_script: 'script.danalock_toggle'                                ### Необязательный параметр
+
+
+# type: custom:decluttering-card
+# template: apple_sensor_script
+# variables:
+#   - entity_sensor: binary_sensor.nexturn_door_sensor_opening                ##### Здесь указать сенсор
+#   - entity_battery: sensor.nexturn_door_sensor_battery            ##### Здесь указать сенсор заряда батарейки
+#   - name_sensor: Кухня
+#   - picture_on: окно_откр.png
+#   - picture_off: окно_закр.png
+#   - shadow: url(#nm-1)                                 
+#   - color_on: '#f2c9c9'                           
+#   - text_on: 'Открыто'                           
+#   - text_off: 'Закрыто'    
+#   - str_1: ''
+#   - str_2: 'Окно'

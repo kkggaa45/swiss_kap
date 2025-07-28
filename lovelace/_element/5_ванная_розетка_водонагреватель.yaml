@@ -1,0 +1,16 @@
+type: custom:decluttering-card
+template: apple_rozetka_zigbee_toggle
+variables:
+  - entity_switch: switch.rozetka_vodo_nagrev                ##### Здесь указать сенсор
+  - entity_voltage: sensor.rozetka_vodo_nagrev_voltage
+  - entity_current: sensor.rozetka_vodo_nagrev_current
+  - entity_power: sensor.rozetka_vodo_nagrev_power
+  - name_switch: Ванная
+  - picture_on: водонагреватель.png
+  - picture_off: водонагреватель.png
+  - shadow: url(#nm-1)                                 
+  - color_on: '#f2c9c9'                           
+  - text_on: 'Включен'                           
+  - text_off: 'Выключен'    
+  - str_1: 'Водо-'
+  - str_2: 'нагреватель'

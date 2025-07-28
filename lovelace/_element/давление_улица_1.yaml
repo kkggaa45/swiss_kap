@@ -1,0 +1,13 @@
+### давление_улица_1
+
+type: custom:decluttering-card
+template: apple_termo_history_script
+variables:
+  - entity_sensor: sensor.openweathermap_pressure_1
+  - entity_sensor_min: sensor.openweathermap_pressure_1_min_1
+  - entity_sensor_max: sensor.openweathermap_pressure_1_max_1
+  - entity_battery: input_number.temp            
+  - decimals: 0
+  - name_sensor: Давление
+  - picture_on: давление.png
+  - run_script: 'script.m03'                               

@@ -1,3 +1,7 @@
+resources:
+  - url: /hacsfiles/button-card/button-card.js
+    type: module
+
 decluttering_templates:
   !include lovelace/user_templates/user_templates.yaml
 
@@ -7,13 +11,15 @@ sak_sys_templates:
 sak_user_templates:
   !include lovelace/sak_templates/sak_templates.yaml
 
-resources:
-  - type: js
-    url: /local/custom-brand-icons.js
-
+kiosk_mode:
+  mobile_settings:
+    hide_header: true
+  entity_settings:
+    - entity:
+        input_boolean.kiosk_toggle: 'on'
+      hide_header: false
+      ignore_mobile_settings: true
 views:
-  - !include lovelace/all_in_one.yaml
-  - !include lovelace/pogoda.yaml
-  - !include lovelace/sensor.yaml
-  - !include lovelace/switch.yaml
-  - !include lovelace/header_room.yaml
+  - !include lovelace/_смартфон.yaml	#  0
+  - !include lovelace/_планшет.yaml		#  1
+

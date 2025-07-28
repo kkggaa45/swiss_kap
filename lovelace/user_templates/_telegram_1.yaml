@@ -1,0 +1,719 @@
+### header_weather_time
+
+default:
+  - run_script: 'script.none'
+  - shadow: url(#nm-11)
+  - color_0: var(--color_0)
+  - color_1: var(--color_1)
+  - color_2: var(--color_2)
+
+card:
+  type: 'custom:swiss-army-knife-card'
+  entities:
+    - entity: '[[entity_camera]]'
+    - entity: '[[entity_temper]]'
+      decimals: 1
+    - entity: '[[entity_humidity]]'
+      decimals: 0
+    - entity: '[[entity_pressure]]'
+      decimals: 0
+    - entity: '[[entity_weather]]'              ### 4
+      attribute: yandex_condition
+    - entity: '[[entity_weather]]'              ### 5
+      attribute: wind_bearing
+    - entity: '[[entity_weather]]'              ### 6
+      attribute: temperature
+    - entity: '[[entity_weather]]'
+      attribute: wind_speed
+      decimals: 1
+      unit: 'м/с'
+    - entity: '[[entity_weather]]'              ### 8
+    - entity: sensor.date_time_iso
+
+
+
+  aspectratio: '1/.58'
+  disable_card: false
+  dev:
+    debug: false
+  layout:
+    styles:
+      card:
+      toolsets:
+    toolsets:
+      - toolset: card-title
+        position:
+          cx: 50
+          cy: 50
+        tools:
+# type: 'custom:swiss-army-knife-card'
+# entities:
+#     - entity: camera.cam051
+# layout:
+#     aspectratio: 1/.58
+#     toolsets:
+#       - toolset: video
+#         position:
+#           cx: 50
+#           cy: 50
+#         tools:
+    ####################################################
+          - type: rectex
+            entity_index: 0
+            position:
+              cx: 50
+              cy: 29
+              width: 100
+              height: 58
+              #radius:
+              #  top_left: 1.5
+              #  top_right: 1.5
+              #  bottom_right: 1.5
+              #  bottom_left: 1.5
+            styles:
+                rectex:
+                    stroke-width: 0       # width of stroke. 0 = no stroke.
+                # rectex:
+                #     stroke-width: 0.7em       # width of stroke. 0 = no stroke.
+                #     stroke: '#909090'
+                #     fill: '#363636'
+
+    ####################################################
+          - type: usersvg
+            position:
+              cx: 50
+              cy: 29
+              height: 58
+              width: 100
+            # clip_path:
+            #     position:
+            #       cx: 50
+            #       cy: 50      
+            #       height: 58 
+            #       width: 100
+            #       radius:    
+            #         top_left: 1.3
+            #         top_right: 1.3
+            #         bottom_right: 1.3
+            #         bottom_left: 1.3
+            entity_index: 0
+            style: 'images'
+            images: 
+              - default: >
+                  [[[
+                    {
+                      return (entity_config?.entity_picture ||
+                             entity.attributes?.entity_picture || 'none');
+                    }
+                  ]]]
+#     #################################################### влажность
+#           - type: rectex
+#             entity_index: 2
+#             position:
+#               cx: 88.3  ###	12.7
+#               cy: 52
+#               width: 19
+#               height: 7
+#               radius:
+#                 top_left: 2
+#                 top_right: 2
+#                 bottom_right: 2
+#                 bottom_left: 2
+#             styles:
+#               rectex:
+#                 stroke-width: 0.5em       # width of stroke. 0 = no stroke.
+#                 stroke: '[[color_1]]'
+#                 opacity: 0.9
+#                 fill: '[[color_0]]'
+#     ####################################################
+#           - type: 'usersvg'           
+#             entity_index: 2
+#             position:                
+#                 cx: 82.5  ###  6      
+#                 cy: 52        
+#                 width: 5  
+#                 height: 5    
+#             style: 'images'
+#             images:             
+#                 - default: /local/main_picture/влажность.png
+#     #################################################### 
+#           - type: state
+#             position:
+#               cx: 96    ### 21
+#               cy: 52
+#             entity_index: 2
+#             show:
+#               uom: end
+#             styles:
+#               state:
+#                 text-anchor: end
+#                 font-size: 4em
+#                 font-weight: 600
+#                 fill: '[[color_2]]'
+#               uom: 
+#                 fill: '[[color_2]]'
+#                 font-weight: 600
+#     #################################################### давление
+#     #################################################### давление
+#           - type: rectex
+#             entity_index: 3
+#             position:
+#               cx: 88.3  ###	12.7
+#               cy: 44
+#               width: 19
+#               height: 7
+#               radius:
+#                 top_left: 2
+#                 top_right: 2
+#                 bottom_right: 2
+#                 bottom_left: 2
+#             styles:
+#               rectex:
+#                 stroke-width: 0.5em       # width of stroke. 0 = no stroke.
+#                 stroke: '[[color_1]]'
+#                 opacity: 0.9
+#                 fill: '[[color_0]]'
+#     #################################################### давление
+#           - type: 'usersvg'           
+#             entity_index: 3
+#             position:                
+#                 cx: 82.5  ###  6      
+#                 cy: 44        
+#                 width: 5  
+#                 height: 5    
+#             style: 'images'
+#             images:             
+#                 - default: /local/main_picture/давление.png
+#     #################################################### давление
+#           - type: state
+#             position:
+#               cx: 94.5    ### 21
+#               cy: 44
+#             entity_index: 3
+#             show:
+#               uom: none
+#             styles:
+#               state:
+#                 text-anchor: end
+#                 font-size: 4em
+#                 font-weight: 600
+#                 fill: '[[color_2]]'
+#               #uom: 
+#               #  fill: '[[color_2]]'
+#               #  font-weight: 600
+
+#     #################################################### temper
+#     #################################################### temper
+#           - type: rectex
+#             entity_index: 1
+#             position:
+#               cx: 88.3  ###	12.7
+#               cy: 36
+#               width: 19
+#               height: 7
+#               radius:
+#                 top_left: 2
+#                 top_right: 2
+#                 bottom_right: 2
+#                 bottom_left: 2
+#             styles:
+#               rectex:
+#                 stroke-width: 0.5em       # width of stroke. 0 = no stroke.
+#                 stroke: '[[color_1]]'
+#                 opacity: 0.9
+#                 fill: '[[color_0]]'
+#     ####################################################
+#           - type: 'usersvg'           
+#             entity_index: 1
+#             position:                
+#                 cx: 82  ###  6      
+#                 cy: 36        
+#                 width: 5  
+#                 height: 5    
+#             style: 'images'
+#             images:             
+#                 - default: /local/main_picture/температура.png
+#     #################################################### 
+#           - type: state
+#             position:
+#               cx: 96.5    ### 21
+#               cy: 36
+#             entity_index: 1
+#             show:
+#               uom: end
+#             styles:
+#               state:
+#                 text-anchor: end
+#                 font-size: 4em
+#                 font-weight: 600
+#                 fill: '[[color_2]]'
+#               uom: 
+#                 fill: '[[color_2]]'
+#                 font-weight: 600
+# ##############################################################################
+#           - type: rectex
+#             position:
+#               cx: 40
+#               cy: 48
+#               width: 75.5
+#               height: 15.1
+#               radius:
+#                 top_left: 2
+#                 top_right: 2
+#                 bottom_right: 2
+#                 bottom_left: 2
+#             styles:
+#               rectex:
+#                 stroke-width: .5em       # width of stroke. 0 = no stroke.
+#                 opacity: 0.9
+#                 stroke: '[[color_1]]'
+#                 fill: '[[color_0]]'
+#     ####################################################
+#           - type: 'circle'
+#             position:
+#               cx: 8
+#               cy: 46
+#               radius: 4
+#             styles:
+#               circle:
+#                 stroke-width: 0.5em       # width of stroke. 0 = no stroke.
+#                 opacity: 0.4
+#                 stroke: '[[color_1]]'
+#                 # fill: var(--primary-background-color)
+#             ####################################################
+#           - type: usersvg
+#             position:
+#               cx: 8
+#               cy: 46
+#               height: 6
+#               width: 6
+#             entity_index: 7
+#             style: 'images'
+#             images: 
+#               - default: >
+#                   [[[
+#                     {
+#                       return (entity_config?.entity_picture ||
+#                              entity.attributes?.entity_picture || 'none');
+#                     }
+#                   ]]]
+#     # ####################################################    0
+#           - type: state
+#             position:
+#               cx: 13
+#               cy: 43
+#             entity_index: 4
+#             styles:
+#               state:
+#                 fill: '[[color_2]]'
+#                 font-size: 3.8em
+#                 font-weight: 600
+#                 text-anchor: start
+#     ####################################################
+#           - type: 'circle'
+#             position:
+#               cx: 72
+#               cy: 46
+#               radius: 4
+#             styles:
+#               circle:
+#                 stroke-width: 0.5em       # width of stroke. 0 = no stroke.
+#                 opacity: 0.4
+#                 stroke: '[[color_1]]'
+#                 # fill: var(--primary-background-color)
+#     ####################################################    2
+#           - type: 'usersvg'           
+#             entity_index: 5
+#             position:                
+#                 cx: 72   
+#                 cy: 46     
+#                 height: 6
+#                 width: 6
+#             style: 'images'
+#             images:                 
+#                 - default: /local/main_picture/н1.png
+#                 - wind_bearing_0: /local/main_picture/н1-ю.png
+#                 - wind_bearing_1: /local/main_picture/н1-юз.png
+#                 - wind_bearing_2: /local/main_picture/н1-з.png
+#                 - wind_bearing_3: /local/main_picture/н1-сз.png
+#                 - wind_bearing_4: /local/main_picture/н1-с.png
+#                 - wind_bearing_5: /local/main_picture/н1-св.png
+#                 - wind_bearing_6: /local/main_picture/н1-в.png
+#                 - wind_bearing_7: /local/main_picture/н1-юв.png
+#             animations:
+#                 - state: '26'
+#                   operator: <=
+#                   image: wind_bearing_0
+#                 - state: '68'
+#                   operator: <=
+#                   image: wind_bearing_1
+#                 - state: '113'
+#                   operator: <=
+#                   image: wind_bearing_2
+#                 - state: '158'
+#                   operator: <=
+#                   image: wind_bearing_3
+#                 - state: '203'
+#                   operator: <=
+#                   image: wind_bearing_4
+#                 - state: '248'
+#                   operator: <=
+#                   image: wind_bearing_5
+#                 - state: '293'
+#                   operator: <=
+#                   image: wind_bearing_6
+#                 - state: '338'
+#                   operator: <=
+#                   image: wind_bearing_7
+#                 - state: '360'
+#                   operator: <=
+#                   image: wind_bearing_0
+#             styles:
+#               usersvg:
+#                 filter: '[[shadow]]'
+#     ####################################################    2
+# # S-ЮГ
+# # N-Север
+# # E-Восток
+# # W-Запад
+#           - type: state
+#             position:
+#               cx: 65
+#               cy: 52.7
+#             entity_index: 5
+#             locale_tag: 'ui.card.weather.cardinal_direction.'
+#             derived_entity:
+#               #state: |
+#               #  [[[
+#               #    //const DIRECTION = ["n", "nne", "ne", "ene", "e", "ese", "se", "sse", "s", "ssw", "sw", "wsw", "w", "wnw", "nw", "nnw", ];
+#               #    const DIRECTION = ["Северный ветер:", "Северо-северо-восточный ветер:", "Северо-восточный ветер:", "Востоко-северо-восточный ветер:", "Восточный ветер:", "Востоко-юго-восточный ветер:", "Юго-восточный ветер:", "Юго-юго-восточный ветер:", "Южный ветер:", "Юго-юго-западный ветер:", "Юго-западный ветер:", "Западо-юго-западный ветер:", "Западный ветер:", "Западо-северо-западный ветер:", "Северо-западный ветер:", "Северо-северо-западный ветер:", ];
+#               #    const dir = Math.floor((state / 22.5) + .5);
+#               #    return DIRECTION[(dir % 16)];
+#               #  ]]]
+#               state: |
+#                 [[[
+#                   //const DIRECTION = ["n", "nne", "ne", "ene", "e", "ese", "se", "sse", "s", "ssw", "sw", "wsw", "w", "wnw", "nw", "nnw", ];
+#                   const DIRECTION = ["Северный ветер:", "Северо-восточный ветер:", "Северо-восточный ветер:", "Северо-восточный ветер:", "Восточный ветер:", "Юго-восточный ветер:", "Юго-восточный ветер:", "Юго-восточный ветер:", "Южный ветер:", "Юго-западный ветер:", "Юго-западный ветер:", "Юго-западный ветер:", "Западный ветер:", "Северо-западный ветер:", "Северо-западный ветер:", "Северо-западный ветер:", ];
+#                   const dir = Math.floor((state / 22.5) + .5);
+#                   return DIRECTION[(dir % 16)];
+#                 ]]]
+#             styles:
+#               state:
+#                 font-size: 3.8em
+#                 fill: '[[color_2]]'
+#                 font-weight: 600
+#                 text-anchor: end
+#     ####################################################
+#           - type: state
+#             id: 3
+#             position:
+#               cx: 77
+#               cy: 52.7
+#             entity_index: 7
+#             styles:
+#               state:
+#                 font-size: 4em
+#                 font-weight: 600
+#                 text-anchor: end
+#               uom:
+#                 alignment-baseline: central
+#                 fill: '[[color_2]]'
+#                 font-weight: 700
+#     ###################################################
+
+
+
+
+
+
+#     ###################################################
+#           - type: line      # -30
+#             position:
+#               cx: 20.5
+#               cy: 48
+#               length: 1.2
+#               orientation: vertical
+#             styles:
+#               line:
+#                 stroke: blue
+#                 stroke-opacity: 1
+#                 stroke-width: 2
+#     ####################################################
+#           - type: line      # -20
+#             position:
+#               cx: 27
+#               cy: 48
+#               length: 1.2
+#               orientation: vertical
+#             styles:
+#               line:
+#                 stroke: blue
+#                 stroke-opacity: 1
+#                 stroke-width: 2
+#     ####################################################
+#           - type: line      # -10
+#             position:
+#               cx: 33.5
+#               cy: 48
+#               length: 1.2
+#               orientation: vertical
+#             styles:
+#               line:
+#                 stroke: blue
+#                 stroke-opacity: 1
+#                 stroke-width: 2
+#     ####################################################
+#           - type: line      # 0     +-6.5
+#             position:
+#               cx: 40 ## 150
+#               cy: 48 ## 69
+#               length: 1.2
+#               orientation: vertical
+#             styles:
+#               line:
+#                 stroke: white
+#                 stroke-opacity: 1
+#                 stroke-width: 2
+#     ####################################################
+#           - type: line      # 10     
+#             position:
+#               cx: 46.5
+#               cy: 48
+#               length: 1.2
+#               orientation: vertical
+#             styles:
+#               line:
+#                 stroke: red
+#                 stroke-opacity: 1
+#                 stroke-width: 2
+#     ####################################################
+#           - type: line      # 20
+#             position:
+#               cx: 53
+#               cy: 48
+#               length: 1.2
+#               orientation: vertical
+#             styles:
+#               line:
+#                 stroke: red
+#                 stroke-opacity: 1
+#                 stroke-width: 2
+#     ####################################################
+#           - type: line      # 30
+#             position:
+#               cx: 59.5
+#               cy: 48
+#               length: 1.2
+#               orientation: vertical
+#             styles:
+#               line:
+#                 stroke: red
+#                 stroke-opacity: 1
+#                 stroke-width: 2
+#     ###################################################
+#           - type: 'text'              
+#             position:                 
+#                 cx: 19.5                
+#                 cy: 48               
+#             text: '-30'
+#             styles:
+#                 text:
+#                   font-size: 2.5em
+#                   font-weight: 500
+#                   opacity: 1
+#                   text-anchor: end
+#     ####################################################
+#           - type: 'text'              
+#             position:                 
+#                 cx: 26                
+#                 cy: 48         
+#             text: '-20'
+#             styles:
+#                 text:
+#                   font-size: 2.5em
+#                   font-weight: 500
+#                   opacity: 1
+#                   text-anchor: end
+#     ####################################################
+#           - type: 'text'              
+#             position:                 
+#                 cx: 32.5                
+#                 cy: 48         
+#             text: '-10'
+#             styles:
+#                 text:
+#                   font-size: 2.5em
+#                   font-weight: 500
+#                   opacity: 1
+#                   text-anchor: end
+#     ####################################################
+#           - type: 'text'              
+#             position:                 
+#                 cx: 39           
+#                 cy: 48           
+#             text: '0'
+#             styles:
+#                 text:
+#                   font-size: 2.5em
+#                   font-weight: 500
+#                   opacity: 1
+#                   text-anchor: end
+#     ####################################################
+#           - type: 'text'              
+#             position:                 
+#                 cx: 45.5                
+#                 cy: 48         
+#             text: '+10'
+#             styles:
+#                 text:
+#                   font-size: 2.5em
+#                   font-weight: 500
+#                   opacity: 1
+#                   text-anchor: end
+#     ####################################################
+#           - type: 'text'              
+#             position:                 
+#                 cx: 52                
+#                 cy: 48         
+#             text: '+20'
+#             styles:
+#                 text:
+#                   font-size: 2.5em
+#                   font-weight: 500
+#                   opacity: 1
+#                   text-anchor: end
+#     ####################################################
+#           - type: 'text'              
+#             position:                 
+#                 cx: 58.5               
+#                 cy: 48               
+#             text: '+30'
+#             styles:
+#                 text:
+#                   font-size: 2.5em
+#                   font-weight: 500
+#                   opacity: 1
+#                   text-anchor: end
+
+
+
+
+
+
+
+
+
+
+
+
+
+#     ####################################################    3
+#           - type: slider
+#             position:
+#               orientation: 'horizontal'
+#               cx: 40
+#               cy: 48
+#               capture:
+#                 width: 1
+#                 height: 1
+#               track:
+#                 width: 52
+#                 height: 3
+#                 radius: 1
+#               thumb:
+#                 width: 2
+#                 height: 4
+#                 radius: 1
+#               label:
+#                 placement: position
+#                 cx: 100
+#                 cy: 90
+#             entity_index: 6
+#             derived_entity:
+#               input : '[[[ return state ]]]'
+#               state: >
+#                 [[[
+#                   if (typeof(entity) === 'undefined') return;
+#                   if (typeof(state) === 'undefined') return;
+                  
+#                   var bri = 40 + entity.attributes.temperature;
+#                   return (bri ? bri : '0');
+#                 ]]]
+#               unit: >
+#                 [[[
+#                   if (typeof(state) === 'undefined') return undefined;
+#                   return '%';
+#                 ]]]
+#             scale:
+#               min: 0
+#               max: 80
+#               step: 1
+#               steps: '[1,2,5,6,7,8,9,20]'
+#               stepsnew:
+#                 - stop: 0
+#                   step: 1
+#                 - stop: 10
+#                   step: 5
+#             styles:
+#               label:
+#                 text-anchor: end
+#                 font-size: 0em
+#                 font-weight: 0
+#               track:
+#                 fill: url(#sak-boiler-setpoint-blue-orange-gradient)
+#                 fill-opacity: 0.4
+#                 stroke-width: 0.4em
+#                 stroke: white
+#               thumb:
+#                 stroke-width: 0.6em
+#                 stroke: yellow
+#                 stroke-opacity: 1
+#                 fill: yellow
+#                 fill-opacity: 0.5
+# ##############################################################################
+#     ####################################################
+#           - type: state
+#             id: 3
+#             position:
+#               cx: 98
+#               cy: 8
+#             #   cy: 60
+#             entity_index: 9
+#             derived_entity:
+#               state: |
+#                 [[[
+#                   if (typeof(entity) === 'undefined') return('?');
+#                   return (new Date(state).toLocaleTimeString('ru-RU',{ hour: '2-digit', minute: '2-digit' }));
+#                 ]]]
+#             styles:
+#               state:
+#                 font-size: 4em
+#                 font-weight: 500
+#                 text-anchor: end
+#                 text-transform: capitalize
+#                 fill: yellow
+#                 # fill: '[[color_2]]'
+#     ####################################################
+#           - type: state
+#             id: 3
+#             position:
+#               cx: 98
+#               cy: 4
+#             #   cy: 60
+#             entity_index: 9
+#             derived_entity:
+#               state: |
+#                 [[[
+#                   if (typeof(entity) === 'undefined') return('?');
+#                   return (new Date(state).toLocaleDateString('ru-RU',{ year: 'numeric', month: 'numeric', day: 'numeric' }));
+#                 ]]]
+#             styles:
+#               state:
+#                 font-size: 4em
+#                 font-weight: 500
+#                 text-anchor: end
+#                 text-transform: capitalize
+#                 fill: yellow
+#                 # fill: '[[color_2]]'
+#     ####################################################
+

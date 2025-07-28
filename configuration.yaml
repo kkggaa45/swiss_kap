@@ -1,0 +1,100 @@
+homeassistant:
+    packages: !include_dir_merge_named includes/packages
+    allowlist_external_dirs:
+      - "/tmp"
+
+# Loads default set of integrations. Do not remove.
+default_config:
+
+
+
+frontend:
+    themes: 
+        day_and_night:
+        
+            dialog-backdrop-filter: blur(5px)
+            dialog-border-radius: 1em;
+            dialog-box-shadow: 0em 0em 0.5em;
+            iron-overlay-backdrop-opacity: 0.5   ### 1
+            iron-overlay-backdrop-background-color: rgba(0, 0, 0, 0.32)
+
+            mdc-dialog-box-shadow: 0em 0em 0.5em
+            mdc-shape-medium: 1em
+
+            honeycomb-menu-background-color: rgba(100, 100, 100, 0.3)
+            honeycomb-menu-disabled: rgba(0, 0, 0, 0)
+
+            ha-card-border-radius: 2px
+            primary-color: '#055BFA'
+            ha-card-border-width: 0px
+
+            modes:
+                light:
+                    primary-background-color: '#F2F2F2'
+                    theme-scale:              '#D0D0D0'
+                    primary-main-color: green
+                    color_0: '#D2D2D2'      ### Фон     
+                    color_1: '#757575'      ### Рамка   
+                    color_2: '#363636'      ### Текст   
+                    color_3: '#B1B1B1'      ### Заливка графика  
+                    color_4: '#757575'      ### Линия графика
+                dark:
+                    primary-background-color: '#282828'
+                    theme-scale:              '#3D3D3D'
+                    primary-main-color: blue
+                    color_0: '#363636'      ### Фон     
+                    color_1: '#909090'      ### Рамка   
+                    color_2: '#ABABAB'      ### Текст   
+                    color_3: '#4D4D4D'      ### Заливка графика
+                    color_4: '#909090'      ### Линия графика
+
+
+lovelace:
+    mode: yaml
+    resources: 
+      - url: /local/community/decluttering-card/decluttering-card.js
+        type: module
+      - url: /local/community/swiss-army-knife-card/swiss-army-knife-card.js
+        type: module  
+      - url: /local/community/popup-backdrop-filter/popup-backdrop-filter.js
+        type: module
+      - url: /hacsfiles/honeycomb-menu/honeycomb-menu.js
+        type: module
+      - url: /local/sys_card/weather-chart-card.js
+        type: module
+      - url: /local/sys_card/weather-chart-card-1.js
+        type: module
+      - url: /hacsfiles/lovelace-auto-entities/auto-entities.js
+        type: module
+      - url: /hacsfiles/bar-card/bar-card.js
+        type: module
+      - url: /hacsfiles/timer-bar-card/timer-bar-card.js
+        type: module
+      - url: /hacsfiles/lovelace-hourly-weather/hourly-weather.js
+        type: module
+      - url: /hacsfiles/clock-weather-card/clock-weather-card.js
+        type: module
+      - url: /hacsfiles/lovelace-horizon-card/lovelace-horizon-card.js
+        type: module
+      - url: /hacsfiles/mini-graph-card/mini-graph-card-bundle.js
+        type: module
+      - url: /hacsfiles/button-card/button-card.js
+        type: module
+      - url: /hacsfiles/lovelace-more-info-card/more-info-card.js
+        type: module
+      - url: /hacsfiles/lovelace-layout-card/layout-card.js
+        type: module
+      - url: /hacsfiles/kiosk-mode/kiosk-mode.js
+        type: module
+
+template: !include templates.yaml
+group: !include groups.yaml
+sensor: !include_dir_merge_list includes/sensors
+binary_sensor: !include_dir_merge_list includes/bin_sensors
+automation: !include_dir_merge_list includes/automations
+switch: !include_dir_merge_list includes/switches
+script: !include_dir_merge_named includes/scripts
+input_boolean: !include includes/input_boolean.yaml
+input_select:  !include includes/input_select.yaml
+input_number:  !include includes/input_number.yaml
+timer: !include includes/timer.yaml

@@ -1,0 +1,39 @@
+########################### Колонка на кухне
+
+type: vertical-stack
+cards:
+
+  - type: conditional
+    conditions:
+      - entity: input_boolean.min_max_max2
+        state: "on"
+    card:
+        type: custom:decluttering-card
+        template: new_media_min
+        variables:
+          - entity_media: media_player.yandex_station_xk000000000000023784000034c610f5 
+          - entity_time_start: sensor.time_media_max2_0
+          - entity_time_end:   sensor.time_media_max2_1
+          - entity_pos:        sensor.pos_media_max2
+          - entity_min_max:    input_boolean.min_max_max2
+          - script_vpered:     script.max2_vpered
+          - script_nazad:      script.max2_nazad
+          - name:              Спальня
+
+  - type: conditional
+    conditions:
+      - entity: input_boolean.min_max_max2
+        state: "off"
+    card:
+        type: custom:decluttering-card
+        template: new_media_max
+        variables:
+          - entity_media: media_player.yandex_station_xk000000000000023784000034c610f5    
+          - entity_time_start: sensor.time_media_max2_0
+          - entity_time_end:   sensor.time_media_max2_1
+          - entity_pos:        sensor.pos_media_max2
+          - entity_min_max:    input_boolean.min_max_max2
+          - script_vpered:     script.max2_vpered
+          - script_nazad:      script.max2_nazad
+          - name:              Спальня
+

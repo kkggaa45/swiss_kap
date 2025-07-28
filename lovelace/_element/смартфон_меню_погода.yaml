@@ -1,0 +1,8 @@
+### смартфон_меню_погода
+
+type: custom:decluttering-card
+template: header_weather_time_ulica
+variables:
+  - entity_weather: weather.forecast_home
+  - run_script: 'script.script_phone_pogoda'                               
+  - entity_ulica: sensor.temper_ulica_temperature

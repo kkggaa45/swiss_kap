@@ -1,0 +1,52 @@
+type: custom:decluttering-card
+template: header_room_4x3
+variables:
+  - entity_temperature: sensor.temper_kuhnia_temperature
+  - entity_humidity: sensor.temper_kuhnia_humidity
+  - name_room: Кухня
+  - picture_room: kukhnya-v-kvartire.png
+  - run_script: 'script.script_phone_kuhnia'
+  - help_script: 'script.script_help_kuhnia'
+
+
+  - entity_11: group.svet_kuhnia
+#   - entity_12: switch.svet_rabochei_zony_kukhni 
+#   - entity_13: switch.svet_zony_otdykha_kukhni 
+  - entity_14: climate.konditsioner_2
+  - entity_21: media_player.yandex_station_ff98f0298d158c9ba623d0c6
+  - entity_22: switch.rozetka_kuhnia_tv
+  - entity_23: switch.rozetka_kuler 
+  - entity_24: switch.rozetka_posudomoika 
+  - entity_31: binary_sensor.prisutstvie_kuhnia_occupancy
+  - entity_32: cover.cover_kuhnia
+  - entity_34: binary_sensor.protechka_kuhnia_water_leak  # посудомойка протечка
+  - entity_33: binary_sensor.otkr_kuhnia_okno_contact 
+  - picture_11_on: лампа-вкл.png
+  - picture_12_on: лампа-вкл.png
+  - picture_13_on: лампа-вкл.png
+  - picture_14_on: кондиционер_холод.png
+  - picture_21_on: кнопка_играть.png
+  - picture_22_on: телевизор_1.png
+  - picture_23_on: кулер-прозрачный.png
+  - picture_24_on: посудомойка.png
+  - picture_31_on: датчик_движения_да.png
+  - picture_32_on: штора-0.png
+  - picture_34_on: протечка_да.png
+  - picture_33_on: окно_откр.png
+  - picture_11_off: null-2.png                                      ### см. примечание ниже
+  - picture_12_off: null-2.png                                      ### см. примечание ниже
+  - picture_13_off: null-2.png                                      ### см. примечание ниже
+  - picture_14_off: null-2.png                                      ### см. примечание ниже
+  - picture_21_off: null-2.png                                      ### см. примечание ниже
+  - picture_22_off: null-2.png                                      ### см. примечание ниже
+  - picture_23_off: null-2.png                                      ### см. примечание ниже
+  - picture_24_off: null-2.png                                      ### см. примечание ниже
+  - picture_31_off: null-2.png                                      ### см. примечание ниже
+  - picture_32_off: null-2.png                                      ### см. примечание ниже
+  - picture_33_off: null-2.png                                      ### см. примечание ниже
+  - picture_34_off: null-2.png                                      ### см. примечание ниже
+#   - picture_31_off: кнопка_пауза.png                                      ### см. примечание ниже
+#   - picture_32_off: штора-6.png                                      ### см. примечание ниже
+#   - picture_33_off: протечка_нет.png                                      ### см. примечание ниже
+#   - picture_34_off: окно_закр.png                                  ### см. примечание ниже
+

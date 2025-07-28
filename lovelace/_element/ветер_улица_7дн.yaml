@@ -1,0 +1,14 @@
+### ветер_улица_7дн
+
+type: custom:decluttering-card
+template: apple_history_7_script
+variables:
+  - entity_sensor: sensor.openweathermap_wind_speed_1
+  - entity_sensor_min: sensor.openweathermap_wind_speed_1_min_7
+  - entity_sensor_max: sensor.openweathermap_wind_speed_1_max_7
+  - entity_sensor_min_date: sensor.openweathermap_wind_speed_1_min_7_date
+  - entity_sensor_max_date: sensor.openweathermap_wind_speed_1_max_7_date
+  - decimals: 1
+  - name_sensor: Ветер (7дн)
+  - picture_on: ветер.png
+  - run_script: 'script.m02'                               

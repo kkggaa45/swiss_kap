@@ -1,0 +1,496 @@
+default:
+  - run_script: 'script.none'
+  - color_0: var(--color_0)
+  - color_1: var(--color_1)
+  - color_2: var(--color_2)
+  - color_3: var(--color_3)
+  - color_4: var(--color_4)     # линия графика
+  - shadow: url(#nm-11)
+
+# hvac_action: heating
+# hvac_action: idle
+# hvac_action: "off"
+
+
+card:
+    type: 'custom:swiss-army-knife-card'
+    entities:
+      - entity: '[[entity_temperature]]' 
+        decimals: 1
+
+      - entity: '[[entity_climate]]' 
+        attribute: hvac_action
+
+      - entity: '[[entity_climate]]' 
+        attribute: current_temperature
+        decimals: 1
+        unit: "°C"
+
+      - entity: '[[entity_climate]]' 
+        attribute: temperature
+        decimals: 1
+        unit: "°C"
+
+      - entity: '[[entity_climate]]' 
+        secondary_info: last_updated
+        format: relative
+
+      - entity: '[[entity_climate]]' 
+
+      - entity: '[[entity_battery]]'
+        decimals: 0
+
+    layout:
+     aspectratio: 1/.54
+     toolsets:
+      # ================================================================
+      - toolset: square-state
+        position:
+          cx: 50
+          cy: 50
+        tools:
+
+    ####################################################
+          - type: rectex
+            entity_index: 1
+            position:
+              cx: 50
+              cy: 27
+              width: 98
+              height: 52
+              radius:
+                top_left: 3
+                top_right: 3
+                bottom_right: 3
+                bottom_left: 3
+            styles:
+              rectex:
+                stroke-width: 1em       # width of stroke. 0 = no stroke.
+                fill: '[[color_0]]'
+            animations:
+              - state: 'heating'
+                styles:
+                  rectex:
+                    stroke: red
+              - state: 'idle'
+                styles:
+                  rectex:
+                    stroke: '[[color_1]]'   
+              - state: 'off'
+                styles:
+                  rectex:
+                    stroke: '[[color_0]]'
+              - state: 'unavailable'
+                styles:
+                  rectex:
+                    stroke-width: 0       # width of stroke. 0 = no stroke.
+                    fill: var(--primary-background-color)
+   ####################################################
+
+    ####################################################
+          - type: 'usersvg'           
+            entity_index: 1
+            position:                
+                cx: 12     
+                cy: 27        
+                height: 20    
+                width: 20 
+            style: 'images'
+            images:             
+                - picture_off_off: /local/main_picture/null-2.png
+                - picture_off: /local/main_picture/null-3.png
+                - picture_on: /local/main_picture/null-3on.png
+                - picture_unavailable: /local/main_picture/внимание.png
+            animations:
+                - state: 'off'
+                  image: picture_off_off
+                - state: 'heating'
+                  image: picture_on
+                - state: 'idle'
+                  image: picture_off
+                - state: 'unavailable'
+                  image: picture_unavailable
+
+   ## # # ####################################################  ### Температура целевая
+   ## #       - type: state
+   ## #         position:
+   ## #           cx: 67
+   ## #           cy: 46
+   ## #         entity_index: 5
+   ## #         styles:
+   ## #           state:
+   ## #             text-anchor: start
+   ## #             font-size: 6em
+   ## #             font-weight: 600
+   ## #             fill: '[[color_2]]'
+   ## #           uom:
+   ## #             fill: '[[color_2]]'
+   ## #             font-weight: 700
+
+    ####################################################    # Статус 'ВКЛ.'
+          - type: 'text'           
+            entity_index: 5
+            position:                
+              cx: 34
+              cy: 8
+            text: 'ВКЛ.'
+            styles:
+              text:
+                text-anchor: end
+                font-size: 9em
+                font-weight: 600
+                fill: '[[color_2]]'
+            animations:
+              - state: 'heat'
+                styles:
+                  text:
+                    opacity: 0.8
+              - state: 'off'
+                styles:
+                  text:
+                    opacity: 0
+              - state: 'auto'
+                styles:
+                  text:
+                    opacity: 0
+
+    ####################################################    # Статус 'ВЫКЛ.'
+          - type: 'text'           
+            entity_index: 5
+            position:                
+              cx: 34
+              cy: 8
+            text: 'ВЫКЛ.'
+            styles:
+              text:
+                text-anchor: end
+                font-size: 9em
+                font-weight: 600
+                fill: '[[color_2]]'
+            animations:
+              - state: 'heat'
+                styles:
+                  text:
+                    opacity: 0
+              - state: 'off'
+                styles:
+                  text:
+                    opacity: 0.8
+              - state: 'auto'
+                styles:
+                  text:
+                    opacity: 0
+
+    ####################################################    # Статус 'АВТО'
+          - type: 'text'           
+            entity_index: 5
+            position:                
+              cx: 34
+              cy: 8
+            text: 'АВТО'
+            styles:
+              text:
+                text-anchor: end
+                font-size: 9em
+                font-weight: 600
+                fill: '[[color_2]]'
+            animations:
+              - state: 'heat'
+                styles:
+                  text:
+                    opacity: 0
+              - state: 'off'
+                styles:
+                  text:
+                    opacity: 0
+              - state: 'auto'
+                styles:
+                  text:
+                    opacity: 0.8
+
+    ####################################################    # Статус 'ожидание'
+          - type: 'text'           
+            entity_index: 1
+            position:                
+              cx: 36
+              cy: 8
+            text: '- ожидание'
+            styles:
+              text:
+                text-anchor: start
+                font-size: 9em
+                font-weight: 600
+                fill: '[[color_2]]'
+            animations:
+              - state: 'heating'
+                styles:
+                  text:
+                    opacity: 0
+              - state: 'idle'
+                styles:
+                  text:
+                    opacity: 1
+
+    ####################################################    # Статус 'отопление'
+          - type: 'text'           
+            entity_index: 1
+            position:                
+              cx: 36
+              cy: 8
+            text: '- отопление'
+            styles:
+              text:
+                text-anchor: start
+                font-size: 9em
+                font-weight: 600
+                fill: '[[color_2]]'
+            animations:
+              - state: 'heating'
+                styles:
+                  text:
+                    opacity: 1
+                    fill: red
+              - state: 'idle'
+                styles:
+                  text:
+                    opacity: 0
+
+    # # ####################################################  ### Температура целевая
+    #       - type: state
+    #         position:
+    #           cx: 27
+    #           cy: 8
+    #         entity_index: 1
+    #         styles:
+    #           state:
+    #             text-anchor: start
+    #             font-size: 6em
+    #             font-weight: 600
+    #             fill: '[[color_2]]'
+    #           uom:
+    #             fill: '[[color_2]]'
+    #             font-weight: 700
+
+   ## # ####################################################  ### Температура в комнате
+   ##       - type: segarc
+   ##         entity_index: 0         
+   ##         position:
+   ##           cx: 50
+   ##           cy: 42
+   ##           start_angle: -180
+   ##           end_angle: 90
+   ##           width: 6
+   ##           radius: 37
+   ##         scale:
+   ##           min: 0
+   ##           max: 30
+   ##           width: 2
+   ##           offset: 2
+   ##         show:
+   ##           scale: false         
+   ##           style: "colorstops"
+   ##         segments:
+   ##           colorstops:
+   ##             gap: 1
+   ##             fill: true
+   ##             stroke: false
+   ##             colors:
+   ##               16: '#0094ff'
+   ##               17: '#1793e7' 
+   ##               18: '#2e92d0' 
+   ##               19: '#4591b9' 
+   ##               20: '#5c91a2' 
+   ##               21: '#73908b' 
+   ##               22: '#8b8f73' 
+   ##               23: '#a28e5c' 
+   ##               24: '#b98e45' 
+   ##               25: '#d08d2e' 
+   ##               26: '#e78c17'
+   ##               27: '#ff8c00'
+   ##         animation:
+   ##           duration: 5
+   ##         styles:
+   ##           foreground:
+   ##             fill: '[[color_1]]'
+   ##             opacity: 0.9
+   ##           background:
+   ##             fill: '[[color_3]]'
+
+    # ####################################################  ### Температура в комнате
+          - type: state
+            position:
+              cx: 49
+              cy: 18
+            entity_index: 0
+            styles:
+              state:
+                text-anchor: end
+                font-size: 9em
+                font-weight: 600
+                fill: '[[color_2]]'
+              uom:
+                fill: '[[color_2]]'
+                font-weight: 700
+
+    ####################################################
+          - type: 'text'              
+            position:                 
+                cx: 51                
+                cy: 18               
+            text: 'в комнате'
+            styles:
+                text:
+                  font-size: 8em
+                  font-weight: 500
+                  opacity: 0.7
+                  text-anchor: start
+
+    # ####################################################  ### Температура целевая
+          - type: state
+            position:
+              cx: 49
+              cy: 27
+            entity_index: 3
+            styles:
+              state:
+                text-anchor: end
+                font-size: 9em
+                font-weight: 600
+                fill: '[[color_2]]'
+              uom:
+                fill: '[[color_2]]'
+                font-weight: 700
+
+    ####################################################
+          - type: 'text'              
+            position:                 
+                cx: 51                
+                cy: 27               
+            text: 'целевая'
+            styles:
+                text:
+                  font-size: 8em
+                  font-weight: 500
+                  opacity: 0.7
+                  text-anchor: start
+
+    # ####################################################  ### Температура на термостате
+          - type: state
+            position:
+              cx: 49
+              cy: 36
+            entity_index: 2
+            styles:
+              state:
+                text-anchor: end
+                font-size: 9em
+                font-weight: 600
+                fill: '[[color_2]]'
+              uom:
+                fill: '[[color_2]]'
+                font-weight: 700
+
+    ####################################################
+          - type: 'text'              
+            position:                 
+                # cx: 71                
+                # cy: 63               
+                cx: 51                
+                cy: 36               
+            text: 'на батарее'
+            styles:
+                text:
+                  font-size: 8em
+                  font-weight: 500
+                  opacity: 0.7
+                  text-anchor: start
+
+    ####################################################
+          - type: 'segarc'
+            position:
+              cx: 50
+              cy: 42
+              start_angle: 190
+              end_angle: 170
+              width: 1.5
+              radius_x: 235
+              radius_y: 1.5
+            entity_index: 6
+            scale:
+              min: 0
+              max: 100
+            show:
+              scale: false
+              style: 'colorstops'
+            segments:
+              colorstops:
+                gap: 0.05
+                colors:
+                  0:  '#FF0000'
+                  10: '#FF4400'
+                  20: '#FF8800'
+                  30: '#FFD600'
+                  40: '#FFFF00'
+                  50: '#CCFF00'
+                  60: '#7FFF00'
+                  70: '#00FF00'
+                  80: '#1CC606'
+                  90: '#009900'
+    ####################################################
+    ###    Время от последнего сняти данных
+    ####################################################
+          - type: state
+            position:
+              cx: 9
+              cy: 48
+            entity_index: 4
+            show:
+              uom: none
+            styles:
+              state:
+                text-anchor: start
+                font-size: 7em
+                font-weight: 600
+                fill: red
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+   ##       - type: rectex
+   ##         entity_index: 1
+   ##         position:
+   ##           cx: 50
+   ##           cy: 27
+   ##           width: 100
+   ##           height: 54
+   ##         styles:
+   ##           rectex:
+   ##             stroke: var(--primary-background-color)
+   ##             opacity: 0
+   ##         user_actions:
+   ##             tap_action:
+   ##               haptic: success
+   ##               actions:
+   ##                 - action: call-service
+   ##                   service: '[[run_script]]'
+   ## ####################################################
+

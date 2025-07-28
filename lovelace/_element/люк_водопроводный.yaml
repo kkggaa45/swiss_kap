@@ -1,0 +1,15 @@
+### люк_водопроводный
+
+type: custom:decluttering-card
+template: apple_sensor_script
+variables:
+  - entity_sensor: binary_sensor.nexturn_door_sensor_opening_2                
+  - entity_battery: sensor.nexturn_door_sensor_battery_2            
+  - name_sensor: Подъезд
+  - picture_on: люк_откр.png
+  - picture_off: люк_закр.png
+  - color_on: '#f2c9c9'                           
+  - text_on: 'Открыт'                           
+  - text_off: 'Закрыт'    
+  - str_1: 'Водопроводный'
+  - str_2: 'люк'

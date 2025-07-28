@@ -1,0 +1,12 @@
+type: custom:decluttering-card
+template: apple_history_7_script
+variables:
+  - entity_sensor: sensor.temper_spalnia_temperature
+  - entity_sensor_min: sensor.temper_spalnia_temperature_min_7
+  - entity_sensor_max: sensor.temper_spalnia_temperature_max_7
+  - entity_sensor_min_date: sensor.temper_spalnia_temperature_min_7_date
+  - entity_sensor_max_date: sensor.temper_spalnia_temperature_max_7_date
+  - decimals: 1
+  - name_sensor: Температура (7дн)
+  - picture_on: температура.png
+  - run_script: 'script.m00'                               

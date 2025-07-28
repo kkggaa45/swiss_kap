@@ -1,0 +1,13 @@
+### z2m
+
+type: custom:decluttering-card
+template: apple_termo_history_script
+variables:
+  - entity_sensor: sensor.temper_koridor_humidity
+  - entity_sensor_min: sensor.temper_koridor_humidity_min_1
+  - entity_sensor_max: sensor.temper_koridor_humidity_max_1
+  - entity_battery: sensor.temper_koridor_battery        
+  - decimals: 0
+  - name_sensor: Коридор
+  - picture_on: влажность.png
+  - run_script: 'script.m01'                               

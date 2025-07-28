@@ -1,0 +1,12 @@
+type: custom:decluttering-card
+template: apple_history_uom_7_script
+variables:
+  - entity_sensor: sensor.temper_ulica_pressure
+  - entity_sensor_min: sensor.temper_ulica_pressure_min_7
+  - entity_sensor_max: sensor.temper_ulica_pressure_max_7
+  - entity_sensor_min_date: sensor.temper_ulica_pressure_min_7_date
+  - entity_sensor_max_date: sensor.temper_ulica_pressure_max_7_date
+  - decimals: 0
+  - name_sensor: Давление (7дн)
+  - picture_on: давление.png
+  - run_script: 'script.m42'                               

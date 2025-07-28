@@ -1,0 +1,30 @@
+volume_alisa:
+    name: Громкость Алисы
+    icon: mdi:volume-high
+    min: 0
+    max: 1
+    step: 0.1
+
+tab_off:
+    name: Планшет ВЫКЛ
+    min: 60
+    max: 180
+    step: 10
+
+tualet_off:
+    name: Туалет ВЫКЛ
+    min: 5
+    max: 60
+    step: 5
+
+vanna_off:
+    name: Ванная ВЫКЛ
+    min: 5
+    max: 60
+    step: 5
+
+temp:
+    name: temp
+    min: 99
+    max: 100
+    step: 1

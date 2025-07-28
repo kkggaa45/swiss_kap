@@ -1,0 +1,41 @@
+card:
+      type: custom:button-card
+      color_type: icon
+      show_last_changed: true
+      show_state: true
+      icon: '[[icon]]'
+      entity: '[[entity]]'
+      style: |
+        ha-card {
+          background-color: var(--primary-primary-color);
+          box-shadow: none;
+        }
+      layout: name_state
+      state:
+        - value: 'off'
+          styles:
+            icon: null
+            label:
+              - font-size: 12px
+              - font-weight: bold
+            name:
+              - text-transform: uppercase
+              - color: var(--primary-color)
+              - font-size: 16px
+              - font-weight: bold
+        - value: 'on'
+          styles:
+            icon:
+              - margin: 0px
+              - color: black
+            card:
+              - font-size: 14px
+              - font-weight: bold
+              - background-color: var(--primary-color)
+            label:
+              - font-size: 12px
+              - font-weight: bold
+            name:
+              - text-transform: uppercase
+              - font-size: 16px
+              - font-weight: bold

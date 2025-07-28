@@ -1,0 +1,283 @@
+default:
+  - run_script: 'script.none'
+  - color_0: var(--color_0)
+  - color_1: var(--color_1)
+  - color_2: var(--color_2)
+  - color_3: var(--color_3)
+  - color_4: var(--color_4)     # линия графика
+  - shadow: url(#nm-11)
+
+card:
+    type: 'custom:swiss-army-knife-card'
+    entities:
+    - entity: '[[entity_0]]'
+      color_0: '[[color_0]]'
+      color_1: '[[color_1]]'
+      color_2: '[[color_2]]'
+      color_3: '[[color_3]]'
+      color_4: '[[color_4]]'
+    - entity: '[[entity_1]]'
+    - entity: '[[entity_2]]'
+    - entity: '[[entity_3]]'
+    - entity: '[[entity_4]]'
+    - entity: '[[entity_5]]'
+    - entity: '[[entity_6]]'
+
+    layout:
+     aspectratio: .89/1
+     toolsets:
+      # ================================================================
+      - toolset: square-state
+        position:
+          cx: 50
+          cy: 50
+        tools:
+
+    ####################################################
+          - type: rectex
+            entity_index: 1
+            position:
+              cx: 44.5
+              cy: 50
+              width: 85
+              height: 96
+            #   cx: 44.5
+            #   cy: 50
+            #   width: 87
+            #   height: 98
+              radius:
+                top_left: 4
+                top_right: 4
+                bottom_right: 4
+                bottom_left: 4
+            styles:
+              rectex:
+                stroke-width: 2em       
+                fill: '[[color_0]]'
+                stroke: '[[color_1]]'
+    ####################################################    Лоджия
+          - type: rectex
+            entity_index: 0
+            position:
+              cx: 11
+              cy: 66
+              width: 18 
+              height: 64
+              radius:
+                top_left: 
+                top_right: 0
+                bottom_right: 0
+                bottom_left: 4
+            animations:
+              - state: 'on'
+                styles:
+                  rectex:
+                    stroke-width: 2em       
+                    stroke: '[[color_1]]'
+                    fill: '[[color_3]]'
+              - state: 'off'
+                styles:
+                  rectex:
+                    stroke-width: 2em       
+                    stroke: '[[color_1]]'
+                    fill: '[[color_0]]'
+    ####################################################    Детская
+          - type: rectex
+            entity_index: 1
+            position:
+              cx: 53.5
+              cy: 80
+              width: 67 
+              height: 36
+              radius:
+                top_left: 0
+                top_right: 0
+                bottom_right: 4
+                bottom_left: 0
+            animations:
+              - state: 'on'
+                styles:
+                  rectex:
+                    stroke-width: 2em       
+                    stroke: '[[color_1]]'
+                    fill: '[[color_3]]'
+              - state: 'off'
+                styles:
+                  rectex:
+                    stroke-width: 2em       
+                    stroke: '[[color_1]]'
+                    fill: '[[color_0]]'
+    ####################################################    спальня
+          - type: rectex
+            entity_index: 2
+            position:
+              cx: 43
+              cy: 48
+              width: 46 
+              height: 28
+              radius:
+                top_left: 0
+                top_right: 0
+                bottom_right: 0
+                bottom_left: 0
+            animations:
+              - state: 'on'
+                styles:
+                  rectex:
+                    stroke-width: 2em       
+                    stroke: '[[color_1]]'
+                    fill: '[[color_3]]'
+              - state: 'off'
+                styles:
+                  rectex:
+                    stroke-width: 2em       
+                    stroke: '[[color_1]]'
+                    fill: '[[color_0]]'
+    ####################################################    кухня
+          - type: rectex
+            entity_index: 3
+            position:
+              cx: 27
+              cy: 18
+              width: 50 
+              height: 32
+              radius:
+                top_left: 4
+                top_right: 0
+                bottom_right: 0
+                bottom_left: 0
+            animations:
+              - state: 'on'
+                styles:
+                  rectex:
+                    stroke-width: 2em       
+                    stroke: '[[color_1]]'
+                    fill: '[[color_3]]'
+              - state: 'off'
+                styles:
+                  rectex:
+                    stroke-width: 2em       
+                    stroke: '[[color_1]]'
+                    fill: '[[color_0]]'
+    ####################################################    туалет
+          - type: rectex
+            entity_index: 4
+            position:
+              cx: 59
+              cy: 12
+              width: 14 
+              height: 20
+              radius:
+                top_left: 0
+                top_right: 0
+                bottom_right: 0
+                bottom_left: 0
+            animations:
+              - state: 'on'
+                styles:
+                  rectex:
+                    stroke-width: 2em       
+                    stroke: '[[color_1]]'
+                    fill: '[[color_3]]'
+              - state: 'off'
+                styles:
+                  rectex:
+                    stroke-width: 2em       
+                    stroke: '[[color_1]]'
+                    fill: '[[color_0]]'
+    ####################################################    ванная
+          - type: rectex
+            entity_index: 5
+            position:
+              cx: 76.5
+              cy: 12
+              width: 21
+              height: 20
+              radius:
+                top_left: 0
+                top_right: 4
+                bottom_right: 0
+                bottom_left: 0
+            animations:
+              - state: 'on'
+                styles:
+                  rectex:
+                    stroke-width: 2em       
+                    stroke: '[[color_1]]'
+                    fill: '[[color_3]]'
+              - state: 'off'
+                styles:
+                  rectex:
+                    stroke-width: 2em       
+                    stroke: '[[color_1]]'
+                    fill: '[[color_0]]'
+    ####################################################    коридор-1
+          - type: rectex
+            entity_index: 6
+            position:
+              cx: 76.5
+              cy: 42
+              width: 19 
+              height: 38
+              radius:
+                top_left: 0
+                top_right: 0
+                bottom_right: 0
+                bottom_left: 0
+            animations:
+              - state: 'on'
+                styles:
+                  rectex:
+                    stroke-width: 0       
+                    fill: '[[color_3]]'
+              - state: 'off'
+                styles:
+                  rectex:
+                    stroke-width: 0      
+                    fill: '[[color_0]]'
+    ####################################################    коридор-2
+          - type: rectex
+            entity_index: 6
+            position:
+              cx: 60
+              cy: 28
+              width: 14 
+              height: 10
+              radius:
+                top_left: 0
+                top_right: 0
+                bottom_right: 0
+                bottom_left: 0
+            animations:
+              - state: 'on'
+                styles:
+                  rectex:
+                    stroke-width: 0       
+                    fill: '[[color_3]]'
+              - state: 'off'
+                styles:
+                  rectex:
+                    stroke-width: 0      
+                    fill: '[[color_0]]'
+
+    ####################################################
+          - type: rectex
+            entity_index: 1
+            position:
+              cx: 44.5
+              cy: 50
+              width: 89
+              height: 100
+            styles:
+              rectex:
+                # stroke: var(--primary-background-color)  
+                # fill: var(--primary-background-color)  
+                opacity: 0
+            user_actions:
+                tap_action:
+                  haptic: success
+                  actions:
+                    - action: call-service
+                      service: '[[run_script]]'
+    ####################################################
+

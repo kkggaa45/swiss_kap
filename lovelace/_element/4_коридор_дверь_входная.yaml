@@ -1,0 +1,14 @@
+type: custom:decluttering-card
+template: apple_sensor_script
+variables:
+  - entity_sensor: binary_sensor.otkr_vhod_contact                ##### Здесь указать сенсор
+  - entity_battery: sensor.otkr_vhod_battery            ##### Здесь указать сенсор заряда батарейки
+  - name_sensor: Коридор
+  - picture_on: дверь-откр.png
+  - picture_off: дверь-закр.png
+  - shadow: url(#nm-1)                                 
+  - color_on: '#f2c9c9'                           
+  - text_on: 'Открыта'                           
+  - text_off: 'Закрыта'    
+  - str_1: 'Дверь'
+  - str_2: 'входная'

@@ -1,0 +1,11 @@
+type: custom:decluttering-card
+template: apple_termo_history_script
+variables:
+  - entity_sensor: sensor.temper_kuhnia_temperature
+  - entity_sensor_min: sensor.temper_kuhnia_temperature_min_1
+  - entity_sensor_max: sensor.temper_kuhnia_temperature_max_1
+  - entity_battery: sensor.temper_kuhnia_battery            ##### Здесь указать сенсор заряда батарейки
+  - decimals: 1
+  - name_sensor: Кухня
+  - picture_on: температура.png
+  - run_script: 'script.m00'                               

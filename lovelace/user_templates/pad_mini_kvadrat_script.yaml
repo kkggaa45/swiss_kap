@@ -1,0 +1,107 @@
+default:
+  - run_script: 'script.none'
+  - color_0: var(--color_0)
+  - color_1: var(--color_1)
+  - color_2: var(--color_2)
+  - color_3: var(--color_3)
+  - color_4: var(--color_4)     # линия графика
+  - shadow: url(#nm-11)
+
+card:
+    type: 'custom:swiss-army-knife-card'
+    entities: 
+      - entity: '[[entity_switch]]'
+        picture_on: '[[picture_on]]'
+        picture_off: '[[picture_off]]'
+        color_on: '[[color_on]]'
+        color_0: '[[color_0]]'
+        color_1: '[[color_1]]'
+        color_2: '[[color_2]]'
+        color_3: '[[color_3]]'
+        color_4: '[[color_4]]'
+        entity_tip: '[[entity_tip]]'
+
+    layout:
+     aspectratio: .89/1
+     toolsets:
+      # ================================================================
+      - toolset: square-state
+        position:
+          cx: 50
+          cy: 50
+        tools:
+
+    ####################################################
+          - type: rectex
+            entity_index: 0
+            position:
+              cx: 44.5
+              cy: 50
+              width: 85
+              height: 96
+              radius:
+                top_left: 4
+                top_right: 4
+                bottom_right: 4
+                bottom_left: 4
+            styles:
+              rectex:
+                stroke-width: 2em       # width of stroke. 0 = no stroke.
+                fill: '[[color_0]]'
+                stroke: '[[color_1]]'
+            # animations:
+            #   - state: 'on'
+            #     styles:
+            #       rectex:
+            #         opacity: 0.3
+            #         stroke-width: 2em       # width of stroke. 0 = no stroke.
+            #         stroke: '[[color_stroke_on]]'
+            #         fill: '[[color_on]]'
+            #   - state: 'off'
+            #     styles:
+            #       rectex:
+            #         opacity: 0.3
+            #         stroke-width: 2em       # width of stroke. 0 = no stroke.
+            #         stroke: '[[color_1]]'
+            #         fill: '[[color_0]]'
+
+    ####################################################
+          - type: 'usersvg'           
+            entity_index: 0
+            position:                
+                cx: 44.5
+                cy: 50
+                height: 70    
+                width: 70  
+            style: 'images'
+            images:             
+                - picture_off: /local/main_picture/[[picture_off]]
+                - picture_on: /local/main_picture/[[picture_on]]
+            animations:
+                - state: 'on'
+                  image: picture_on
+                - state: 'off'
+                  image: picture_off
+
+    ####################################################
+          - type: rectex
+            entity_index: 1
+            position:
+              cx: 44.5
+              cy: 50
+              width: 89
+              height: 100
+            styles:
+              rectex:
+                # stroke: var(--primary-background-color)  
+                # fill: var(--primary-background-color)  
+                opacity: 0
+            user_actions:
+                tap_action:
+                  haptic: success
+                  actions:
+                    - action: call-service
+                      service: '[[run_script]]'
+                    # - action: call-service
+                    #   service: '[[entity_tip]].toggle'
+    ####################################################

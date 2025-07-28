@@ -1,0 +1,778 @@
+title: Телефон
+icon: mdi:cellphone
+type: custom:layout-card
+layout_type: horizontal
+layout:
+  max_cols: 1
+  width: 300
+cards:
+
+  - !include /config/lovelace/_element/смартфон_меню_погода.yaml
+  - !include /config/lovelace/_element/смартфон_меню_сенсоры.yaml
+  - !include /config/lovelace/_element/смартфон_меню_кухня.yaml
+  - !include /config/lovelace/_element/смартфон_меню_спальня.yaml
+  - !include /config/lovelace/_element/смартфон_меню_детская.yaml
+
+  - !include /config/lovelace/_element/смартфон_меню_санузел.yaml
+
+
+  - type: grid
+    columns: 3
+    square: false
+    cards:
+
+      - type: custom:decluttering-card
+        template: plan_home
+        variables:
+          - entity_0: binary_sensor.prisutstvie_lodgia_occupancy            # Лоджия
+          - entity_1: binary_sensor.prisutstvie_detskay_occupancy           # Детская
+          - entity_2: binary_sensor.prisutstvie_spalnia_occupancy           # Спальня   
+          - entity_3: binary_sensor.prisutstvie_kuhnia_occupancy            # Кухня
+          - entity_4: binary_sensor.prisutstvie_tualet_occupancy            # Туалет
+          - entity_5: binary_sensor.prisutstvie_vanna_occupancy             # Ванная
+          - entity_6: binary_sensor.prisutstvie_koridor_occupancy           # Коридор
+          - color_3: '#1DACD6'
+          - run_script: 'script.script_plan_home'
+
+
+
+
+
+      - type: custom:decluttering-card
+        template: pzem
+        variables:
+          - entity_power_factor: sensor.pzem_004t_v3_power_factor
+          - entity_power:        sensor.pzem_004t_v3_power
+          - entity_frequency:    sensor.pzem_004t_v3_frequency
+          - entity_energy:       sensor.pzem_004t_v3_energy
+          - entity_voltage:      sensor.pzem_004t_v3_voltage
+          - entity_current:      sensor.pzem_004t_v3_current
+          - name:                Электроэнергия
+          - entity_sensor_min: sensor.pzem_current_min
+          - entity_sensor_max: sensor.pzem_current_max
+          - picture_on:        электросчетчик.png
+
+      - !include /config/lovelace/_element/danalock.yaml
+
+
+
+#   - !include /config/lovelace/_element/смартфон_меню_спальня.yaml
+
+
+#   - type: custom:decluttering-card
+#     template: new_media_min
+#     variables:
+#       - entity_media: media_player.yandex_station_ff98f0298d158c9ba623d0c6
+#       - entity_time_start: sensor.time_media_mini_0
+#       - entity_time_end:   sensor.time_media_mini_1
+#       - entity_pos:        sensor.pos_media_mini
+
+
+########################### Колонка на кухне
+#   - !include /config/lovelace/_element/колонка_mini.yaml
+
+#   - type: custom:decluttering-card
+#     template: media_player
+#     variables:
+#       - entity_media: media_player.yandex_station_ff98f0298d158c9ba623d0c6
+#       - entity_time_start: sensor.time_media_mini_0
+#       - entity_time_end:   sensor.time_media_mini_1
+
+
+#   - type: grid
+#     columns: 2
+#     square: false
+#     cards:
+#       - type: custom:decluttering-card
+#         template: ld2410
+#         variables:
+#           - entity_sensor: binary_sensor.ld2410_1_has_still_target      # ld2410_2_toilet_occupancy               
+#           - entity_battery: sensor.ld2410_1_moving_target_distance      #  ld2410_1_still_target_energy          
+#           - name_sensor: Прихожая
+#           - picture_on: датчик_движения_да.png
+#           - picture_off: датчик_движения_нет.png
+#           - color_on: '#f2c9c9'                           
+#           - text_on: 'Обнаружено'                           
+#           - text_off: 'Не обнаружено'    
+#           - str_1: ''
+#           - str_2: 'Движение'
+#           - run_script: 'script.vacuum_spalnia'
+
+
+
+
+#   - type: custom:decluttering-card
+#     template: media_player
+#     variables:
+#       - entity_media: media_player.yandex_station_xk000000000000024376000085db2117
+#       - entity_time_start: sensor.time_media_max1_0
+#       - entity_time_end:   sensor.time_media_max1_1
+
+
+
+#   - !include /config/lovelace/_element/колонка_max2.yaml
+
+#   - type: custom:decluttering-card
+#     template: media_player
+#     variables:
+#       - entity_media: media_player.yandex_station_xk000000000000023784000034c610f5
+#       - entity_time_start: sensor.time_media_max2_0
+#       - entity_time_end:   sensor.time_media_max2_1
+
+
+# #   - type: custom:more-info-card
+# #     entity: climate.sonoff_trvzb_thermostat
+# #     # title: []
+# #     # style: |
+# #     #     state-card-content {
+# #     #         display: none !important;
+# #     #     }
+
+
+    #   - type: custom:decluttering-card
+    #     template: plan_home
+    #     variables:
+    #       - entity_0: binary_sensor.prisutstvie_lodgia_occupancy          
+    #       - entity_1: binary_sensor.prisutstvie_detskay_occupancy             
+    #       - entity_2: binary_sensor.prisutstvie_spalnia_occupancy              
+    #       - entity_3: binary_sensor.prisutstvie_kuhnia_occupancy            
+    #       - entity_4: binary_sensor.prisutstvie_tualet_occupancy            
+    #       - entity_5: binary_sensor.prisutstvie_vanna_occupancy          
+    #       - entity_6: input_boolean.m41             
+    #       - color_3: '#1DACD6'
+
+    #   - type: custom:decluttering-card
+    #     template: pzem
+    #     variables:
+    #       - entity_power_factor: sensor.pzem_004t_v3_power_factor
+    #       - entity_power:        sensor.pzem_004t_v3_power
+    #       - entity_frequency:    sensor.pzem_004t_v3_frequency
+    #       - entity_energy:       sensor.pzem_004t_v3_energy
+    #       - entity_voltage:      sensor.pzem_004t_v3_voltage
+    #       - entity_current:      sensor.pzem_004t_v3_current
+    #       - name:                Электроэнергия
+    #       - entity_sensor_min: sensor.pzem_current_min
+    #       - entity_sensor_max: sensor.pzem_current_max
+    #       - picture_on:        электросчетчик.png
+
+
+    #   - type: custom:decluttering-card
+    #     template: apple_thermostat
+    #     variables:
+    #       - entity_temperature: sensor.lumi_lumi_weather_temperature_3
+    #       - entity_humidity: sensor.lumi_lumi_weather_humidity_3
+    #       - entity_climate: climate.sonoff_trvzb_thermostat
+    #       - name_sensor: Кухня
+
+    #   - type: custom:decluttering-card
+    #     template: new_cover
+    #     variables:
+    #       - entity_cover: cover.tze200_zah67ekd_ts0601_cover
+    #       - name_cover: Кухня
+
+
+
+# #   - type: grid
+# #     columns: 2
+# #     square: false
+# #     cards:
+# #       - type: custom:decluttering-card
+# #         template: btn_media_l
+# #         variables:
+# #           - entity: media_player.yandex_station_ff98f0298d158c9ba623d0c6
+
+# #       - type: custom:decluttering-card
+# #         template: btn_media_r
+# #         variables:
+# #           - entity: media_player.yandex_station_ff98f0298d158c9ba623d0c6
+# #           - entity_time_start: sensor.time_media_mini_0
+# #           - entity_time_end:   sensor.time_media_mini_1
+# #   - type: conditional
+# #     conditions:
+# #       - entity: media_player.yandex_station_ff98f0298d158c9ba623d0c6
+# #         state: "playing"
+# #     card:
+# #         type: vertical-stack
+# #         cards:
+# #           - type: custom:decluttering-card
+# #             template: btn_media_c
+# #             variables:
+# #               - entity: media_player.yandex_station_ff98f0298d158c9ba623d0c6
+
+
+
+#         #   - !include /config/lovelace/_element/влажность_улица_1дн.yaml
+#         #   - !include /config/lovelace/_element/влажность_улица_7дн.yaml
+ 
+
+
+
+#     #   - type: custom:decluttering-card
+#     #     template: 6_light
+#     #     variables:
+#     #       - entity_light: light.tz3210_r5afgmkl_ts0505b_light            
+#     #       - name_light: Кухня
+#     #       - picture_on: лампа-вкл.png
+#     #       - picture_off: лампа-выкл.png
+#     #       - shadow: url(#nm-1)                                 
+#     #       - color_on: '#f2c9c9'                           
+#     #       - text_on: 'Включен'                           
+#     #       - text_off: 'Выключен'    
+#     #       - str_1: 'Свет'
+#     #       - str_2: 'над столом'
+
+  - type: grid
+    columns: 3
+    square: false
+    cards:
+
+
+      - !include /config/lovelace/_element/на_процессор.yaml
+      - !include /config/lovelace/_element/на_процессор_температура.yaml
+      - !include /config/lovelace/_element/на_память.yaml
+
+#   - type: grid
+#     columns: 2
+#     square: false
+#     cards:
+#       - type: custom:decluttering-card
+#         template: apple_thermostat
+#         variables:
+#           - entity_temperature: sensor.temper_kuhnia_temperature
+#           - entity_humidity: sensor.temper_kuhnia_humidity
+#           - entity_climate: climate.termo_kuhnia
+#           - name_sensor: Кухня
+
+    #   - type: custom:decluttering-card
+    #     template: apple_light_toggle
+    #     variables:
+    #       - entity_light: light.tz3210_r5afgmkl_ts0505b_light               ##### Здесь указать сенсор
+    #       - name_light: Кухня
+    #       - picture_on: лампа-вкл.png
+    #       - picture_off: лампа-выкл.png
+    #       - color_on: '#f2c9c9'                           
+    #       - text_on: 'Включен'                           
+    #       - text_off: 'Выключен'    
+    #       - str_1: 'Свет'
+    #       - str_2: 'зоны отдыха'
+
+#   - type: entities
+#     entities:
+#       - entity: input_boolean.m90
+#       - entity: input_boolean.m91
+#       - entity: input_boolean.m92
+
+
+
+
+  - type: conditional
+    conditions:
+      - entity: input_boolean.m90
+        state: "on"
+    card:
+        type: 'custom:swiss-army-knife-card'
+        entities:
+            - entity: input_boolean.m90
+              entity_picture: "http://cam4.knamg.keenetic.pro" 
+            #   entity_picture: "https://avatars.yandex.net/get-music-content/193823/7de83169.a.242743-6/400x400"
+            #   entity_picture: "http://192.168.1.39:9084" 
+        layout:
+            aspectratio: 1/.76
+            toolsets:
+              - toolset: video
+                position:
+                  cx: 50
+                  cy: 50
+                tools:
+                  # ------------------------------------------------------------
+            ####################################################
+                  - type: rectex
+                    entity_index: 0
+                    position:
+                      cx: 50
+                      cy: 38
+                      width: 99
+                      height: 75
+                      radius:
+                        top_left: 1.5
+                        top_right: 1.5
+                        bottom_right: 1.5
+                        bottom_left: 1.5
+                    styles:
+                        rectex:
+                            stroke-width: 0.5em       # width of stroke. 0 = no stroke.
+                            stroke: var(--color_1)
+                            fill: var(--color_0)
+        
+            ####################################################
+                  - type: usersvg
+                    position:
+                      cx: 50
+                      cy: 38
+                      height: 73
+                      width: 97
+                    clip_path:
+                        position:
+                          cx: 50
+                          cy: 50      
+                          height: 73  
+                          width: 97
+                          radius:    
+                            top_left: 1.2
+                            top_right: 1.2
+                            bottom_right: 1.2
+                            bottom_left: 1.2
+                    entity_index: 0
+                    style: 'images'
+                    images: 
+                      - default: >
+                          [[[
+                            {
+                              return (entity_config?.entity_picture ||
+                                     entity.attributes?.entity_picture || 'none');
+                            }
+                          ]]]
+            ####################################################
+                  - type: rectex
+                    entity_index: 0
+                    position:
+                      cx: 50
+                      cy: 38
+                      width: 100
+                      height: 76
+                      radius:
+                        top_left: 0
+                        top_right: 0
+                        bottom_right: 0
+                        bottom_left: 0
+                    styles:
+                      rectex:
+                        stroke: var(--primary-background-color)
+                        opacity: 0
+                    user_actions:
+                        tap_action:
+                            haptic: success
+                            actions:
+                             - action: call-service
+                               service: 'script.m90'
+            ####################################################
+  - type: conditional
+    conditions:
+      - entity: input_boolean.m91
+        state: "on"
+    card:
+        type: 'custom:swiss-army-knife-card'
+        entities:
+            - entity: input_boolean.m91
+              entity_picture: "http://cam5.knamg.keenetic.pro" 
+        layout:
+            aspectratio: 1/.76
+            toolsets:
+              - toolset: video
+                position:
+                  cx: 50
+                  cy: 50
+                tools:
+                  # ------------------------------------------------------------
+            ####################################################
+                  - type: rectex
+                    entity_index: 0
+                    position:
+                      cx: 50
+                      cy: 38
+                      width: 99
+                      height: 75
+                      radius:
+                        top_left: 1.5
+                        top_right: 1.5
+                        bottom_right: 1.5
+                        bottom_left: 1.5
+                    styles:
+                        rectex:
+                            stroke-width: 0.5em       # width of stroke. 0 = no stroke.
+                            stroke: var(--color_1)
+                            fill: var(--color_0)
+        
+            ####################################################
+                  - type: usersvg
+                    position:
+                      cx: 50
+                      cy: 38
+                      height: 73
+                      width: 97
+                    clip_path:
+                        position:
+                          cx: 50
+                          cy: 50      
+                          height: 73  
+                          width: 97
+                          radius:    
+                            top_left: 1.2
+                            top_right: 1.2
+                            bottom_right: 1.2
+                            bottom_left: 1.2
+                    entity_index: 0
+                    style: 'images'
+                    images: 
+                      - default: >
+                          [[[
+                            {
+                              return (entity_config?.entity_picture ||
+                                     entity.attributes?.entity_picture || 'none');
+                            }
+                          ]]]
+            ####################################################
+                  - type: rectex
+                    entity_index: 0
+                    position:
+                      cx: 50
+                      cy: 38
+                      width: 100
+                      height: 76
+                      radius:
+                        top_left: 0
+                        top_right: 0
+                        bottom_right: 0
+                        bottom_left: 0
+                    styles:
+                      rectex:
+                        stroke: var(--primary-background-color)
+                        opacity: 0
+                    user_actions:
+                        tap_action:
+                            haptic: success
+                            actions:
+                             - action: call-service
+                               service: 'script.m91'
+            ####################################################
+  - type: conditional
+    conditions:
+      - entity: input_boolean.m92
+        state: "on"
+    card:
+        type: 'custom:swiss-army-knife-card'
+        entities:
+            - entity: input_boolean.m92
+              entity_picture: "http://cam6.knamg.keenetic.pro" 
+        layout:
+            aspectratio: 1/.76
+            toolsets:
+              - toolset: video
+                position:
+                  cx: 50
+                  cy: 50
+                tools:
+                  # ------------------------------------------------------------
+            ####################################################
+                  - type: rectex
+                    entity_index: 0
+                    position:
+                      cx: 50
+                      cy: 38
+                      width: 99
+                      height: 75
+                      radius:
+                        top_left: 1.5
+                        top_right: 1.5
+                        bottom_right: 1.5
+                        bottom_left: 1.5
+                    styles:
+                        rectex:
+                            stroke-width: 0.5em       # width of stroke. 0 = no stroke.
+                            stroke: var(--color_1)
+                            fill: var(--color_0)
+        
+            ####################################################
+                  - type: usersvg
+                    position:
+                      cx: 50
+                      cy: 38
+                      height: 73
+                      width: 97
+                    clip_path:
+                        position:
+                          cx: 50
+                          cy: 50      
+                          height: 73  
+                          width: 97
+                          radius:    
+                            top_left: 1.2
+                            top_right: 1.2
+                            bottom_right: 1.2
+                            bottom_left: 1.2
+                    entity_index: 0
+                    style: 'images'
+                    images: 
+                      - default: >
+                          [[[
+                            {
+                              return (entity_config?.entity_picture ||
+                                     entity.attributes?.entity_picture || 'none');
+                            }
+                          ]]]
+            ####################################################
+                  - type: rectex
+                    entity_index: 0
+                    position:
+                      cx: 50
+                      cy: 38
+                      width: 100
+                      height: 76
+                      radius:
+                        top_left: 0
+                        top_right: 0
+                        bottom_right: 0
+                        bottom_left: 0
+                    styles:
+                      rectex:
+                        stroke: var(--primary-background-color)
+                        opacity: 0
+                    user_actions:
+                        tap_action:
+                            haptic: success
+                            actions:
+                             - action: call-service
+                               service: 'script.m92'
+            ####################################################
+
+
+  - type: entities
+    entities:
+    #   - entity: lock.danalock_door_lock_2
+      - entity: input_boolean.kiosk_toggle
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    #   - type: custom:stack-in-card
+    #     cards:
+    #       - type: vertical-stack
+    #         cards:
+    #           - type: custom:decluttering-card
+    #             template: apple_light_toggle
+    #             variables:
+    #               - entity_light: light.tz3210_r5afgmkl_ts0505b_light               ##### Здесь указать сенсор
+    #               - name_light: Кухня
+    #             #   - picture_on: лампа-вкл.png
+    #             #   - picture_off: лампа-выкл.png
+    #             #   - shadow: url(#nm-1)                                 
+    #               - color_on: '#f2c9c9'                           
+    #               - text_on: 'Включен'                           
+    #               - text_off: 'Выключен'    
+    #               - str_1: 'Свет'
+    #               - str_2: 'зоны отдыха'
+    
+    #           - type: custom:mushroom-light-card
+    #             entity: light.tz3210_r5afgmkl_ts0505b_light
+    #             use_light_color: true
+    #             # icon: none
+    #             name: []
+    #             show_brightness_control: true
+    #             tap_action:
+    #               action: toggle
+    #             card_mod:
+    #               style:
+    #                 mushroom-light-brightness-control$: |
+    #                   mushroom-slider {
+    #                     # --bg-color: rgb(255,239,201) !important;
+    #                     # --main-color: rgb(255,224,130) !important;
+    #                   }
+    #                 .: |
+    #                   mushroom-shape-icon {
+    #                     position: absolute;
+    #                     top: -1.8em;
+    #                     left: -13em;
+    #                     opacity: 1;
+    #                     pointer-events: auto;
+    #                     --shape-color: transparent !important;
+    #                     --shape-color-disabled: transparent !important;
+    #                   }
+    #                     ha-card {
+    #                       --icon-symbol-size: 3em;
+    #                       margin: 0% 0% -20% 0% !important;
+    #                       width: 90% !important;
+    #                       border-radius: 35px !important;
+    #                       --card-primary-font-weight: 700;
+    #                       --card-secondary-font-weight: 700;
+    #                       --keep-background: true;
+    #                     {% if is_state(config.entity, 'on') %}
+    #                       --primary-text-color: var(--color_2);
+    #                       --secondary-text-color: var(--color_2);
+    #                       --card-primary-font-size: 4em;
+    #                       --card-secondary-font-size: 4em;
+    #                     {% else %}
+    #                       background: var(--color_0);
+    #                       --primary-text-color: var(--color_0);
+    #                       --secondary-text-color: var(--color_0);
+    #                       --card-primary-font-size: 0em;
+    #                       --card-secondary-font-size: 0em;
+    #                     {% endif %}
+    #                     }
+    #                   mushroom-light-brightness-control {      
+    #                     position: absolute;
+    #                     top: -6.5em;
+    #                     left: 2em;
+    #                     width: 95%;
+    #                     opacity: .7;
+    #                     --control-height: 2em;
+    #                     --control-border-radius: var(--ha-card-border-radius, 12px);
+    #                     --rgb-disabled: var(--rgb-card-background-color);
+    #                   }
+    #                   mushroom-state-item {
+    #                     position: absolute;
+    #                     top: -21em;
+    #                     left: 18em;
+    #                     opacity: 1;
+    #                   }
+  
+    #   - type: custom:stack-in-card
+    #     cards:
+    #       - type: vertical-stack
+    #         cards:
+    #           - type: custom:decluttering-card
+    #             template: apple_light_toggle
+    #             variables:
+    #               - entity_light: light.tz3210_r5afgmkl_ts0505b_light               ##### Здесь указать сенсор
+    #               - name_light: Кухня
+    #               - picture_on: лампа-вкл.png
+    #               - picture_off: лампа-выкл.png
+    #             #   - shadow: url(#nm-1)                                 
+    #               - color_on: '#f2c9c9'                           
+    #               - text_on: 'Включен'                           
+    #               - text_off: 'Выключен'    
+    #               - str_1: 'Свет'
+    #               - str_2: 'зоны отдыха'
+    
+    #           - type: custom:mushroom-light-card
+    #             entity: light.tz3210_r5afgmkl_ts0505b_light
+    #             use_light_color: true
+    #             icon: none
+    #             name: []
+    #             show_brightness_control: true
+    #             tap_action:
+    #               action: toggle
+    #             card_mod:
+    #               style:
+    #                 mushroom-light-brightness-control$: |
+    #                   mushroom-slider {
+    #                     # --bg-color: rgb(255,239,201) !important;
+    #                     # --main-color: rgb(255,224,130) !important;
+    #                   }
+    #                 .: |
+    #                   ha-card {
+    #                       margin: 0% 0% -20% 0% !important;
+    #                       width: 90% !important;
+    #                       border-radius: 35px !important;
+    #                       --card-primary-font-weight: 700;
+    #                       --card-secondary-font-weight: 700;
+    #                       --card-primary-font-size: 2em;
+    #                       --card-secondary-font-size: 2em;
+    #                       --keep-background: true;
+    #                     {% if is_state(config.entity, 'on') %}
+    #                       --primary-text-color: black;
+    #                       --secondary-text-color: black;
+    #                     {% else %}
+    #                       background: rgb(242,246,252);
+    #                       --primary-text-color: var(--color_0);
+    #                       --secondary-text-color: var(--color_0);
+    #                     {% endif %}
+    #                   }
+    #                   mushroom-light-brightness-control {      
+    #                     position: absolute;
+    #                     top: -6em;
+    #                     left: 1em;
+    #                     width: 94%;
+    #                     opacity: .6;
+    #                     --control-height: 2.5em;
+    #                     --control-border-radius: var(--ha-card-border-radius, 12px);
+    #                     --rgb-disabled: var(--rgb-card-background-color);
+    #                   }
+    #                   mushroom-state-item {
+    #                     position: absolute;
+    #                     top: -10em;
+    #                     left: 6em;
+    #                     opacity: 1;
+    #                   }
+      
+                    # mushroom-light-brightness-control$: |
+                    #   mushroom-slider {
+                    #     # --bg-color: rgb(255,239,201) !important;
+                    #     # --main-color: rgb(255,224,130) !important;
+                    #   }
+                    # .: |
+                    #   mushroom-shape-icon {
+                    #     position: absolute;
+                    #     top: -1em;
+                    #     left: -4.2em;
+                    #     opacity: 1;
+                    #     pointer-events: auto;
+                    #     --shape-color: transparent !important;
+                    #     --shape-color-disabled: transparent !important;
+                    #   }
+                    #     ha-card {
+                    #       --icon-symbol-size: 1.4em;
+                    #       margin: 0% 0% -20% 0% !important;
+                    #       width: 90% !important;
+                    #       border-radius: 35px !important;
+                    #       --card-primary-font-weight: 700;
+                    #       --card-secondary-font-weight: 700;
+                    #       --card-primary-font-size: 2em;
+                    #       --card-secondary-font-size: 2em;
+                    #       --keep-background: true;
+                    #     {% if is_state(config.entity, 'on') %}
+                    #       --primary-text-color: black;
+                    #       --secondary-text-color: black;
+                    #     {% else %}
+                    #       background: rgb(242,246,252);
+                    #       --primary-text-color: var(--color_0);
+                    #       --secondary-text-color: var(--color_0);
+                    #     {% endif %}
+                    #     }
+                    #   mushroom-light-brightness-control {      
+                    #     position: absolute;
+                    #     top: -6em;
+                    #     left: 1em;
+                    #     width: 94%;
+                    #     opacity: .6;
+                    #     --control-height: 2.5em;
+                    #     --control-border-radius: var(--ha-card-border-radius, 12px);
+                    #     --rgb-disabled: var(--rgb-card-background-color);
+                    #   }
+                    #   mushroom-state-item {
+                    #     position: absolute;
+                    #     top: -10em;
+                    #     left: 6em;
+                    #     opacity: 1;
+                    #   }
+      

@@ -1,0 +1,7 @@
+### погода_сейчас
+
+type: custom:decluttering-card
+template: weather_today
+variables:
+  - entity_weather: weather.forecast_home
+  #- entity_weather: weather.home_assistant      ### GisMeteo

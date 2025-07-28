@@ -1,0 +1,21 @@
+### протечка_Спальня_посудомойка
+
+type: custom:decluttering-card
+template: apple_sensor_script
+variables:
+  - entity_sensor: binary_sensor.prisutstvie_spalnia_occupancy              
+  - entity_battery: input_number.temp        
+  - name_sensor: Спальня
+  - picture_on: датчик_движения_да.png
+  - picture_off: датчик_движения_нет.png
+  - color_on: '#f2c9c9'                           
+  - text_on: 'Обнаружено'                           
+  - text_off: 'Не обнаружено'    
+  - str_1: 'Датчик'
+  - str_2: 'Присутствия'
+
+
+
+
+#   - color_on: '#f2c9c9'             8198fe       c1f5ce      f5f4c1      eac1f5             - color_3: '#1DACD6'
+

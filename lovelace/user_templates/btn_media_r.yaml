@@ -1,0 +1,163 @@
+card:
+    type: 'custom:button-card'
+    entity: '[[entity]]'
+    # entity_s: '[[entity_time_start]]'
+    # entity_e: '[[entity_time_end]]'
+    label: Яндекс
+    name: макс
+    show_label: false
+    show_name: false
+    show_entity_picture: true
+    entity_picture: /local/main_picture/null.png
+    size: 100%
+    aspect_ratio: 1/1
+    state:
+      - value: 'playing'
+        entity_picture: /local/main_picture/eq5.gif
+        styles:
+          card:
+            - scale: .8
+            - margin: 4px     
+      - value: 'paused'
+        entity_picture: /local/main_picture/аудио_волна.png
+    styles:
+        card:
+            - background: var(--color_0)
+            - scale: 0.92
+        grid:
+          - grid-template-columns: 7px auto 7px
+          - grid-template-rows: 5px auto 60px auto 5px 
+          - grid-template-areas: >-
+                "n1 n1 n1" 
+                "n2 a1 n4" 
+                "n7  i n8" 
+                "n5 a2 n6" 
+                "n3 n3 n3" 
+        custom_fields:
+            a1: 
+                - justify-self: start
+            a2: 
+                - justify-self: end
+    custom_fields:
+
+        # "${ (entity.attributes.media_title) }"
+        #   - entity_time_start: sensor.time_media_mini_0
+        #   - entity_time_end:   sensor.time_media_mini
+        # a1:  |
+        #         [[[
+        #           if (entity.state == 'playing') return `
+        #             <span style="font-size: 35px; font-weight: 700; color: #16B503">
+        #             ${ (states['sensor.time_media_mini_0'].state) }
+        #             `
+        #           if (entity.state == 'paused') return `
+        #             <span style="font-size: 35px; font-weight: 700; color: #E818FF">
+        #             АУДИО
+        #             `
+        #         ]]]
+        # a2:  |
+        #         [[[
+        #           if (entity.state == 'playing') return `
+        #             <span style="font-size: 35px; font-weight: 700; color: #FF3D18">
+        #             ${ (states['sensor.time_media_mini'].state) }
+        #             `
+        #           if (entity.state == 'paused') return `
+        #             <span style="font-size: 35px; font-weight: 700; color: orange">
+        #             МАГИЯ
+        #             `
+        #         ]]]
+
+
+        a1:  |
+                [[[
+                  if (entity.state == 'playing') return `
+                    <span style="font-size: 35px; font-weight: 700; color: #16B503">
+                    ${ (states['[[entity_time_start]]'].state) } 
+                    `
+                  if (entity.state == 'paused') return `
+                    <span style="font-size: 35px; font-weight: 600; color: #E818FF">
+                    МАГИЯ
+                    `
+                ]]]
+        a2:  |
+                [[[
+                  if (entity.state == 'playing') return `
+                    <span style="font-size: 35px; font-weight: 700; color: #FF3D18">
+                    ${ (states['[[entity_time_end]]'].state) } 
+                    `
+                  if (entity.state == 'paused') return `
+                    <span style="font-size: 35px; font-weight: 600; color: orange">
+                    АУДИО
+                    `
+                ]]]
+
+    tap_action:
+      action: call-service
+      service: honeycomb
+      service_data:
+        size: 400
+        spacing: 10
+        audio: /local/media/Small bell.ogg
+        entity: '[[entity]]'
+        buttons:
+
+          - icon: mdi:play-pause
+            styles:
+              icon:
+                - width: 70%
+            tap_action:
+              action: call-service
+              service: media_player.media_play_pause #Play/pause
+              service_data:
+                entity_id: '[[entity]]'
+
+          - icon: mdi:music-circle-outline
+            styles:
+              icon:
+                - width: 70%
+            tap_action:
+              action: call-service
+              service: media_player.turn_on #Turn ON tv
+              service_data:
+                entity_id: '[[entity]]'
+
+          - icon: mdi:volume-plus
+            autoclose: false
+            styles:
+              icon:
+                - width: 70%
+            tap_action:
+              action: call-service
+              service: media_player.volume_up #Volume down
+              service_data:
+                entity_id: '[[entity]]'
+
+          - icon: mdi:skip-next-outline
+            styles:
+              icon:
+                - width: 70%
+            tap_action:
+              action: call-service
+              service: media_player.media_next_track 
+              service_data:
+                entity_id: '[[entity]]'
+
+          - icon: mdi:skip-previous-outline
+            styles:
+              icon:
+                - width: 70%
+            tap_action:
+              action: call-service
+              service: media_player.media_previous_track 
+              service_data:
+                entity_id: '[[entity]]'
+
+          - icon: mdi:volume-minus
+            autoclose: false
+            styles:
+              icon:
+                - width: 70%
+            tap_action:
+              action: call-service
+              service: media_player.volume_down 
+              service_data:
+                entity_id: '[[entity]]'

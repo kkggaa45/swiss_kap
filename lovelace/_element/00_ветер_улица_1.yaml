@@ -1,0 +1,22 @@
+### ветер_улица_1
+
+type: custom:decluttering-card
+template: _apple_termo_history_script
+variables:
+  - entity_sensor: sensor.openweathermap_wind_speed_1
+  - entity_sensor_min: sensor.openweathermap_wind_speed_1_min_1
+  - entity_sensor_max: sensor.openweathermap_wind_speed_1_max_1
+  - entity_battery: input_number.temp            
+  - decimals: 1
+  - name_sensor: Ветер
+  - picture_on: ветер.png
+  - color_0: '#D2D2D2'      ### Фон     
+  - color_1: '#757575'      ### Рамка   
+  - color_2: '#363636'      ### Текст   
+  - color_3: '#B1B1B1'      ### Заливка графика  
+  - color_4: '#757575'      ### Линия графика
+   #- color_0: '#909090'      ### Фон      
+   #- color_1: '#363636'      ### Рамка   
+   #- color_2: '#161616'      ### Текст   
+   #- color_3: '#4D4D4D'      ### Заливка графика
+   #- color_4: '#909090'      ### Линия графика

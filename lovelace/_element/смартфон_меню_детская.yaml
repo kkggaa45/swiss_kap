@@ -1,0 +1,51 @@
+type: custom:decluttering-card
+template: header_room_4x3
+variables:
+  - entity_temperature: sensor.temper_detskay_temperature
+  - entity_humidity: sensor.temper_detskay_humidity
+  - name_room: Детская
+  - picture_room: комната_детская.png
+  - run_script: 'script.script_phone_detskay'                                            ### Необязательный параметр
+  - help_script: 'script.script_help_spalnia'
+
+
+  - entity_11: switch.svet_detskay_left
+  - entity_12: switch.svet_detskay_right
+#   - entity_13: switch.svet_zony_otdykha_kukhni 
+#   - entity_14: switch.svet_podsvetki_potolka_kukhni 
+  - entity_21: media_player.yandex_station_xk000000000000024376000085db2117
+#   - entity_22: switch.rozetka_spalnia_tv
+#   - entity_23: switch.rozetka_kuler 
+#   - entity_24: switch.rozetka_posudomoika 
+  - entity_31: binary_sensor.prisutstvie_detskay_occupancy
+  - entity_32: cover.cover_detskay_okno
+  - entity_33: cover.cover_detskay_dver  # посудомойка протечка
+#   - entity_34: binary_sensor.otkr_spalnia_okno_contact 
+
+  - picture_11_on: лампа-вкл.png
+  - picture_12_on: лампа-вкл.png
+  - picture_13_on: лампа-вкл.png
+  - picture_14_on: лампа-вкл.png
+  - picture_21_on: кнопка_играть.png
+  - picture_22_on: телевизор_1.png
+  - picture_23_on: кулер-прозрачный.png
+  - picture_24_on: посудомойка.png
+  - picture_31_on: датчик_движения_да.png
+  - picture_32_on: штора-0.png
+  - picture_33_on: штора-0.png
+  - picture_34_on: окно_откр.png
+
+  - picture_11_off: null-2.png                                      ### см. примечание ниже
+  - picture_12_off: null-2.png                                      ### см. примечание ниже
+  - picture_13_off: null-2.png                                      ### см. примечание ниже
+  - picture_14_off: null-2.png                                      ### см. примечание ниже
+  - picture_21_off: null-2.png                                      ### см. примечание ниже
+  - picture_22_off: null-2.png                                      ### см. примечание ниже
+  - picture_23_off: null-2.png                                      ### см. примечание ниже
+  - picture_24_off: null-2.png                                      ### см. примечание ниже
+  - picture_31_off: null-2.png                                      ### см. примечание ниже
+  - picture_32_off: null-2.png                                      ### см. примечание ниже
+  - picture_33_off: null-2.png                                      ### см. примечание ниже
+  - picture_34_off: null-2.png                                      ### см. примечание ниже
+
+

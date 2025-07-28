@@ -1,0 +1,15 @@
+### z2m
+
+type: custom:decluttering-card
+template: apple_history_1_script
+variables:
+  - entity_sensor: sensor.temper_vanna_humidity
+  - entity_sensor_min: sensor.temper_vanna_humidity_min_1
+  - entity_sensor_max: sensor.temper_vanna_humidity_max_1
+  - entity_sensor_min_date: sensor.temper_vanna_humidity_min_1_date
+  - entity_sensor_max_date: sensor.temper_vanna_humidity_max_1_date
+  - decimals: 0
+  - name_sensor: Влажность (1дн)
+  - picture_on: влажность.png
+  - run_script: 'script.m01'                               
+

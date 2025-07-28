@@ -1,0 +1,14 @@
+type: custom:decluttering-card
+template: new_switch_toggle
+variables:
+  - entity_switch: switch.voda_kholodnaia      
+  - entity_tip: switch
+  - name_switch: Подъезд
+  - picture_on: кран_с_водой_холод.png
+  - picture_off: кран_без_воды_холод.png
+  - color_on: '#f2c9c9'                           
+  - color_stroke_on: red
+  - text_on: 'Включен'                           
+  - text_off: 'Выключен'    
+  - str_1: 'Вода'
+  - str_2: 'холодная'

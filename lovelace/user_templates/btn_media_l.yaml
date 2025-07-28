@@ -1,0 +1,237 @@
+default:
+  - color_on: var(--primary-background-color)
+  - color_0: var(--color_0)
+  - color_1: var(--color_1)
+  - color_2: var(--color_2)
+  - color_3: var(--color_3)
+  - color_4: var(--color_4)
+
+
+                # stroke: '[[color_1]]'
+                # fill: '[[color_0]]'
+
+
+
+card:
+    type: 'custom:button-card'
+    entity: '[[entity]]'
+    # template: button_apple_yandex
+    label: Яндекс
+    name: макс
+    # styles:
+    #     card:
+    #       - box-shadow: '0px 0px 0px 2px #8198fe'
+    #       - background: '#c1d4f5'
+#   button_apple_yandex:
+    show_label: false
+    show_name: false
+    show_entity_picture: true
+    entity_picture: /local/main_picture/я_с.png
+    size: 100%
+    aspect_ratio: 1/1
+    state:
+      - value: 'playing'
+        entity_picture: "[[[ return entity.attributes.entity_picture ]]]"
+        styles:
+          card:
+            # - box-shadow: '0px 0px 0px 4px var(--color_1)'
+            # - background: var(--color_0)
+            # - padding: 4px
+            # - border-radius: 5px    
+            - scale: 1.0
+            - margin: 5px     
+            # - scale: 1.93
+            # - margin: 90px     
+          icon:
+            - filter: grayscale(0%)
+
+      - value: 'paused'
+        entity_picture: /local/main_picture/я_с.png
+        styles:
+          card:
+            - box-shadow: '0px 0px 0px 4px var(--color_1)'
+            # - background: var(--color_0)
+            # - padding: 4px
+            # - border-radius: 5px    
+            # - scale: 0.92
+          icon:
+            - filter: grayscale(0%)
+
+      - value: 'idle'
+        entity_picture: /local/main_picture/я_с.png
+        styles:
+          card:
+            - box-shadow: '0px 0px 0px 4px var(--color_0)'
+            # - background: var(--color_0)
+            # - padding: 4px 4px 4px 4px
+            # - border-radius: 5px        
+          icon:
+            - filter: grayscale(100%)
+
+      - value: 'unavailable'
+        entity_picture: /local/main_picture/я_с.png
+        styles:
+          card:
+            - box-shadow: '0px 0px 0px 4px var(--color_0)'
+            # - background: var(--color_0)
+            # - padding: 4px 4px 4px 4px
+            # - border-radius: 5px        
+          icon:
+            - filter: grayscale(100%)
+    styles:
+        card:
+            - background: var(--color_0)
+            - box-shadow: '0px 0px 0px 4px #188AFF'
+            - padding: 4px 4px 4px 4px
+            - border-radius: 5px        
+            - padding: 4px
+            - scale: 0.92
+
+
+        #   - box-shadow: '0px 0px 0px 2px #8198fe'
+        #   - background: '#c1d4f5'
+
+
+        #   - background: '#252525'
+            # - width: 1fr
+            # - height: 1fr
+        #   - margin: 3px 3px 7px 7px     
+        #   - margin: 3px -3px 3px -3px     
+        #   - border-radius: 10px        
+        grid:
+          - grid-template-columns: 7px auto 7px
+          - grid-template-rows: 3px auto 5px 20px 5px 
+          - grid-template-areas: >-
+                "n1 n1 n1" 
+                "n2 i  n4" 
+                "n2 n5 n4" 
+                "n2 a2 n4" 
+                "n3 n3 n3" 
+        custom_fields:
+            a2: 
+                - justify-self: start
+    custom_fields:
+        a2:  |
+                [[[
+                  if (entity.state == 'playing') return `
+                    <span style="font-size: 18px; font-weight: 600">
+                    Играет, 
+                    ${ (entity.attributes.volume_level) * 100 }%
+                    `
+                  if (entity.state == 'paused') return `
+                    <span style="font-size: 18px; font-weight: 600">
+                    Пауза,
+                    ${ (entity.attributes.volume_level) * 100 }%
+                    `
+                  if (entity.state == 'unavailable') return `
+                    <span style="font-size: 18px; font-weight: 600">
+                    Недоступно
+                    `
+                ]]]
+    tap_action:
+      action: call-service
+      service: honeycomb
+      service_data:
+        size: 400
+        spacing: 10
+        audio: /local/media/Small bell.ogg
+        entity: '[[entity]]'
+        # xy_pad:
+        # #   x:
+        # #     service: media_player.volume_level
+        # #     service_data:
+        # #       entity_id: entity
+        # #       volume_level: '{{ x_percentage / 5 }}'
+
+        #   x:
+        #     service: media_player.volume_set
+        #     service_data:
+        #       entity_id: '[[entity]]'
+        #       volume_level: '{{ x_percentage / 100 }}'
+        #     #   volume_level: '{{ state.entity.attributes.volume_level + x_percentage /100 }}'
+
+
+
+
+
+
+        # #   y:
+        # #       invert: true
+        # #       service: script.turn_on
+        # #       service_data:
+        # #         entity_id: >-
+        # #           {{ ( y_percentage > 0 ? "script.tv_volume_up" :
+        # #           "script.tv_volume_down" ) }}
+
+        buttons:
+
+          - icon: mdi:play-pause
+            styles:
+              icon:
+                - width: 70%
+            tap_action:
+              action: call-service
+              service: media_player.media_play_pause #Play/pause
+              service_data:
+                entity_id: '[[entity]]'
+
+          - icon: mdi:music-circle-outline
+            styles:
+              icon:
+                - width: 70%
+            tap_action:
+              action: call-service
+              service: media_player.turn_on #Turn ON tv
+              service_data:
+                entity_id: '[[entity]]'
+
+          - icon: mdi:volume-plus
+            autoclose: false
+            # show_name: true
+            # color_type: card
+            # color: green
+            styles:
+              icon:
+                - width: 70%
+            tap_action:
+              action: call-service
+              service: media_player.volume_up #Volume down
+              service_data:
+                entity_id: '[[entity]]'
+
+        #   - show: false
+
+          - icon: mdi:skip-next-outline
+            # autoclose: false
+            styles:
+              icon:
+                - width: 70%
+            tap_action:
+              action: call-service
+              service: media_player.media_next_track 
+              service_data:
+                entity_id: '[[entity]]'
+
+        #   - show: false
+
+          - icon: mdi:skip-previous-outline
+            # autoclose: false
+            styles:
+              icon:
+                - width: 70%
+            tap_action:
+              action: call-service
+              service: media_player.media_previous_track 
+              service_data:
+                entity_id: '[[entity]]'
+
+          - icon: mdi:volume-minus
+            autoclose: false
+            styles:
+              icon:
+                - width: 70%
+            tap_action:
+              action: call-service
+              service: media_player.volume_down 
+              service_data:
+                entity_id: '[[entity]]'

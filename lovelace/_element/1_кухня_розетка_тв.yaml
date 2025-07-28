@@ -1,0 +1,16 @@
+type: custom:decluttering-card
+template: apple_rozetka_zigbee_toggle
+variables:
+  - entity_switch: switch.rozetka_kuhnia_tv                ##### Здесь указать сенсор
+  - entity_voltage: sensor.rozetka_kuhnia_tv_voltage
+  - entity_current: sensor.rozetka_kuhnia_tv_current
+  - entity_power: sensor.rozetka_kuhnia_tv_power
+  - name_switch: Кухня
+  - picture_on: телевизор_1.png
+  - picture_off: телевизор_1_чб.png
+  - shadow: url(#nm-1)                                 
+  - color_on: '#f2c9c9'                           
+  - text_on: 'Включен'                           
+  - text_off: 'Выключен'    
+  - str_1: 'Розетка'
+  - str_2: 'Телевизор'

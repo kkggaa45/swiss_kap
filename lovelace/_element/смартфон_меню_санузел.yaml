@@ -1,0 +1,49 @@
+type: custom:decluttering-card
+template: header_room_4x3
+variables:
+  - entity_temperature: sensor.temper_vanna_temperature
+  - entity_humidity: sensor.temper_vanna_humidity
+  - name_room: Санузел
+  - picture_room: картинка_санузел.png
+  - run_script: 'script.script_phone_sanuzel'
+  - help_script: 'script.script_help_sanuzel'
+
+
+  - entity_11: switch.svet_tualet_vanna_l1
+  - entity_12: binary_sensor.otkr_tualet_contact
+  - entity_13: binary_sensor.prisutstvie_tualet_occupancy
+  - entity_14: switch.ventilator_tualet
+  - entity_21: switch.svet_tualet_vanna_l2
+  - entity_22: binary_sensor.otkr_vanna_contact
+  - entity_23: binary_sensor.prisutstvie_vanna_occupancy
+  - entity_24: switch.ventilator_vanna
+  - entity_31: switch.rozetka_vanna_stiralka
+  - entity_32: binary_sensor.protechka_tualet_water_leak
+  - entity_34: binary_sensor.protechka_vanna_stiralka_water_leak
+  - entity_33: binary_sensor.protechka_vanna_vanna_water_leak 
+
+  - picture_11_on: лампа-вкл.png
+  - picture_12_on: дверь-откр.png
+  - picture_13_on: датчик_движения_да.png
+  - picture_14_on: вентилятор_1.png
+  - picture_21_on: лампа-вкл.png
+  - picture_22_on: дверь-откр.png
+  - picture_23_on: датчик_движения_да.png
+  - picture_24_on: вентилятор_1.png
+  - picture_31_on: стиралка-прозрачная.png
+  - picture_32_on: протечка_да.png
+  - picture_34_on: протечка_да.png
+  - picture_33_on: протечка_да.png
+
+  - picture_11_off: null-2.png                                      ### см. примечание ниже
+  - picture_12_off: null-2.png                                      ### см. примечание ниже
+  - picture_13_off: null-2.png                                      ### см. примечание ниже
+  - picture_14_off: null-2.png                                      ### см. примечание ниже
+  - picture_21_off: null-2.png                                      ### см. примечание ниже
+  - picture_22_off: null-2.png                                      ### см. примечание ниже
+  - picture_23_off: null-2.png                                      ### см. примечание ниже
+  - picture_24_off: null-2.png                                      ### см. примечание ниже
+  - picture_31_off: null-2.png                                      ### см. примечание ниже
+  - picture_32_off: null-2.png                                      ### см. примечание ниже
+  - picture_33_off: null-2.png                                      ### см. примечание ниже
+  - picture_34_off: null-2.png                                      ### см. примечание ниже

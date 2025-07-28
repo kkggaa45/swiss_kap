@@ -1,0 +1,13 @@
+type: custom:decluttering-card
+template: apple_rozetka_toggle
+variables:
+  - entity_switch: switch.rozetka_posudomoika                ##### Здесь указать сенсор
+  - name_switch: Кухня
+  - picture_on: посудомойка.png
+  - picture_off: посудомойка_чб.png
+  - shadow: url(#nm-1)                                 
+  - color_on: '#f2c9c9'                           
+  - text_on: 'Включена'                           
+  - text_off: 'Выключена'    
+  - str_1: 'Розетка'
+  - str_2: 'Посудомойка'

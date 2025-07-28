@@ -1,0 +1,39 @@
+########################### Колонка на кухне
+
+type: vertical-stack
+cards:
+
+  - type: conditional
+    conditions:
+      - entity: input_boolean.min_max_mini
+        state: "on"
+    card:
+        type: custom:decluttering-card
+        template: new_media_min
+        variables:
+          - entity_media: media_player.yandex_station_ff98f0298d158c9ba623d0c6   
+          - entity_time_start: sensor.time_media_mini_0
+          - entity_time_end:   sensor.time_media_mini_1
+          - entity_pos:        sensor.pos_media_mini
+          - entity_min_max:    input_boolean.min_max_mini
+          - script_vpered:     script.mini_vpered
+          - script_nazad:      script.mini_nazad
+          - name:              Кухня
+
+  - type: conditional
+    conditions:
+      - entity: input_boolean.min_max_mini
+        state: "off"
+    card:
+        type: custom:decluttering-card
+        template: new_media_max
+        variables:
+          - entity_media: media_player.yandex_station_ff98f0298d158c9ba623d0c6    
+          - entity_time_start: sensor.time_media_mini_0
+          - entity_time_end:   sensor.time_media_mini_1
+          - entity_pos:        sensor.pos_media_mini
+          - entity_min_max:    input_boolean.min_max_mini
+          - script_vpered:     script.mini_vpered
+          - script_nazad:      script.mini_nazad
+          - name:              Кухня
+

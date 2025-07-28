@@ -1,0 +1,8 @@
+### смартфон_кнопка_кухня
+
+type: custom:decluttering-card
+template: header_title_1_line_time
+variables:
+  - title: Туалет / Ванная
+  - run_script: 'script.browser_exit'
+  - picture_on: отменить.png 

@@ -1,7 +1,11 @@
+### header_weather_time
+
 default:
   - run_script: 'script.none'
   - shadow: url(#nm-11)
-  - color_on: var(--primary-background-color)
+  - color_0: var(--color_0)
+  - color_1: var(--color_1)
+  - color_2: var(--color_2)
 
 card:
   type: 'custom:swiss-army-knife-card'
@@ -29,7 +33,6 @@ card:
     styles:
       card:
       toolsets:
-        filter: '[[shadow]]'
     toolsets:
       - toolset: card-title
         position:
@@ -41,19 +44,18 @@ card:
             position:
               cx: 150
               cy: 80
-              width: 200
-              height: 60
+              width: 198
+              height: 58
               radius:
-                top_left: 0
-                top_right: 0
-                bottom_right: 0
-                bottom_left: 0
+                top_left: 3
+                top_right: 3
+                bottom_right: 3
+                bottom_left: 3
             styles:
               rectex:
-                stroke: var(--primary-background-color)
-                fill: '[[color_on]]'
-                opacity: 0.1
-                filter: '[[shadow]]'
+                stroke-width: 1em       # width of stroke. 0 = no stroke.
+                stroke: '[[color_1]]'
+                fill: '[[color_0]]'
     ####################################################
           - type: 'circle'
             id: 0
@@ -63,8 +65,11 @@ card:
               radius: 20
             styles:
               circle:
-                opacity: 1
+                stroke-width: 1em       # width of stroke. 0 = no stroke.
+                stroke: '[[color_1]]'
+                # fill: white
                 fill: var(--primary-background-color)
+                filter: '[[shadow]]'
     ####################################################
           - type: 'circle'
             id: 0
@@ -74,8 +79,10 @@ card:
               radius: 20
             styles:
               circle:
-                opacity: 1
+                stroke-width: 1em       # width of stroke. 0 = no stroke.
+                stroke: '[[color_1]]'
                 fill: var(--primary-background-color)
+                filter: '[[shadow]]'
     ####################################################
           - type: 'usersvg'
             id: 2
@@ -87,33 +94,33 @@ card:
               width: 40
             style: 'images'
             images:
-              - clear-night-night: /local/main_picture/clear-night.svg
-              - cloudy-day: /local/main_picture/cloudy-day.svg
-              - cloudy-night: /local/main_picture/cloudy-night.svg
-              - fog-day: /local/main_picture/fog-day.svg
-              - fog-night: /local/main_picture/fog-night.svg
-              - hail-day: /local/main_picture/hail-day.svg
-              - hail-night: /local/main_picture/hail-night.svg
-              - lightning-day: /local/main_picture/lightning.svg
-              - lightning-night: /local/main_picture/lightning.svg
-              - partlycloudy-day: /local/main_picture/partlycloudy-day.svg
-              - partlycloudy-night: /local/main_picture/partlycloudy-night.svg
-              - pouring-day: /local/main_picture/pouring.svg
-              - pouring-night: /local/main_picture/pouring-night.svg
-              - rainy-day: /local/main_picture/rainy-day.svg
-              - rainy-night: /local/main_picture/rainy-night.svg
-              - snowy-day: /local/main_picture/snowy-day.svg
-              - snowy-night: /local/main_picture/snowy-night.svg
-              - snowy-rainy-day: /local/main_picture/snowy-rainy-day.svg
-              - snowy-rainy-night: /local/main_picture/snowy-rainy-night.svg
-              - sunny-day: /local/main_picture/sunny-day.svg
-              - sunny-night: /local/main_picture/clear-night.svg
-              - snowy-rainy-day: /local/main_picture/snowy-rainy-day.svg
-              - snowy-rainy-night: /local/main_picture/snowy-rainy-night.svg
-              - windy-day: /local/main_picture/windy-day.svg
-              - windy-night: /local/main_picture/windy-night.svg
-              - windy-variant-day: /local/main_picture/windy-variant.svg
-              - windy-variant-night: /local/main_picture/windy-variant.svg
+              - clear-night-night: /local/main_picture/clear-night.png
+              - cloudy-day: /local/main_picture/cloudy-day.png
+              - cloudy-night: /local/main_picture/cloudy-night.png
+              - fog-day: /local/main_picture/fog-day.png
+              - fog-night: /local/main_picture/fog-night.png
+              - hail-day: /local/main_picture/hail-day.png
+              - hail-night: /local/main_picture/hail-night.png
+              - lightning-day: /local/main_picture/lightning.png
+              - lightning-night: /local/main_picture/lightning.png
+              - partlycloudy-day: /local/main_picture/partlycloudy-day.png
+              - partlycloudy-night: /local/main_picture/partlycloudy-night.png
+              - pouring-day: /local/main_picture/pouring.png
+              - pouring-night: /local/main_picture/pouring-night.png
+              - rainy-day: /local/main_picture/rainy-day.png
+              - rainy-night: /local/main_picture/rainy-night.png
+              - snowy-day: /local/main_picture/snowy-day.png
+              - snowy-night: /local/main_picture/snowy-night.png
+              - snowy-rainy-day: /local/main_picture/snowy-rainy-day.png
+              - snowy-rainy-night: /local/main_picture/snowy-rainy-night.png
+              - sunny-day: /local/main_picture/sunny-day.png
+              - sunny-night: /local/main_picture/clear-night.png
+              - snowy-rainy-day: /local/main_picture/snowy-rainy-day.png
+              - snowy-rainy-night: /local/main_picture/snowy-rainy-night.png
+              - windy-day: /local/main_picture/windy-day.png
+              - windy-night: /local/main_picture/windy-night.png
+              - windy-variant-day: /local/main_picture/windy-variant.png
+              - windy-variant-night: /local/main_picture/windy-variant.png
             animations:
               - state: '[[[ return (state); ]]]'
                 image: >
@@ -121,6 +128,9 @@ card:
                     if (states["sun.sun"].state == 'below_horizon') return (state + '-night');
                     return (state + '-day');
                   ]]]
+            styles:
+              usersvg:
+                filter: '[[shadow]]'
     ####################################################
           - type: 'usersvg'           
             entity_index: 3
@@ -168,18 +178,22 @@ card:
                 - state: '360'
                   operator: <=
                   image: wind_bearing_0
+            styles:
+              usersvg:
+                filter: '[[shadow]]'
     ####################################################
           - type: state
             id: 3
             position:
               cx: 150
-              cy: 60
+              cy: 70
+            #   cy: 60
             entity_index: 4
             derived_entity:
               state: |
                 [[[
                   if (typeof(entity) === 'undefined') return('?');
-                  return (new Date(state).toLocaleTimeString(undefined,{ hour: '2-digit', minute: '2-digit' }));
+                  return (new Date(state).toLocaleTimeString('ru-RU',{ hour: '2-digit', minute: '2-digit' }));
                 ]]]
             styles:
               state:
@@ -187,18 +201,21 @@ card:
                 font-weight: 500
                 text-anchor: middle
                 text-transform: capitalize
+                fill: '[[color_2]]'
+                # filter: '[[shadow]]'
     ####################################################
           - type: state
             id: 3
             position:
               cx: 150
-              cy: 73
+              cy: 57
+            #   cy: 73
             entity_index: 4
             derived_entity:
               state: |
                 [[[
                   if (typeof(entity) === 'undefined') return('?');
-                  return (new Date(state).toLocaleDateString(undefined,{ weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' }));
+                  return (new Date(state).toLocaleDateString('ru-RU',{ weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' }));
                 ]]]
             styles:
               state:
@@ -206,6 +223,8 @@ card:
                 font-weight: 500
                 text-anchor: middle
                 text-transform: capitalize
+                fill: '[[color_2]]'
+                # filter: '[[shadow]]'
     ####################################################
           - type: state
             id: 3
@@ -225,8 +244,12 @@ card:
                 font-size: 12em
                 font-weight: 500
                 text-anchor: end
+                fill: '[[color_2]]'
+                # filter: '[[shadow]]'
               uom:
                 alignment-baseline: central
+                fill: '[[color_2]]'
+                font-weight: 700
     ####################################################
           - type: line      # -30
             position:
@@ -472,6 +495,8 @@ card:
                 font-size: 8em
                 font-weight: 400
                 text-anchor: start
+                fill: '[[color_2]]'
+                # filter: '[[shadow]]'
     ####################################################
           - type: state
             id: 3
@@ -486,6 +511,12 @@ card:
                 font-size: 12em
                 font-weight: 500
                 text-anchor: start
+                fill: '[[color_2]]'
+                # filter: '[[shadow]]'
+              uom:
+                alignment-baseline: central
+                fill: '[[color_2]]'
+                font-weight: 700
     ####################################################
           - type: state
             id: 3
@@ -507,6 +538,8 @@ card:
                 font-size: 8em
                 font-weight: 400
                 text-anchor: center
+                fill: '[[color_2]]'
+                # filter: '[[shadow]]'
     ####################################################
           - type: rectex
             position:

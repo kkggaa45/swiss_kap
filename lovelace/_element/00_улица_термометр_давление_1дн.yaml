@@ -1,0 +1,21 @@
+type: custom:decluttering-card
+template: apple_history_uom_1_script
+variables:
+  - entity_sensor: sensor.temper_ulica_pressure
+  - entity_sensor_min: sensor.temper_ulica_pressure_min_1
+  - entity_sensor_max: sensor.temper_ulica_pressure_max_1
+  - entity_sensor_min_date: sensor.temper_ulica_pressure_min_1_date
+  - entity_sensor_max_date: sensor.temper_ulica_pressure_max_1_date
+  - decimals: 0
+  - name_sensor: Давление
+  - picture_on: давление.png
+  - color_0: '#D2D2D2'      ### Фон     
+  - color_1: '#757575'      ### Рамка   
+  - color_2: '#363636'      ### Текст   
+  - color_3: '#B1B1B1'      ### Заливка графика  
+  - color_4: '#757575'      ### Линия графика
+   #- color_0: '#909090'      ### Фон      
+   #- color_1: '#363636'      ### Рамка   
+   #- color_2: '#161616'      ### Текст   
+   #- color_3: '#4D4D4D'      ### Заливка графика
+   #- color_4: '#909090'      ### Линия графика

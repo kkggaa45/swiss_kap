@@ -1,0 +1,16 @@
+type: custom:decluttering-card
+template: apple_rozetka_zigbee_toggle
+variables:
+  - entity_switch: switch.polotence_vanna              ##### Здесь указать сенсор
+  - entity_voltage: sensor.polotence_vanna_voltage
+  - entity_current: sensor.polotence_vanna_current
+  - entity_power: sensor.polotence_vanna_power
+  - name_switch: Ванная
+  - picture_on: полотенцесушитель.png
+  - picture_off: полотенцесушитель.png
+  - shadow: url(#nm-1)                                 
+  - color_on: '#f2c9c9'                           
+  - text_on: 'Включен'                           
+  - text_off: 'Выключен'    
+  - str_1: 'Полотенце-'
+  - str_2: 'сушитель'

@@ -1,0 +1,846 @@
+default:
+  - run_script: 'script.none'
+#   - color_on: var(--primary-background-color)
+  - color_on: red
+  - color_stroke_on: red
+  - color_0: var(--color_0)
+  - color_1: var(--color_1)
+  - color_2: var(--color_2)
+  - color_3: var(--color_3)
+  - color_4: var(--color_4)
+  - shadow: url(#nm-11)
+  - entity_tip: switch
+
+card:
+  type: 'custom:swiss-army-knife-card'
+
+  entities: 
+    - entity: '[[entity_cover]]'
+      attribute: current_position
+      name: '[[name_cover]]'
+      color_on: '[[color_on]]'
+
+
+
+    # - entity: '[[entity_switch]]'
+    #   name: '[[name_switch]]'
+      picture_on: '[[picture_on]]'
+      picture_off: '[[picture_off]]'
+    #   color_on: '[[color_on]]'
+      color_stroke_on: '[[color_stroke_on]]'
+      text_on: '[[text_on]]'
+      text_off: '[[text_off]]'
+      str_1: '[[str_1]]'
+      str_2: '[[str_2]]'
+      color_0: '[[color_0]]'
+      color_1: '[[color_1]]'
+      color_2: '[[color_2]]'
+      color_3: '[[color_3]]'
+      color_4: '[[color_4]]'
+      entity_tip: '[[entity_tip]]'
+
+    - entity: '[[entity_cover]]'
+      secondary_info: last_updated
+      format: relative
+
+  aspectratio: 1/1
+  dev:
+    debug: false
+    ts: true
+  
+  layout:
+    toolsets:
+      - toolset: square-sensor
+        position:
+          cx: 50
+          cy: 50
+          scale: 1
+        tools:
+
+    ####################################################
+          - type: rectex
+            entity_index: 0
+            position:
+              cx: 50
+              cy: 50
+              width: 94
+              height: 94
+              radius:
+                top_left: 5
+                top_right: 5
+                bottom_right: 5
+                bottom_left: 5
+            styles:
+              rectex:
+                opacity: 1
+                stroke-width: 1em       # width of stroke. 0 = no stroke.
+                stroke: '[[color_1]]'
+            # animations:
+            #   - state: 'on'
+            #     styles:
+            #       rectex:
+            #         opacity: 1
+            #         stroke-width: 1em       # width of stroke. 0 = no stroke.
+            #         stroke: '[[color_stroke_on]]'
+            #   - state: 'off'
+            #     styles:
+            #       rectex:
+            #         opacity: 1
+            #         stroke-width: 1em       # width of stroke. 0 = no stroke.
+            #         stroke: '[[color_1]]'
+    ####################################################    рамка выключателя
+          - type: rectex
+            entity_index: 0
+            position:
+              cx: 50
+              cy: 35
+              width: 80
+              height: 24
+              radius:
+                top_left: 5
+                top_right: 5
+                bottom_right: 5
+                bottom_left: 5
+            animations:
+              - state: 'on'
+                styles:
+                  rectex:
+                    opacity: 0.3
+                    stroke-width: 0.5em       # width of stroke. 0 = no stroke.
+                    stroke: '[[color_stroke_on]]'
+                    fill: '[[color_on]]'
+              - state: 'off'
+                styles:
+                  rectex:
+                    opacity: 0.3
+                    stroke-width: 0.5em       # width of stroke. 0 = no stroke.
+                    stroke: '[[color_1]]'
+                    fill: '[[color_0]]'
+    ####################################################
+          - type: state
+            position:
+              cx: 9
+              cy: 89
+            entity_index: 1
+            show:
+              uom: none
+            styles:
+              state:
+                text-anchor: start
+                font-size: 8em
+                font-weight: 600
+                fill: '[[color_stroke_on]]'   ########################################################
+              uom: 
+                fill: var(--primary-background-color)
+    ####################################################
+          - type: name
+            position:
+              cx: 10
+              cy: 13
+            entity_index: 0
+            styles:
+              name:
+                text-anchor: start
+                font-size: 10em
+                font-weight: 700
+                fill: '[[color_stroke_on]]'
+    # ####################################################
+    # # Статус Включен
+    #       - type: 'text'           
+    #         entity_index: 0
+    #         position:                
+    #           cx: 10
+    #           cy: 57
+    #         text: '[[str_1]]'
+    #         styles:
+    #           text:
+    #             opacity: 0.8
+    #             text-anchor: start
+    #             font-size: 10em
+    #             font-weight: 700
+    #             fill: '[[color_2]]'
+    # ####################################################
+    # # Статус Включен
+    #       - type: 'text'           
+    #         entity_index: 0
+    #         position:                
+    #           cx: 10
+    #           cy: 67
+    #         text: '[[str_2]]'
+    #         styles:
+    #           text:
+    #             opacity: 0.8
+    #             text-anchor: start
+    #             font-size: 10em
+    #             font-weight: 700
+    #             fill: '[[color_2]]'
+    # ####################################################
+    # # Статус Включен
+    #       - type: 'text'           
+    #         entity_index: 0
+    #         position:                
+    #           cx: 9
+    #           cy: 81
+    #         text: '[[text_on]]'
+    #         animations:
+    #           - state: 'on'
+    #             styles:
+    #               text:
+    #                 fill: '[[color_2]]'
+    #                 opacity: 0.8
+    #           - state: 'off'
+    #             styles:
+    #               text:
+    #                 opacity: 0
+    #         styles:
+    #           text:
+    #             text-anchor: start
+    #             font-size: 8em
+    #             font-weight: 600
+    # ####################################################
+    # # Статус Выключен
+    #       - type: 'text'           
+    #         entity_index: 0
+    #         position:                
+    #           cx: 9
+    #           cy: 81
+    #         text: '[[text_off]]'
+    #         animations:
+    #           - state: 'on'
+    #             styles:
+    #               text:
+    #                 opacity: 0
+    #           - state: 'off'
+    #             styles:
+    #               text:
+    #                 fill: '[[color_2]]'
+    #                 opacity: 0.8
+    #         styles:
+    #           text:
+    #             text-anchor: start
+    #             font-size: 8em
+    #             font-weight: 600
+    # ####################################################
+          - type: line
+            entity_index: 0
+            position:
+              cx: 50
+              cy: 75
+              length: 80
+              orientation: horizontal
+            # animations:
+            #   - state: 'on'
+            #     styles:
+            #       line:
+            #         stroke: '[[color_stroke_on]]'
+            #   - state: 'off'
+            #     styles:
+            #       line:
+            #         stroke: '[[color_1]]'
+            styles:
+              line:
+                stroke-opacity: 0.8
+                stroke-width: 1.5em
+    ####################################################
+          - type: rectex
+            entity_index: 0
+            position:
+              cx: 50
+              cy: 50
+              width: 100
+              height: 100
+              radius:
+                top_left: 0
+                top_right: 0
+                bottom_right: 0
+                bottom_left: 0
+            styles:
+              rectex:
+                stroke: var(--primary-background-color)
+                opacity: 0
+            user_actions:
+                tap_action:
+                  haptic: success
+                  actions:
+                   - action: call-service
+                     service: '[[run_script]]'
+    # ####################################################    выключатель включен
+    #       - type: rectex
+    #         entity_index: 0
+    #         position:
+    #           cx: 70
+    #           cy: 35
+    #           width: 36
+    #           height: 20
+    #           radius:
+    #             top_left: 3
+    #             top_right: 3
+    #             bottom_right: 3
+    #             bottom_left: 3
+    #         animations:
+    #           - state: 'on'
+    #             styles:
+    #               rectex:
+    #                 opacity: 1
+    #                 stroke-width: 0.5em       # width of stroke. 0 = no stroke.
+    #                 stroke: '[[color_stroke_on]]'
+    #                 fill: '[[color_on]]'
+    #           - state: 'off'
+    #             styles:
+    #               rectex:
+    #                 opacity: 0
+    #         user_actions:
+    #             tap_action:
+    #               haptic: success
+    #               actions:
+    #               - action: call-service
+    #                 #  service: switch.turn_on
+    #                 #  service: input_boolean.turn_on
+    #                  service: '[[entity_tip]].turn_on'
+    # ####################################################    выключатель выключен
+    #       - type: rectex
+    #         entity_index: 0
+    #         position:
+    #           cx: 30
+    #           cy: 35
+    #           width: 36
+    #           height: 20
+    #           radius:
+    #             top_left: 3
+    #             top_right: 3
+    #             bottom_right: 3
+    #             bottom_left: 3
+    #         animations:
+    #           - state: 'on'
+    #             styles:
+    #               rectex:
+    #                 opacity: 0
+    #           - state: 'off'
+    #             styles:
+    #               rectex:
+    #                 opacity: 1
+    #                 stroke-width: 0.3em       # width of stroke. 0 = no stroke.
+    #                 stroke: '[[color_1]]'
+    #                 fill: '[[color_0]]'
+    #         user_actions:
+    #             tap_action:
+    #               haptic: success
+    #               actions:
+    #               - action: call-service
+    #                 #  service: switch.turn_off
+    #                 #  service: input_boolean.turn_off
+    #                  service: '[[entity_tip]].turn_off'
+    # ####################################################
+    #       - type: 'usersvg'           
+    #         entity_index: 0
+    #         position:                
+    #             cx: 30      
+    #             cy: 35         
+    #             height: 10    
+    #             width: 10  
+    #         style: 'images'
+    #         images:             
+    #             - picture_off: /local/main_picture/[[picture_off]]
+    #             - picture_on: /local/main_picture/null.png
+    #         animations:
+    #             - state: 'on'
+    #               image: picture_on
+    #             - state: 'off'
+    #               image: picture_off
+    #         user_actions:
+    #             tap_action:
+    #               haptic: success
+    #               actions:
+    #               - action: call-service
+    #                 #  service: switch.turn_off
+    #                 #  service: input_boolean.turn_off
+    #                  service: '[[entity_tip]].turn_off'
+    # ####################################################
+    #       - type: 'usersvg'           
+    #         entity_index: 0
+    #         position:                
+    #             cx: 70      
+    #             cy: 35         
+    #             height: 10    
+    #             width: 10  
+    #         style: 'images'
+    #         images:             
+    #             - picture_off: /local/main_picture/null.png
+    #             - picture_on: /local/main_picture/[[picture_on]]
+    #         animations:
+    #             - state: 'on'
+    #               image: picture_on
+    #             - state: 'off'
+    #               image: picture_off
+    #         user_actions:
+    #             tap_action:
+    #               haptic: success
+    #               actions:
+    #               - action: call-service
+    #                 #  service: switch.turn_on
+    #                 #  service: input_boolean.turn_on
+    #                  service: '[[entity_tip]].turn_on'
+    ####################################################
+    ####################################################
+    # # слайдер
+    #       - type: slider
+    #         position:
+    #           orientation: 'vertical'
+    #           cx: 80
+    #           cy: 39
+    #           capture:
+    #             width: 20
+    #             height: 60
+    #           track:
+    #             width: 20
+    #             height: 60
+    #             radius: 5
+    #           active:
+    #             width: 20
+    #             # height: -60
+    #             # radius: 5
+
+    #           thumb:
+    #             width: 20
+    #             height: 6
+    #             radius: 3
+    #           label:
+    #             placement: position
+    #             cx: 9
+    #             cy: 81
+    #         show:
+    #           active: true
+
+    #         entity_index: 0
+    #         derived_entity:
+    #           input : '[[[ return state ]]]'
+    #           state: >
+    #             [[[
+    #               if (typeof(entity) === 'undefined') return;
+    #               if (typeof(state) === 'undefined') return;
+                  
+    #               var bri = Math.round(state / 1);
+    #               return (bri ? bri : '0');
+    #             ]]]
+    #           unit: >
+    #             [[[
+    #               if (typeof(state) === 'undefined') return undefined;
+    #               return '%';
+    #             ]]]
+    #         user_actions:
+    #           drag_action:
+    #             update_interval: 200       
+    #             haptic: selection
+    #             actions:
+    #               - action: call-service
+    #                 service: cover.set_cover_position
+    #                 parameter: position
+    #           tap_action:
+    #             haptic: selection
+    #             actions:
+    #               - action: call-service
+    #                 service: cover.set_cover_position
+    #                 parameter: position
+    #         scale:
+    #           min: 0
+    #           max: 100
+    #           step: 1
+    #           steps: '[1,2,5,6,7,8,9,20]'
+    #           stepsnew:
+    #             - stop: 0
+    #               step: 1
+    #             - stop: 10
+    #               step: 5
+    #         styles:
+    #           label:
+    #             text-anchor: start
+    #             font-size: 8em
+    #             font-weight: 600
+    #             fill: '[[color_2]]'
+    #             opacity: 0.8
+    #           track:
+    #             fill-opacity: 0.4
+    #             # stroke-width: 0.5em       # width of stroke. 0 = no stroke.
+    #             # stroke: '[[color_stroke_on]]'
+    #             fill: '[[color_on]]'
+    #           thumb:
+    #             stroke-width: 0.5em       # width of stroke. 0 = no stroke.
+    #             stroke: '[[color_stroke_on]]'
+    #             stroke-opacity: 1
+    #             fill-opacity: 0.8
+    #             fill: '[[color_on]]'
+    #           active:
+    #             # stroke-width: 0.5em       # width of stroke. 0 = no stroke.
+    #             # stroke: '[[color_stroke_on]]'
+    #             # stroke-opacity: 1
+    #             fill-opacity: 0.8
+    #             fill: '[[color_on]]'
+
+
+    # слайдер
+          - type: slider
+            position:
+            #   orientation: 'vertical'
+              orientation: 'horizontal'
+              cx: 50
+              cy: 39
+              capture:
+                width: 60
+                height: 20
+              track:
+                width: 60
+                height: 20
+                radius: 3
+              active:
+                # width: 20
+                height: 20
+                radius: 3
+
+              thumb:
+                width: 4
+                height: 20
+                radius: 3
+              label:
+                placement: position
+                cx: 9
+                cy: 81
+            show:
+              active: true
+
+            entity_index: 0
+            derived_entity:
+              input : '[[[ return state ]]]'
+              state: >
+                [[[
+                  if (typeof(entity) === 'undefined') return;
+                  if (typeof(state) === 'undefined') return;
+                  
+                  var bri = Math.round(state / 1);
+                  return (bri ? bri : '0');
+                ]]]
+              unit: >
+                [[[
+                  if (typeof(state) === 'undefined') return undefined;
+                  return '%';
+                ]]]
+            user_actions:
+              drag_action:
+                update_interval: 200       
+                haptic: selection
+                actions:
+                  - action: call-service
+                    service: cover.set_cover_position
+                    parameter: position
+              tap_action:
+                haptic: selection
+                actions:
+                  - action: call-service
+                    service: cover.set_cover_position
+                    parameter: position
+            scale:
+              min: 0
+              max: 100
+              step: 1
+            #   steps: '[1,2,5,6,7,8,9,20]'
+            #   stepsnew:
+            #     - stop: 0
+            #       step: 1
+            #     - stop: 10
+            #       step: 5
+            styles:
+              label:
+                text-anchor: start
+                font-size: 8em
+                font-weight: 600
+                fill: '[[color_2]]'
+                opacity: 0.8
+              track:
+                fill-opacity: 0.4
+                # stroke-width: 0.5em       # width of stroke. 0 = no stroke.
+                # stroke: '[[color_stroke_on]]'
+                fill: '[[color_on]]'
+              thumb:
+                # stroke-width: 1em       # width of stroke. 0 = no stroke.
+                # stroke: '[[color_stroke_on]]'
+                # stroke-opacity: 1
+                fill-opacity: 0.8
+                fill: '[[color_on]]'
+              active:
+                # stroke-width: 0.5em       # width of stroke. 0 = no stroke.
+                # stroke: '[[color_stroke_on]]'
+                # stroke-opacity: 1
+                fill-opacity: 0.8
+                fill: '[[color_on]]'
+
+
+
+
+
+
+
+
+
+
+
+
+    ####################################################
+    ####################################################
+    ####################################################
+    ####################################################
+    ####################################################
+    ####################################################
+    ####################################################
+    ####################################################
+    ####################################################
+
+
+
+# default:
+#   - run_script: 'script.none'
+#   - color_on: var(--primary-background-color)
+
+# card:
+#   type: 'custom:swiss-army-knife-card'
+
+#   entities: 
+#     - entity: '[[entity_cover]]'
+#       attribute: current_position
+#       name: '[[name_cover]]'
+#       color_on: '[[color_on]]'
+
+#     - entity: '[[entity_cover]]'
+#       secondary_info: last_updated
+#       format: relative
+
+#   aspectratio: 1/1
+#   dev:
+#     debug: false
+#     ts: true
+  
+#   layout:
+#     styles:
+#       toolsets:
+#         filter: url(#nm-1)
+
+#     toolsets:
+#       - toolset: square-sensor
+#         position:
+#           cx: 50
+#           cy: 50
+#           scale: 1
+#         tools:
+#     ####################################################
+#     # Квадрат со скругленным углом
+#           - type: rectex
+#             entity_index: 0
+#             position:
+#               cx: 50
+#               cy: 50
+#               width: 90
+#               height: 90
+#               radius:
+#                 top_left: 10
+#                 top_right: 0
+#                 bottom_right: 10
+#                 bottom_left: 0
+#             styles:
+#                 rectex:
+#                     stroke: var(--primary-background-color)
+#                     fill: '[[color_on]]'
+#             user_actions:
+#                 tap_action:
+#                   haptic: success
+#                   actions:
+#                     - action: call-service
+#                       service: '[[run_script]]'
+
+#     ####################################################
+#     # Картинка 
+#           - type: 'usersvg'           
+#             entity_index: 0 
+#             position:                
+#                 cx: 35      
+#                 cy: 37         
+#                 height: 56    
+#                 width: 56  
+#             style: 'images'
+#             images:                 
+#                 - default: /local/main_picture/штора-0.png
+
+#                 - cover_0: /local/main_picture/штора-0.png
+#                 - cover_1: /local/main_picture/штора-1.png
+#                 - cover_2: /local/main_picture/штора-2.png
+#                 - cover_3: /local/main_picture/штора-3.png
+#                 - cover_4: /local/main_picture/штора-4.png
+#                 - cover_5: /local/main_picture/штора-5.png
+#                 - cover_6: /local/main_picture/штора-6.png
+#             animations:
+#                 - state: '10'
+#                   operator: <=
+#                   image: cover_6
+#                 - state: '27'
+#                   operator: <=
+#                   image: cover_5
+#                 - state: '44'
+#                   operator: <=
+#                   image: cover_4
+#                 - state: '61'
+#                   operator: <=
+#                   image: cover_3
+#                 - state: '78'
+#                   operator: <=
+#                   image: cover_2
+#                 - state: '90'
+#                   operator: <=
+#                   image: cover_1
+#                 - state: '99'
+#                   operator: <=
+#                   image: cover_0
+#             styles:
+#                 usersvg:
+#                   stroke-width: 5em
+
+#             user_actions:
+#                 tap_action:
+#                   haptic: success
+#                   actions:
+#                     - action: call-service
+#                       service: '[[run_script]]'
+#     ####################################################
+#     # Время от последнего сняти данных
+#           - type: state
+#             position:
+#               cx: 9
+#               cy: 88
+#             entity_index: 1
+#             styles:
+#               state:
+#                 text-anchor: start
+#                 font-size: 7.5em
+#                 font-weight: 700
+#                 opacity: 0.5
+#                 # fill: var(--md-fg-color)
+#               uom: 
+#                 fill: var(--primary-background-color)
+#             user_actions:
+#                 tap_action:
+#                   haptic: success
+#                   actions:
+#                     - action: call-service
+#                       service: '[[run_script]]'
+
+#     ####################################################
+#     # имя сенсора
+#           - type: name
+#             position:
+#               cx: 10
+#               cy: 72
+#             entity_index: 0
+#             styles:
+#               name:
+#                 text-anchor: start
+#                 font-size: 9em
+#                 font-weight: 700
+#             user_actions:
+#                 tap_action:
+#                   haptic: success
+#                   actions:
+#                     - action: call-service
+#                       service: '[[run_script]]'
+                      
+#     ####################################################
+#     # разделтельные линии
+#           - type: 'line'             
+#             position:          
+#                 orientation: 'horizontal'
+#                 cx: 50               
+#                 cy: 80           
+#                 length: 80      
+#           - type: 'line'             
+#             position:          
+#                 orientation: 'horizontal'
+#                 cx: 50               
+#                 cy: 82           
+#                 length: 80      
+
+#     ####################################################
+#     # слайдер
+#           - type: slider
+#             position:
+#               orientation: 'vertical'
+#               cx: 83
+#               cy: 37
+#               capture:
+#                 width: 20
+#                 height: 54
+#               track:
+#                 width: 6
+#                 height: 54
+#                 radius: 1
+#               thumb:
+#                 width: 14
+#                 height: 6
+#                 radius: 1
+#               label:
+#                 placement: position
+#                 cx: 75
+#                 cy: 14
+#             entity_index: 0
+#             derived_entity:
+#               input : '[[[ return state ]]]'
+#               state: >
+#                 [[[
+#                   if (typeof(entity) === 'undefined') return;
+#                   if (typeof(state) === 'undefined') return;
+                  
+#                   var bri = Math.round(state / 1);
+#                   return (bri ? bri : '0');
+#                 ]]]
+#               unit: >
+#                 [[[
+#                   if (typeof(state) === 'undefined') return undefined;
+#                   return '%';
+#                 ]]]
+#             user_actions:
+#               drag_action:
+#                 update_interval: 200       
+#                 haptic: selection
+#                 actions:
+#                   - action: call-service
+#                     service: cover.set_cover_position
+#                     parameter: position
+#               tap_action:
+#                 haptic: selection
+#                 actions:
+#                   - action: call-service
+#                     service: cover.set_cover_position
+#                     parameter: position
+#             scale:
+#               min: 0
+#               max: 100
+#               step: 1
+#               steps: '[1,2,5,6,7,8,9,20]'
+#               stepsnew:
+#                 - stop: 0
+#                   step: 1
+#                 - stop: 10
+#                   step: 5
+#             styles:
+#               label:
+#                 text-anchor: end
+#                 font-size: 9em
+#                 font-weight: 600
+#               track:
+#                 # fill: red
+#                 filter: url(#is-1b)
+#                 fill: url(#sak-light-brightness-gradient)
+#                 fill-opacity: 1
+#                 stroke-width: 0.1em
+#                 stroke: white
+#               thumb:
+#                 stroke-width: 1.2em
+#                 stroke: var(--primary-background-color)
+#                 stroke-opacity: 1
+#                 fill: var(--primary-text-color)
+#                 fill-opacity: 0.8
+

@@ -1,0 +1,827 @@
+### apple_sensor_script
+
+default:
+  - run_script: 'script.none'
+  - color_on: var(--primary-background-color)
+  - shadow: url(#nm-11)
+  - color_0: var(--color_0)
+  - color_1: var(--color_1)
+  - color_2: var(--color_2)
+  - color_3: var(--color_3)
+  - color_4: var(--color_4)
+  - shadow: url(#nm-11)
+
+
+card:
+  type: 'custom:swiss-army-knife-card'
+
+  entities: 
+    - entity: input_select.main_help
+      video_1: '[[video_1]]'
+      video_2: '[[video_2]]'
+      video_3: '[[video_3]]'
+      video_4: '[[video_4]]'
+      video_5: '[[video_5]]'
+      str_11: '[[str_11]]'
+      str_12: '[[str_12]]'
+      str_21: '[[str_21]]'
+      str_22: '[[str_22]]'
+      str_31: '[[str_31]]'
+      str_32: '[[str_32]]'
+      str_41: '[[str_41]]'
+      str_42: '[[str_42]]'
+      str_51: '[[str_51]]'
+      str_52: '[[str_52]]'
+
+
+    #   color_on: '[[color_on]]'
+    #   text_on: '[[text_on]]'
+    #   text_off: '[[text_off]]'
+    #   str_1: '[[str_1]]'
+    #   str_2: '[[str_2]]'
+    #   color_0: '[[color_0]]'
+    #   color_1: '[[color_1]]'
+    #   color_2: '[[color_2]]'
+    #   color_3: '[[color_3]]'
+    #   color_4: '[[color_4]]'
+
+    # - entity: '[[entity_sensor]]'
+    #   secondary_info: last_updated
+    #   format: relative
+
+    # - entity: '[[entity_battery]]'
+    #   decimals: 0
+
+  aspectratio: 1/1
+  dev:
+    debug: false
+    ts: true
+  
+  layout:
+    styles:
+      toolsets:
+        # filter: '[[shadow]]'
+
+    toolsets:
+      - toolset: square-sensor
+        position:
+          cx: 50
+          cy: 50
+          scale: 1
+        tools:
+
+    ####################################################
+          - type: rectex
+            entity_index: 0
+            position:
+              cx: 50
+              cy: 50
+              width: 98
+              height: 98
+              radius:
+                top_left: 5
+                top_right: 5
+                bottom_right: 5
+                bottom_left: 5
+            styles:
+                rectex:
+                    stroke-width: 0.5em       
+                    stroke: '[[color_1]]'
+                    fill: '[[color_0]]'
+
+    ####################################################
+          - type: 'usersvg'           
+            entity_index: 0
+            position:                
+              cx: 30
+              cy: 50
+              height: 90
+              width: 50
+            clip_path:
+                position:
+                  cx: 50
+                  cy: 50      
+                  height: 89 
+                  width: 49
+                  radius:    
+                    top_left: 2
+                    top_right: 2
+                    bottom_right: 2
+                    bottom_left: 2
+            style: 'images'
+            images:             
+                - video_1: /local/main_video/[[video_1]]
+                - video_2: /local/main_video/[[video_2]]
+                - video_3: /local/main_video/[[video_3]]
+                - video_4: /local/main_video/[[video_4]]
+                - video_5: /local/main_video/[[video_5]]
+            animations:
+                - state: '1'
+                  image: video_1
+                - state: '2'
+                  image: video_2
+                - state: '3'
+                  image: video_3
+                - state: '4'
+                  image: video_4
+                - state: '5'
+                  image: video_5
+
+    ####################################################    1
+          - type: rectex
+            entity_index: 0
+            position:
+              cx: 76.5
+              cy: 12.8
+              width: 35
+              height: 14
+              radius:
+                top_left: 2
+                top_right: 2
+                bottom_right: 2
+                bottom_left: 2
+            animations:
+              - state: '1'
+                styles:
+                  rectex:
+                    stroke-width: 0.5em       
+                    stroke: '[[color_1]]'
+                    fill: '[[color_3]]'
+              - state: '2'
+                styles:
+                  rectex:
+                    stroke-width: 0.5em       
+                    stroke: '[[color_3]]'
+                    fill: '[[color_0]]'
+              - state: '3'
+                styles:
+                  rectex:
+                    stroke-width: 0.5em       
+                    stroke: '[[color_3]]'
+                    fill: '[[color_0]]'
+              - state: '4'
+                styles:
+                  rectex:
+                    stroke-width: 0.5em       
+                    stroke: '[[color_3]]'
+                    fill: '[[color_0]]'
+              - state: '5'
+                styles:
+                  rectex:
+                    stroke-width: 0.5em       
+                    stroke: '[[color_3]]'
+                    fill: '[[color_0]]'
+
+    ####################################################
+          - type: 'text'           
+            entity_index: 0
+            position:                
+              cx: 76.5
+              cy: 10
+            text: '[[str_11]]'
+            styles:
+              text:
+                opacity: 1
+                text-anchor: center
+                font-size: 4em
+                font-weight: 500
+                fill: '[[color_2]]'
+    ####################################################
+          - type: 'text'           
+            entity_index: 0
+            position:                
+              cx: 76.5
+              cy: 15
+            text: '[[str_12]]'
+            styles:
+              text:
+                opacity: 1
+                text-anchor: center
+                font-size: 4em
+                font-weight: 500
+                fill: '[[color_2]]'
+
+    ####################################################    2
+          - type: rectex
+            entity_index: 0
+            position:
+              cx: 76.5
+              cy: 31.5
+              width: 35
+              height: 14
+              radius:
+                top_left: 2
+                top_right: 2
+                bottom_right: 2
+                bottom_left: 2
+            animations:
+              - state: '1'
+                styles:
+                  rectex:
+                    stroke-width: 0.5em       
+                    stroke: '[[color_3]]'
+                    fill: '[[color_0]]'
+              - state: '2'
+                styles:
+                  rectex:
+                    stroke-width: 0.5em       
+                    stroke: '[[color_1]]'
+                    fill: '[[color_3]]'
+              - state: '3'
+                styles:
+                  rectex:
+                    stroke-width: 0.5em       
+                    stroke: '[[color_3]]'
+                    fill: '[[color_0]]'
+              - state: '4'
+                styles:
+                  rectex:
+                    stroke-width: 0.5em       
+                    stroke: '[[color_3]]'
+                    fill: '[[color_0]]'
+              - state: '5'
+                styles:
+                  rectex:
+                    stroke-width: 0.5em       
+                    stroke: '[[color_3]]'
+                    fill: '[[color_0]]'
+
+    ####################################################
+          - type: 'text'           
+            entity_index: 0
+            position:                
+              cx: 76.5
+              cy: 28.7
+            text: '[[str_21]]'
+            styles:
+              text:
+                opacity: 1
+                text-anchor: center
+                font-size: 4em
+                font-weight: 500
+                fill: '[[color_2]]'
+    ####################################################
+          - type: 'text'           
+            entity_index: 0
+            position:                
+              cx: 76.5
+              cy: 33.7
+            text: '[[str_22]]'
+            styles:
+              text:
+                opacity: 1
+                text-anchor: center
+                font-size: 4em
+                font-weight: 500
+                fill: '[[color_2]]'
+
+    ###################################################     3
+          - type: rectex
+            entity_index: 0
+            position:
+              cx: 76.5
+              cy: 50
+              width: 35
+              height: 14
+              radius:
+                top_left: 2
+                top_right: 2
+                bottom_right: 2
+                bottom_left: 2
+            animations:
+              - state: '1'
+                styles:
+                  rectex:
+                    stroke-width: 0.5em       
+                    stroke: '[[color_3]]'
+                    fill: '[[color_0]]'
+              - state: '2'
+                styles:
+                  rectex:
+                    stroke-width: 0.5em       
+                    stroke: '[[color_3]]'
+                    fill: '[[color_0]]'
+              - state: '3'
+                styles:
+                  rectex:
+                    stroke-width: 0.5em       
+                    stroke: '[[color_1]]'
+                    fill: '[[color_3]]'
+              - state: '4'
+                styles:
+                  rectex:
+                    stroke-width: 0.5em       
+                    stroke: '[[color_3]]'
+                    fill: '[[color_0]]'
+              - state: '5'
+                styles:
+                  rectex:
+                    stroke-width: 0.5em       
+                    stroke: '[[color_3]]'
+                    fill: '[[color_0]]'
+
+    ####################################################
+          - type: 'text'           
+            entity_index: 0
+            position:                
+              cx: 76.5
+              cy: 47.2
+            text: '[[str_31]]'
+            styles:
+              text:
+                opacity: 1
+                text-anchor: center
+                font-size: 4em
+                font-weight: 500
+                fill: '[[color_2]]'
+    ####################################################
+          - type: 'text'           
+            entity_index: 0
+            position:                
+              cx: 76.5
+              cy: 52.2
+            text: '[[str_32]]'
+            styles:
+              text:
+                opacity: 1
+                text-anchor: center
+                font-size: 4em
+                font-weight: 500
+                fill: '[[color_2]]'
+
+    ####################################################    4
+          - type: rectex
+            entity_index: 0
+            position:
+              cx: 76.5
+              cy: 68.5
+              width: 35
+              height: 14
+              radius:
+                top_left: 2
+                top_right: 2
+                bottom_right: 2
+                bottom_left: 2
+            animations:
+              - state: '1'
+                styles:
+                  rectex:
+                    stroke-width: 0.5em       
+                    stroke: '[[color_3]]'
+                    fill: '[[color_0]]'
+              - state: '2'
+                styles:
+                  rectex:
+                    stroke-width: 0.5em       
+                    stroke: '[[color_3]]'
+                    fill: '[[color_0]]'
+              - state: '3'
+                styles:
+                  rectex:
+                    stroke-width: 0.5em       
+                    stroke: '[[color_3]]'
+                    fill: '[[color_0]]'
+              - state: '4'
+                styles:
+                  rectex:
+                    stroke-width: 0.5em       
+                    stroke: '[[color_1]]'
+                    fill: '[[color_3]]'
+              - state: '5'
+                styles:
+                  rectex:
+                    stroke-width: 0.5em       
+                    stroke: '[[color_3]]'
+                    fill: '[[color_0]]'
+
+    ####################################################
+          - type: 'text'           
+            entity_index: 0
+            position:                
+              cx: 76.5
+              cy: 65.7
+            text: '[[str_41]]'
+            styles:
+              text:
+                opacity: 1
+                text-anchor: center
+                font-size: 4em
+                font-weight: 500
+                fill: '[[color_2]]'
+    ####################################################
+          - type: 'text'           
+            entity_index: 0
+            position:                
+              cx: 76.5
+              cy: 70.7
+            text: '[[str_42]]'
+            styles:
+              text:
+                opacity: 1
+                text-anchor: center
+                font-size: 4em
+                font-weight: 500
+                fill: '[[color_2]]'
+
+    # ####################################################    5
+    #       - type: rectex
+    #         entity_index: 0
+    #         position:
+    #           cx: 76.5
+    #           cy: 87.2
+    #           width: 35
+    #           height: 14
+    #           radius:
+    #             top_left: 2
+    #             top_right: 2
+    #             bottom_right: 2
+    #             bottom_left: 2
+    #         animations:
+    #           - state: '1'
+    #             styles:
+    #               rectex:
+    #                 stroke-width: 0.5em       
+    #                 stroke: '[[color_3]]'
+    #                 fill: '[[color_0]]'
+    #           - state: '2'
+    #             styles:
+    #               rectex:
+    #                 stroke-width: 0.5em       
+    #                 stroke: '[[color_3]]'
+    #                 fill: '[[color_0]]'
+    #           - state: '3'
+    #             styles:
+    #               rectex:
+    #                 stroke-width: 0.5em       
+    #                 stroke: '[[color_3]]'
+    #                 fill: '[[color_0]]'
+    #           - state: '4'
+    #             styles:
+    #               rectex:
+    #                 stroke-width: 0.5em       
+    #                 stroke: '[[color_3]]'
+    #                 fill: '[[color_0]]'
+    #           - state: '5'
+    #             styles:
+    #               rectex:
+    #                 stroke-width: 0.5em       
+    #                 stroke: '[[color_1]]'
+    #                 fill: '[[color_3]]'
+
+    # ####################################################
+    #       - type: 'text'           
+    #         entity_index: 0
+    #         position:                
+    #           cx: 76.5
+    #           cy: 84.4
+    #         text: '[[str_51]]'
+    #         styles:
+    #           text:
+    #             opacity: 1
+    #             text-anchor: center
+    #             font-size: 4em
+    #             font-weight: 500
+    #             fill: '[[color_2]]'
+    # ####################################################
+    #       - type: 'text'           
+    #         entity_index: 0
+    #         position:                
+    #           cx: 76.5
+    #           cy: 89.4
+    #         text: '[[str_52]]'
+    #         styles:
+    #           text:
+    #             opacity: 1
+    #             text-anchor: center
+    #             font-size: 4em
+    #             font-weight: 500
+    #             fill: '[[color_2]]'
+
+    # ####################################################
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    # ####################################################
+    #       - type: 'usersvg'           
+    #         entity_index: 0
+    #         position:                
+    #             cx: 27      
+    #             cy: 35         
+    #             height: 30    
+    #             width: 30  
+    #         style: 'images'
+    #         images:             
+    #             - picture_off: /local/main_picture/[[picture_off]]
+    #             - picture_on: /local/main_picture/[[picture_on]]
+    #             - picture_unavailable: /local/main_picture/внимание.png
+    #         animations:
+    #             - state: 'on'
+    #               image: picture_on
+    #             - state: 'off'
+    #               image: picture_off
+    #             - state: 'unavailable'
+    #               image: picture_unavailable
+    #         styles:
+    #           usersvg:
+    #             filter: '[[shadow]]'
+    # ####################################################
+    #       - type: state
+    #         position:
+    #           cx: 9
+    #           cy: 89
+    #         entity_index: 1
+    #         show:
+    #           uom: none
+    #         styles:
+    #           state:
+    #             text-anchor: start
+    #             font-size: 8em
+    #             font-weight: 600
+    #             fill: red
+    # ####################################################
+    #       - type: name
+    #         position:
+    #           cx: 10
+    #           cy: 13
+    #         entity_index: 0
+    #         animations:
+    #           - state: 'on'
+    #             styles:
+    #               name:
+    #                 fill: black
+    #           - state: 'off'
+    #             styles:
+    #               name:
+    #                 fill: '[[color_2]]'
+    #         styles:
+    #           name:
+    #             text-anchor: start
+    #             font-size: 10em
+    #             font-weight: 700
+
+    # ####################################################
+    #       - type: 'text'           
+    #         entity_index: 0
+    #         position:                
+    #           cx: 10
+    #           cy: 57
+    #         text: '[[str_1]]'
+    #         animations:
+    #           - state: 'on'
+    #             styles:
+    #               text:
+    #                 fill: black
+    #           - state: 'off'
+    #             styles:
+    #               text:
+    #                 fill: '[[color_2]]'
+    #         styles:
+    #           text:
+    #             opacity: 0.8
+    #             text-anchor: start
+    #             font-size: 10em
+    #             font-weight: 700
+    # ####################################################
+    #       - type: 'text'           
+    #         entity_index: 0
+    #         position:                
+    #           cx: 10
+    #           cy: 67
+    #         text: '[[str_2]]'
+    #         animations:
+    #           - state: 'on'
+    #             styles:
+    #               text:
+    #                 fill: black
+    #           - state: 'off'
+    #             styles:
+    #               text:
+    #                 fill: '[[color_2]]'
+    #         styles:
+    #           text:
+    #             opacity: 0.8
+    #             text-anchor: start
+    #             font-size: 10em
+    #             font-weight: 700
+    # ####################################################
+    # # Статус Включен
+    #       - type: 'text'           
+    #         entity_index: 0
+    #         position:                
+    #           cx: 9
+    #           cy: 81
+    #         text: '[[text_on]]'
+    #         animations:
+    #           - state: 'on'
+    #             styles:
+    #               text:
+    #                 fill: black
+    #                 opacity: 0.8
+    #           - state: 'off'
+    #             styles:
+    #               text:
+    #                 opacity: 0
+    #           - state: 'unavailable'
+    #             styles:
+    #               text:
+    #                 opacity: 0
+    #         styles:
+    #           text:
+    #             text-anchor: start
+    #             font-size: 8em
+    #             font-weight: 600
+    # ####################################################
+    # # Статус Выключен
+    #       - type: 'text'           
+    #         entity_index: 0
+    #         position:                
+    #           cx: 9
+    #           cy: 81
+    #         text: '[[text_off]]'
+    #         animations:
+    #           - state: 'on'
+    #             styles:
+    #               text:
+    #                 opacity: 0
+    #           - state: 'off'
+    #             styles:
+    #               text:
+    #                 fill: '[[color_2]]'
+    #                 opacity: 0.8
+    #           - state: 'unavailable'
+    #             styles:
+    #               text:
+    #                 opacity: 0
+    #         styles:
+    #           text:
+    #             text-anchor: start
+    #             font-size: 8em
+    #             font-weight: 600
+    # ####################################################
+    #       - type: 'segarc'
+    #         position:
+    #           cx: 50
+    #           cy: 74.5
+    #           start_angle: 190
+    #           end_angle: 170
+    #           width: 1.5
+    #           radius_x: 235
+    #           radius_y: 1.5
+    #         entity_index: 2
+    #         scale:
+    #           min: 0
+    #           max: 100
+    #         show:
+    #           scale: false
+    #           style: 'colorstops'
+    #         segments:
+    #           colorstops:
+    #             gap: 0.05
+    #             colors:
+    #               0:  '#FF0000'
+    #               10: '#FF4400'
+    #               20: '#FF8800'
+    #               30: '#FFD600'
+    #               40: '#FFFF00'
+    #               50: '#CCFF00'
+    #               60: '#7FFF00'
+    #               70: '#00FF00'
+    #               80: '#1CC606'
+    #               90: '#009900'
+    ####################################################
+          - type: rectex
+            entity_index: 0
+            position:
+              cx: 50
+              cy: 50
+              width: 100
+              height: 100
+            styles:
+              rectex:
+                stroke: var(--primary-background-color)
+                opacity: 0
+            user_actions:
+                tap_action:
+                  haptic: success
+                  actions:
+                    - action: call-service
+                      service: '[[run_script]]'
+    ####################################################    1
+          - type: rectex
+            entity_index: 0
+            position:
+              cx: 76.5
+              cy: 12.8
+              width: 35
+              height: 14
+            styles:
+              rectex:
+                stroke: var(--primary-background-color)
+                opacity: 0
+            user_actions:
+                tap_action:
+                  haptic: success
+                  actions:
+                   - action: call-service
+                     service: input_select.select_option
+                     service_data:
+                       option: "1"
+
+    ####################################################    2
+          - type: rectex
+            entity_index: 0
+            position:
+              cx: 76.5
+              cy: 31.5
+              width: 35
+              height: 14
+            styles:
+              rectex:
+                stroke: var(--primary-background-color)
+                opacity: 0
+            user_actions:
+                tap_action:
+                  haptic: success
+                  actions:
+                   - action: call-service
+                     service: input_select.select_option
+                     service_data:
+                       option: "2"
+
+    ###################################################     3
+          - type: rectex
+            entity_index: 0
+            position:
+              cx: 76.5
+              cy: 50
+              width: 35
+              height: 14
+            styles:
+              rectex:
+                stroke: var(--primary-background-color)
+                opacity: 0
+            user_actions:
+                tap_action:
+                  haptic: success
+                  actions:
+                   - action: call-service
+                     service: input_select.select_option
+                     service_data:
+                       option: "3"
+
+    ####################################################    4
+          - type: rectex
+            entity_index: 0
+            position:
+              cx: 76.5
+              cy: 68.5
+              width: 35
+              height: 14
+            styles:
+              rectex:
+                stroke: var(--primary-background-color)
+                opacity: 0
+            user_actions:
+                tap_action:
+                  haptic: success
+                  actions:
+                   - action: call-service
+                     service: input_select.select_option
+                     service_data:
+                       option: "4"
+
+    # ####################################################    5
+    #       - type: rectex
+    #         entity_index: 0
+    #         position:
+    #           cx: 76.5
+    #           cy: 87.2
+    #           width: 35
+    #           height: 14
+    #         styles:
+    #           rectex:
+    #             stroke: var(--primary-background-color)
+    #             opacity: 0
+    #         user_actions:
+    #             tap_action:
+    #               haptic: success
+    #               actions:
+    #               - action: call-service
+    #                  service: input_select.select_option
+    #                  service_data:
+    #                   option: "5"
+    # ####################################################

@@ -1,0 +1,603 @@
+### lovelace/user_templates/apple_history_7_script.yaml
+
+default:
+  - run_script: 'script.none'
+  - color_0: var(--color_0)
+  - color_1: var(--color_1)
+  - color_2: var(--color_2)
+  - color_3: var(--color_3)
+  - color_4: var(--color_1)     # линия графика
+  - shadow: url(#nm-11)
+  - decimals: 0
+
+
+card:
+  type: 'custom:swiss-army-knife-card'
+
+  entities: 
+    - entity: '[[entity_sensor]]'
+      decimals: '[[decimals]]'
+      name: '[[name_sensor]]'
+      picture_on: '[[picture_on]]'
+      color_0: '[[color_0]]'
+      color_1: '[[color_1]]'
+      color_2: '[[color_2]]'
+      color_3: '[[color_3]]'
+      color_4: '[[color_4]]'
+
+    - entity: '[[entity_sensor_max]]'
+      decimals: '[[decimals]]'
+
+    - entity: '[[entity_sensor_min]]'
+      decimals: '[[decimals]]'
+
+    - entity: '[[entity_sensor_max_date]]'
+    - entity: '[[entity_sensor_min_date]]'
+
+    - entity: sensor.date_0
+    - entity: sensor.date_1
+    - entity: sensor.date_2
+    - entity: sensor.date_3
+    - entity: sensor.date_4
+    - entity: sensor.date_5
+    - entity: sensor.date_6
+
+  aspectratio: '2/0.8'
+  disable_card: false
+  dev:
+    debug: false
+  layout:
+    styles:
+      card:
+      toolsets:
+    toolsets:
+      - toolset: card-title
+        position:
+          cx: 0
+          cy: 0
+        tools:
+
+    ####################################################
+          - type: rectex
+            position:
+              cx: 150
+              cy: 90
+              width: 198
+              height: 78
+              radius:
+                top_left: 5
+                top_right: 5
+                bottom_right: 5
+                bottom_left: 5
+            styles:
+              rectex:
+                stroke-width: 1em       # width of stroke. 0 = no stroke.
+                stroke: '[[color_1]]'
+                fill: '[[color_0]]'
+
+    #################################################### sensor
+          - type: state
+            position:
+              cx: 245
+              cy: 60
+            #   cx: 53
+            #   cy: 99
+            entity_index: 0
+            show:
+              uom: end
+            styles:
+              state:
+                text-anchor: end
+                font-size: 13em
+                font-weight: 700
+                # fill: '[[color_2]]'
+                fill: var(--primary-text-color)
+              uom: 
+                fill: var(--primary-text-color)
+                font-weight: 800
+    ####################################################
+          - type: 'usersvg'           
+            entity_index: 0
+            position:                
+                cx: 68     
+                cy: 99         
+                height: 24    
+                width: 30  
+            style: 'images'
+            images:             
+                - default: /local/main_picture/max_min_1.png
+            styles:
+              usersvg:
+                filter: '[[shadow]]'
+    #################################################### max sensor
+          - type: state
+            position:
+              cx: 103
+              cy: 90
+            #   cy: 67
+            entity_index: 1
+            show:
+              uom: end
+            styles:
+              state:
+                text-anchor: end
+                font-size: 8em
+                font-weight: 700
+                fill: var(--primary-text-color)
+              uom: 
+                fill: var(--primary-text-color)
+                font-weight: 800
+    #################################################### min sensor
+          - type: state
+            position:
+              cx: 103
+              cy: 108
+            entity_index: 2
+            show:
+              uom: end
+            styles:
+              state:
+                text-anchor: end
+                font-size: 8em
+                font-weight: 700
+                fill: var(--primary-text-color)
+              uom: 
+                fill: var(--primary-text-color)
+                font-weight: 800
+    #################################################### max time
+          - type: state
+            position:
+              cx: 53
+              cy: 82
+            #   cy: 84
+            entity_index: 3
+            derived_entity:
+              state: |
+                [[[
+                  if (typeof(entity) === 'undefined') return('?');
+                  return (new Date(state).toLocaleTimeString('ru-RU',{ hour: '2-digit', minute: '2-digit' }));
+                ]]]
+            styles:
+              state:
+                font-size: 7em
+                font-weight: 500
+                text-anchor: start
+                text-transform: capitalize
+                fill: '[[color_2]]'
+                # filter: '[[shadow]]'
+    #################################################### max date
+          - type: state
+            position:
+              cx: 53
+              cy: 74
+            #   cy: 76
+            entity_index: 3
+            derived_entity:
+              state: |
+                [[[
+                  if (typeof(entity) === 'undefined') return('?');
+                  return (new Date(state).toLocaleDateString('ru-RU',{ year: 'numeric', month: 'numeric', day: 'numeric' }));
+                ]]]
+            styles:
+              state:
+                font-size: 7em
+                font-weight: 500
+                text-anchor: start
+                text-transform: capitalize
+                fill: '[[color_2]]'
+                # filter: '[[shadow]]'
+    #################################################### min time
+          - type: state
+            position:
+              cx: 53
+              cy: 116
+            #   cy: 60
+            entity_index: 4
+            derived_entity:
+              state: |
+                [[[
+                  if (typeof(entity) === 'undefined') return('?');
+                  return (new Date(state).toLocaleTimeString('ru-RU',{ hour: '2-digit', minute: '2-digit' }));
+                ]]]
+            styles:
+              state:
+                font-size: 7em
+                font-weight: 500
+                text-anchor: start
+                text-transform: capitalize
+                fill: '[[color_2]]'
+                # filter: '[[shadow]]'
+    #################################################### min date
+          - type: state
+            position:
+              cx: 53
+              cy: 124
+            #   cy: 60
+            entity_index: 4
+            derived_entity:
+              state: |
+                [[[
+                  if (typeof(entity) === 'undefined') return('?');
+                  return (new Date(state).toLocaleDateString('ru-RU',{ year: 'numeric', month: 'numeric', day: 'numeric' }));
+                ]]]
+            styles:
+              state:
+                font-size: 7em
+                font-weight: 500
+                text-anchor: start
+                text-transform: capitalize
+                fill: '[[color_2]]'
+                # filter: '[[shadow]]'
+    ####################################################
+          - type: 'usersvg'           
+            entity_index: 0
+            position:                
+                cx: 60      
+                cy: 60         
+                height: 12    
+                width: 12  
+            style: 'images'
+            images:             
+                - default: /local/main_picture/[[picture_on]]
+            styles:
+              usersvg:
+                filter: '[[shadow]]'
+    ####################################################
+          - type: line
+            position:
+              cx: 150
+              cy: 69
+              length: 197
+              orientation: horizontal
+            #   orientation: vertical
+            styles:
+              line:
+                stroke: '[[color_1]]'
+                stroke-width: 1em
+    ####################################################
+          - type: name
+            position:
+              cx: 70
+              cy: 60
+            entity_index: 0
+            styles:
+              name:
+                fill: '[[color_2]]'
+                text-anchor: start
+                font-size: 12em
+                font-weight: 700
+
+    ####################################################
+          - type: line
+            position:
+              cx: 175
+              cy: 72
+              length: 139
+              orientation: horizontal
+            #   orientation: vertical
+            styles:
+              line:
+                stroke: '[[color_1]]'
+                stroke-width: 0.2em
+    ####################################################    ###
+          - type: line
+            position:
+              cx: 105
+              cy: 99
+              length: 53
+            #   cy: 73
+            #   length: 2
+              orientation: vertical
+            styles:
+              line:
+                stroke: '[[color_1]]'
+                stroke-width: 0.2em
+    ####################################################    ###
+          - type: line
+            position:
+              cx: 125
+              cy: 99
+              length: 53
+              orientation: vertical
+            styles:
+              line:
+                stroke: '[[color_1]]'
+                stroke-width: 0.2em
+    ####################################################    ###
+          - type: line
+            position:
+              cx: 145
+              cy: 99
+              length: 53
+              orientation: vertical
+            styles:
+              line:
+                stroke: '[[color_1]]'
+                stroke-width: 0.2em
+    ####################################################    ####
+          - type: line
+            position:
+              cx: 165
+              cy: 99
+              length: 53
+              orientation: vertical
+            styles:
+              line:
+                stroke: '[[color_1]]'
+                stroke-width: 0.2em
+    ####################################################    ###
+          - type: line
+            position:
+              cx: 185
+              cy: 99
+              length: 53
+              orientation: vertical
+            styles:
+              line:
+                stroke: '[[color_1]]'
+                stroke-width: 0.2em
+    ####################################################    ###
+          - type: line
+            position:
+              cx: 205
+              cy: 99
+              length: 53
+              orientation: vertical
+            styles:
+              line:
+                stroke: '[[color_1]]'
+                stroke-width: 0.2em
+    ####################################################    ###
+          - type: line
+            position:
+              cx: 225
+              cy: 99
+              length: 53
+              orientation: vertical
+            styles:
+              line:
+                stroke: '[[color_1]]'
+                stroke-width: 0.2em
+    ####################################################    ###
+          - type: line
+            position:
+              cx: 245
+              cy: 99
+              length: 53
+              orientation: vertical
+            styles:
+              line:
+                stroke: '[[color_1]]'
+                stroke-width: 0.2em
+    ####################################################
+          - type: line
+            position:
+              cx: 175
+              cy: 126
+              length: 139
+              orientation: horizontal
+            #   orientation: vertical
+            styles:
+              line:
+                stroke: '[[color_1]]'
+                stroke-width: 0.2em
+    ####################################################
+          - type: sparkline
+            position:
+              cx: 175
+              cy: 97
+              width: 140
+              height: 46
+              margin:
+                l: 0
+                x: 0
+                y: 0
+                r: 0
+                t: 0
+                b: 2
+            entity_index: 0
+            entity_indexes:
+              - entity_index: 0
+            expose_entities:
+              - min: sak_sensor.graph_0_min
+              - max: sak_sensor.graph_0_max
+              - avg: sak_sensor.graph_0_avg
+            period:
+              rolling_window:
+                duration:
+                  hour: 168
+                bins: 
+                  per_hour: 1
+            sparkline:
+              show:
+                chart_type: area #dots #equalizer #area #line graded
+                fill: none
+                points: true
+                line_width : 0.5
+              area:
+                show_dots: false
+                fill: fade #fade #true
+                line_width : 0.1
+              colorstops_transition: smooth
+              colorstops:
+                colors:
+                  - value: 0
+                    color: '[[color_3]]'
+              styles:
+                area_mask_above:
+                  fill: url(#sak-sparkline-area-mask-tb-3)
+                area_mask_below:
+                  fill: url(#sak-sparkline-area-mask-tb-0)
+    ####################################################
+          - type: sparkline
+            position:
+              cx: 175
+              cy: 97
+              width: 140
+              height: 46
+              margin:
+                l: 0
+                x: 0
+                y: 0
+                r: 0
+                t: 0
+                b: 2
+            entity_index: 0
+            entity_indexes:
+              - entity_index: 0
+            expose_entities:
+              - min: sak_sensor.graph_0_min
+              - max: sak_sensor.graph_0_max
+              - avg: sak_sensor.graph_0_avg
+            period:
+              rolling_window:
+                duration:
+                  hour: 168
+                bins: 
+                  per_hour: 1
+            sparkline:
+              show:
+                chart_type: line
+                fill: none
+                points: true
+              line:
+                show_dots: false
+                fill: fade
+                line_width : .8
+              colorstops_transition: smooth
+              colorstops:
+                colors:
+                  - value: 0
+                    color: '[[color_4]]'
+              styles:
+                area_mask_above:
+                  fill: url(#sak-sparkline-area-mask-tb-3)
+                area_mask_below:
+                  fill: url(#sak-sparkline-area-mask-tb-0)
+
+
+
+    #################################################### min date
+          - type: state
+            position:
+              cx: 124.5
+              cy: 123
+            entity_index: 11
+            styles:
+              state:
+                font-size: 5em
+                font-weight: 600
+                text-anchor: end
+                text-transform: capitalize
+                fill: '[[color_2]]'
+
+    #################################################### min date
+          - type: state
+            position:
+              cx: 144.5
+              cy: 123
+            entity_index: 10
+            styles:
+              state:
+                font-size: 5em
+                font-weight: 600
+                text-anchor: end
+                text-transform: capitalize
+                fill: '[[color_2]]'
+
+    #################################################### min date
+          - type: state
+            position:
+              cx: 164.5
+              cy: 123
+            entity_index: 9
+            styles:
+              state:
+                font-size: 5em
+                font-weight: 600
+                text-anchor: end
+                text-transform: capitalize
+                fill: '[[color_2]]'
+
+    #################################################### min date
+          - type: state
+            position:
+              cx: 184.5
+              cy: 123
+            entity_index: 8
+            styles:
+              state:
+                font-size: 5em
+                font-weight: 600
+                text-anchor: end
+                text-transform: capitalize
+                fill: '[[color_2]]'
+
+    #################################################### min date
+          - type: state
+            position:
+              cx: 204.5
+              cy: 123
+            entity_index: 7
+            styles:
+              state:
+                font-size: 5em
+                font-weight: 600
+                text-anchor: end
+                text-transform: capitalize
+                fill: '[[color_2]]'
+
+    #################################################### min date
+          - type: state
+            position:
+              cx: 224.5
+              cy: 123
+            entity_index: 6
+            styles:
+              state:
+                font-size: 5em
+                font-weight: 600
+                text-anchor: end
+                text-transform: capitalize
+                fill: '[[color_2]]'
+
+    #################################################### min date
+          - type: state
+            position:
+              cx: 244.5
+              cy: 123
+            entity_index: 5
+            styles:
+              state:
+                font-size: 5em
+                font-weight: 600
+                text-anchor: end
+                text-transform: capitalize
+                fill: '[[color_2]]'
+
+
+# {{ (now().timestamp() - 432000 ) | timestamp_custom('%d.%m') }}
+                #   return (new Date(state).toLocaleDateString(undefined, { day: 'numeric', month: 'numeric' }));
+                #   return (new Date(state).toLocaleDateString('ru-RU',{ year: 'numeric', month: 'numeric', day: 'numeric' }));
+    ####################################################
+          - type: rectex
+            position:
+              cx: 150
+              cy: 90
+              width: 200
+              height: 80
+              radius:
+                top_left: 0
+                top_right: 0
+                bottom_right: 0
+                bottom_left: 0
+            styles:
+              rectex:
+                stroke: var(--primary-background-color)
+                opacity: 0
+            user_actions:
+                tap_action:
+                  haptic: success
+                  actions:
+                    - action: call-service
+                      service: '[[run_script]]'

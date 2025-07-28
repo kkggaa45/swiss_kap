@@ -1,0 +1,39 @@
+  - alias: tv_on
+    initial_state: true
+    trigger:
+      - platform: time
+        at: '07:00:00'
+    action:
+      - service: switch.turn_on
+        entity_id: 
+          - switch.rozetka_kuhnia_tv
+
+  - alias: kuler_on
+    initial_state: true
+    trigger:
+      - platform: time
+        at: '06:30:00'
+    action:
+      - service: switch.turn_on
+        entity_id: 
+          - switch.rozetka_kuler
+
+  - alias: kuler_off
+    initial_state: true
+    trigger:
+      - platform: time
+        at: '22:00:00'
+    action:
+      - service: switch.turn_off
+        entity_id: 
+          - switch.rozetka_kuler
+
+  - alias: stiralka_on
+    initial_state: true
+    trigger:
+      - platform: time
+        at: '07:00:00'
+    action:
+      - service: switch.turn_on
+        entity_id: 
+          - switch.rozetka_vanna_stiralka

@@ -1,0 +1,13 @@
+type: custom:decluttering-card
+template: apple_rozetka_toggle
+variables:
+  - entity_switch: switch.rozetka_kuler                ##### Здесь указать сенсор
+  - name_switch: Кухня
+  - picture_on: кулер-прозрачный.png
+  - picture_off: кулер_прозрачный_чб.png
+  - shadow: url(#nm-1)                                 
+  - color_on: '#f2c9c9'                           
+  - text_on: 'Включен'                           
+  - text_off: 'Выключен'    
+  - str_1: 'Розетка'
+  - str_2: 'Кулер'

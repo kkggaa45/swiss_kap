@@ -1,0 +1,14 @@
+  tualet:
+    name: АвтоВыключение света в талете
+    duration:  
+        minutes: 60
+
+  vanna:
+    name: АвтоВыключение света в ванной
+    duration:  
+        minutes: 60
+
+  tab_timer:
+    name: АвтоВыключение экрана
+    duration:  
+        seconds: 120

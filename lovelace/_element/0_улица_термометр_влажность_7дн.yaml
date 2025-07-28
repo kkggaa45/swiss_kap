@@ -1,0 +1,14 @@
+### z2m
+
+type: custom:decluttering-card
+template: apple_history_7_script
+variables:
+  - entity_sensor: sensor.temper_ulica_humidity
+  - entity_sensor_min: sensor.temper_ulica_humidity_min_7
+  - entity_sensor_max: sensor.temper_ulica_humidity_max_7
+  - entity_sensor_min_date: sensor.temper_ulica_humidity_min_7_date
+  - entity_sensor_max_date: sensor.temper_ulica_humidity_max_7_date
+  - decimals: 0
+  - name_sensor: Влажность (7дн)
+  - picture_on: влажность.png
+  - run_script: 'script.m41'                               

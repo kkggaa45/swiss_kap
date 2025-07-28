@@ -1,0 +1,16 @@
+type: custom:decluttering-card
+template: apple_rozetka_zigbee_toggle
+variables:
+  - entity_switch: switch.rozetka_vanna_stiralka                ##### Здесь указать сенсор
+  - entity_voltage: sensor.rozetka_vanna_stiralka_voltage
+  - entity_current: sensor.rozetka_vanna_stiralka_current
+  - entity_power: sensor.rozetka_vanna_stiralka_power
+  - name_switch: Ванная
+  - picture_on: стиралка-прозрачная.png
+  - picture_off: стиралка_прозрачная_чб.png
+  - shadow: url(#nm-1)                                 
+  - color_on: '#f2c9c9'                           
+  - text_on: 'Включена'                           
+  - text_off: 'Выключена'    
+  - str_1: 'Стиральная'
+  - str_2: 'машина'

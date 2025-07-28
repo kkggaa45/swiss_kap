@@ -1,0 +1,15 @@
+### дверь_ванная
+
+type: custom:decluttering-card
+template: apple_sensor_script
+variables:
+  - entity_sensor: binary_sensor.lumi_lumi_sensor_magnet_aq2_opening_2                
+  - entity_battery: sensor.lumi_lumi_sensor_magnet_aq2_battery_2            
+  - name_sensor: Прихожая
+  - picture_on: дверь-откр.png
+  - picture_off: дверь-закр.png
+  - color_on: '#f2c9c9'                           
+  - text_on: 'Открыта'                           
+  - text_off: 'Закрыта'    
+  - str_1: 'Дверь'
+  - str_2: 'в ванную'

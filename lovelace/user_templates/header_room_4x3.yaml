@@ -1,7 +1,14 @@
+### header_room_4x3
+
 default:
+
+  - help_script: 'script.none'
   - run_script: 'script.none'
   - shadow: url(#nm-11)
-  - color_on: var(--primary-background-color)
+  - color_0: var(--color_0)
+  - color_1: var(--color_1)
+  - color_2: var(--color_2)
+
   - decimals_temperature: 1
   - decimals_humidity: 0
   - picture_11_on: null.png
@@ -47,6 +54,8 @@ card:
     - entity: '[[entity_temperature]]'
       decimals: '[[decimals_temperature]]'
       name: '[[name_room]]'
+      color_0: '[[color_0]]'
+      color_1: '[[color_1]]'
     - entity: '[[entity_humidity]]'
       decimals: '[[decimals_humidity]]'
     - entity: '[[entity_11]]'                   ### 11 - 2
@@ -62,8 +71,6 @@ card:
     - entity: '[[entity_33]]'                   ### 33 - 12
     - entity: '[[entity_34]]'                   ### 34 - 13
 
-
-
   aspectratio: '2/0.5'
   disable_card: false
   dev:
@@ -72,7 +79,6 @@ card:
     styles:
       card:
       toolsets:
-        filter: '[[shadow]]'
     toolsets:
       - toolset: card-title
         position:
@@ -84,19 +90,18 @@ card:
             position:
               cx: 150
               cy: 75
-              width: 200
-              height: 50
+              width: 198
+              height: 48
               radius:
-                top_left: 0
-                top_right: 0
-                bottom_right: 0
-                bottom_left: 0
+                top_left: 3
+                top_right: 3
+                bottom_right: 3
+                bottom_left: 3
             styles:
               rectex:
-                stroke: var(--primary-background-color)
-                fill: '[[color_on]]'
-                opacity: 0.1
-                filter: '[[shadow]]'
+                stroke-width: 1em       # width of stroke. 0 = no stroke.
+                stroke: '[[color_1]]'
+                fill: '[[color_0]]'
     ####################################################
           - type: 'circle'
             id: 0
@@ -106,8 +111,10 @@ card:
               radius: 20
             styles:
               circle:
-                opacity: 1
-                fill: var(--primary-background-color)
+                stroke-width: 1em       # width of stroke. 0 = no stroke.
+                stroke: '[[color_1]]'
+                fill: '[[color_0]]'
+                filter: '[[shadow]]'
     ####################################################
           - type: 'usersvg'           
             entity_index: 0
@@ -158,6 +165,11 @@ card:
                 text-anchor: start
                 font-size: 10em
                 font-weight: 500
+                fill: '[[color_2]]'
+                # filter: '[[shadow]]'
+              uom: 
+                fill: '[[color_2]]'
+                font-weight: 700
     ####################################################
           - type: state
             position:
@@ -169,6 +181,11 @@ card:
                 text-anchor: start
                 font-size: 10em
                 font-weight: 500
+                fill: '[[color_2]]'
+                # filter: '[[shadow]]'
+              uom: 
+                fill: '[[color_2]]'
+                font-weight: 700
     ####################################################
           - type: rectex
             position:
@@ -183,28 +200,11 @@ card:
                 bottom_left: 5
             styles:
               rectex:
-                stroke: var(--primary-background-color)
-                fill: var(--primary-background-color)
+                stroke-width: 1em       # width of stroke. 0 = no stroke.
+                stroke: '[[color_1]]'
+                fill: '[[color_0]]'
+                filter: '[[shadow]]'
                 opacity: 1
-                # stroke-width: 4  
-    ####################################################
-          - type: rectex
-            position:
-              cx: 219
-              cy: 75
-              width: 51
-              height: 39
-              radius:
-                top_left: 5
-                top_right: 5
-                bottom_right: 5
-                bottom_left: 5
-            styles:
-              rectex:
-                stroke: var(--primary-background-color)
-                fill: '[[color_on]]'
-                opacity: 0.15
-                stroke-width: 4  
     ####################################################
           - type: line
             position:
@@ -214,8 +214,7 @@ card:
               orientation: horizontal
             styles:
               line:
-                # stroke: gray
-                stroke-opacity: 0.3
+                stroke: '[[color_1]]'
                 stroke-width: 3
     ####################################################
           - type: name
@@ -228,6 +227,8 @@ card:
                 text-anchor: center
                 font-size: 12em
                 font-weight: 600
+                fill: '[[color_2]]'
+                # filter: '[[shadow]]'
     ####################################################
           - type: 'usersvg'           
             entity_index: 2
@@ -240,10 +241,36 @@ card:
             images:             
                 - picture_off: /local/main_picture/[[picture_11_off]]
                 - picture_on: /local/main_picture/[[picture_11_on]]
+                - picture_unavailable: /local/main_picture/внимание.png
             animations:
+                - state: 'cool'
+                  image: picture_on
+                - state: 'heat'
+                  image: picture_on
+                - state: 'fan_only'
+                  image: picture_on
+                - state: 'dry'
+                  image: picture_on
+                - state: 'auto'
+                  image: picture_on
+
                 - state: 'on'
                   image: picture_on
                 - state: 'off'
+                  image: picture_off
+                - state: 'unavailable'
+                  image: picture_unavailable
+                - state: 'unknown'
+                  image: picture_unavailable
+                - state: 'idle'
+                  image: picture_unavailable
+                - state: 'playing'
+                  image: picture_on
+                - state: 'paused'
+                  image: picture_off
+                - state: 'open'
+                  image: picture_on
+                - state: 'closed'
                   image: picture_off
     ####################################################
           - type: 'usersvg'           
@@ -257,10 +284,36 @@ card:
             images:             
                 - picture_off: /local/main_picture/[[picture_12_off]]
                 - picture_on: /local/main_picture/[[picture_12_on]]
+                - picture_unavailable: /local/main_picture/внимание.png
             animations:
+                - state: 'cool'
+                  image: picture_on
+                - state: 'heat'
+                  image: picture_on
+                - state: 'fan_only'
+                  image: picture_on
+                - state: 'dry'
+                  image: picture_on
+                - state: 'auto'
+                  image: picture_on
+
                 - state: 'on'
                   image: picture_on
                 - state: 'off'
+                  image: picture_off
+                - state: 'unavailable'
+                  image: picture_unavailable
+                - state: 'unknown'
+                  image: picture_unavailable
+                - state: 'idle'
+                  image: picture_unavailable
+                - state: 'playing'
+                  image: picture_on
+                - state: 'paused'
+                  image: picture_off
+                - state: 'open'
+                  image: picture_on
+                - state: 'closed'
                   image: picture_off
     ####################################################
           - type: 'usersvg'           
@@ -274,10 +327,36 @@ card:
             images:             
                 - picture_off: /local/main_picture/[[picture_13_off]]
                 - picture_on: /local/main_picture/[[picture_13_on]]
+                - picture_unavailable: /local/main_picture/внимание.png
             animations:
+                - state: 'cool'
+                  image: picture_on
+                - state: 'heat'
+                  image: picture_on
+                - state: 'fan_only'
+                  image: picture_on
+                - state: 'dry'
+                  image: picture_on
+                - state: 'auto'
+                  image: picture_on
+
                 - state: 'on'
                   image: picture_on
                 - state: 'off'
+                  image: picture_off
+                - state: 'unavailable'
+                  image: picture_unavailable
+                - state: 'unknown'
+                  image: picture_unavailable
+                - state: 'idle'
+                  image: picture_unavailable
+                - state: 'playing'
+                  image: picture_on
+                - state: 'paused'
+                  image: picture_off
+                - state: 'open'
+                  image: picture_on
+                - state: 'closed'
                   image: picture_off
     ####################################################
           - type: 'usersvg'           
@@ -291,10 +370,36 @@ card:
             images:             
                 - picture_off: /local/main_picture/[[picture_14_off]]
                 - picture_on: /local/main_picture/[[picture_14_on]]
+                - picture_unavailable: /local/main_picture/внимание.png
             animations:
+                - state: 'cool'
+                  image: picture_on
+                - state: 'heat'
+                  image: picture_on
+                - state: 'fan_only'
+                  image: picture_on
+                - state: 'dry'
+                  image: picture_on
+                - state: 'auto'
+                  image: picture_on
+
                 - state: 'on'
                   image: picture_on
                 - state: 'off'
+                  image: picture_off
+                - state: 'unavailable'
+                  image: picture_unavailable
+                - state: 'unknown'
+                  image: picture_unavailable
+                - state: 'idle'
+                  image: picture_unavailable
+                - state: 'playing'
+                  image: picture_on
+                - state: 'paused'
+                  image: picture_off
+                - state: 'open'
+                  image: picture_on
+                - state: 'closed'
                   image: picture_off
     ####################################################
           - type: 'usersvg'           
@@ -308,10 +413,36 @@ card:
             images:             
                 - picture_off: /local/main_picture/[[picture_21_off]]
                 - picture_on: /local/main_picture/[[picture_21_on]]
+                - picture_unavailable: /local/main_picture/внимание.png
             animations:
+                - state: 'cool'
+                  image: picture_on
+                - state: 'heat'
+                  image: picture_on
+                - state: 'fan_only'
+                  image: picture_on
+                - state: 'dry'
+                  image: picture_on
+                - state: 'auto'
+                  image: picture_on
+
                 - state: 'on'
                   image: picture_on
                 - state: 'off'
+                  image: picture_off
+                - state: 'unavailable'
+                  image: picture_unavailable
+                - state: 'unknown'
+                  image: picture_unavailable
+                - state: 'idle'
+                  image: picture_unavailable
+                - state: 'playing'
+                  image: picture_on
+                - state: 'paused'
+                  image: picture_off
+                - state: 'open'
+                  image: picture_on
+                - state: 'closed'
                   image: picture_off
     ####################################################
           - type: 'usersvg'           
@@ -325,10 +456,36 @@ card:
             images:             
                 - picture_off: /local/main_picture/[[picture_22_off]]
                 - picture_on: /local/main_picture/[[picture_22_on]]
+                - picture_unavailable: /local/main_picture/внимание.png
             animations:
+                - state: 'cool'
+                  image: picture_on
+                - state: 'heat'
+                  image: picture_on
+                - state: 'fan_only'
+                  image: picture_on
+                - state: 'dry'
+                  image: picture_on
+                - state: 'auto'
+                  image: picture_on
+
                 - state: 'on'
                   image: picture_on
                 - state: 'off'
+                  image: picture_off
+                - state: 'unavailable'
+                  image: picture_unavailable
+                - state: 'unknown'
+                  image: picture_unavailable
+                - state: 'idle'
+                  image: picture_unavailable
+                - state: 'playing'
+                  image: picture_on
+                - state: 'paused'
+                  image: picture_off
+                - state: 'open'
+                  image: picture_on
+                - state: 'closed'
                   image: picture_off
     ####################################################
           - type: 'usersvg'           
@@ -342,10 +499,36 @@ card:
             images:             
                 - picture_off: /local/main_picture/[[picture_23_off]]
                 - picture_on: /local/main_picture/[[picture_23_on]]
+                - picture_unavailable: /local/main_picture/внимание.png
             animations:
+                - state: 'cool'
+                  image: picture_on
+                - state: 'heat'
+                  image: picture_on
+                - state: 'fan_only'
+                  image: picture_on
+                - state: 'dry'
+                  image: picture_on
+                - state: 'auto'
+                  image: picture_on
+
                 - state: 'on'
                   image: picture_on
                 - state: 'off'
+                  image: picture_off
+                - state: 'unavailable'
+                  image: picture_unavailable
+                - state: 'unknown'
+                  image: picture_unavailable
+                - state: 'idle'
+                  image: picture_unavailable
+                - state: 'playing'
+                  image: picture_on
+                - state: 'paused'
+                  image: picture_off
+                - state: 'open'
+                  image: picture_on
+                - state: 'closed'
                   image: picture_off
     ####################################################
           - type: 'usersvg'           
@@ -359,10 +542,36 @@ card:
             images:             
                 - picture_off: /local/main_picture/[[picture_24_off]]
                 - picture_on: /local/main_picture/[[picture_24_on]]
+                - picture_unavailable: /local/main_picture/внимание.png
             animations:
+                - state: 'cool'
+                  image: picture_on
+                - state: 'heat'
+                  image: picture_on
+                - state: 'fan_only'
+                  image: picture_on
+                - state: 'dry'
+                  image: picture_on
+                - state: 'auto'
+                  image: picture_on
+
                 - state: 'on'
                   image: picture_on
                 - state: 'off'
+                  image: picture_off
+                - state: 'unavailable'
+                  image: picture_unavailable
+                - state: 'unknown'
+                  image: picture_unavailable
+                - state: 'idle'
+                  image: picture_unavailable
+                - state: 'playing'
+                  image: picture_on
+                - state: 'paused'
+                  image: picture_off
+                - state: 'open'
+                  image: picture_on
+                - state: 'closed'
                   image: picture_off
     ####################################################
           - type: 'usersvg'           
@@ -376,10 +585,36 @@ card:
             images:             
                 - picture_off: /local/main_picture/[[picture_31_off]]
                 - picture_on: /local/main_picture/[[picture_31_on]]
+                - picture_unavailable: /local/main_picture/внимание.png
             animations:
+                - state: 'cool'
+                  image: picture_on
+                - state: 'heat'
+                  image: picture_on
+                - state: 'fan_only'
+                  image: picture_on
+                - state: 'dry'
+                  image: picture_on
+                - state: 'auto'
+                  image: picture_on
+
                 - state: 'on'
                   image: picture_on
                 - state: 'off'
+                  image: picture_off
+                - state: 'unavailable'
+                  image: picture_unavailable
+                - state: 'unknown'
+                  image: picture_unavailable
+                - state: 'idle'
+                  image: picture_unavailable
+                - state: 'playing'
+                  image: picture_on
+                - state: 'paused'
+                  image: picture_off
+                - state: 'open'
+                  image: picture_on
+                - state: 'closed'
                   image: picture_off
     ####################################################
           - type: 'usersvg'           
@@ -393,10 +628,36 @@ card:
             images:             
                 - picture_off: /local/main_picture/[[picture_32_off]]
                 - picture_on: /local/main_picture/[[picture_32_on]]
+                - picture_unavailable: /local/main_picture/внимание.png
             animations:
+                - state: 'cool'
+                  image: picture_on
+                - state: 'heat'
+                  image: picture_on
+                - state: 'fan_only'
+                  image: picture_on
+                - state: 'dry'
+                  image: picture_on
+                - state: 'auto'
+                  image: picture_on
+
                 - state: 'on'
                   image: picture_on
                 - state: 'off'
+                  image: picture_off
+                - state: 'unavailable'
+                  image: picture_unavailable
+                - state: 'unknown'
+                  image: picture_unavailable
+                - state: 'idle'
+                  image: picture_unavailable
+                - state: 'playing'
+                  image: picture_on
+                - state: 'paused'
+                  image: picture_off
+                - state: 'open'
+                  image: picture_on
+                - state: 'closed'
                   image: picture_off
     ####################################################
           - type: 'usersvg'           
@@ -410,10 +671,36 @@ card:
             images:             
                 - picture_off: /local/main_picture/[[picture_33_off]]
                 - picture_on: /local/main_picture/[[picture_33_on]]
+                - picture_unavailable: /local/main_picture/внимание.png
             animations:
+                - state: 'cool'
+                  image: picture_on
+                - state: 'heat'
+                  image: picture_on
+                - state: 'fan_only'
+                  image: picture_on
+                - state: 'dry'
+                  image: picture_on
+                - state: 'auto'
+                  image: picture_on
+
                 - state: 'on'
                   image: picture_on
                 - state: 'off'
+                  image: picture_off
+                - state: 'unavailable'
+                  image: picture_unavailable
+                - state: 'unknown'
+                  image: picture_unavailable
+                - state: 'idle'
+                  image: picture_unavailable
+                - state: 'playing'
+                  image: picture_on
+                - state: 'paused'
+                  image: picture_off
+                - state: 'open'
+                  image: picture_on
+                - state: 'closed'
                   image: picture_off
     ####################################################
           - type: 'usersvg'           
@@ -427,10 +714,36 @@ card:
             images:             
                 - picture_off: /local/main_picture/[[picture_34_off]]
                 - picture_on: /local/main_picture/[[picture_34_on]]
+                - picture_unavailable: /local/main_picture/внимание.png
             animations:
+                - state: 'cool'
+                  image: picture_on
+                - state: 'heat'
+                  image: picture_on
+                - state: 'fan_only'
+                  image: picture_on
+                - state: 'dry'
+                  image: picture_on
+                - state: 'auto'
+                  image: picture_on
+
                 - state: 'on'
                   image: picture_on
                 - state: 'off'
+                  image: picture_off
+                - state: 'unavailable'
+                  image: picture_unavailable
+                - state: 'unknown'
+                  image: picture_unavailable
+                - state: 'idle'
+                  image: picture_unavailable
+                - state: 'playing'
+                  image: picture_on
+                - state: 'paused'
+                  image: picture_off
+                - state: 'open'
+                  image: picture_on
+                - state: 'closed'
                   image: picture_off
     ####################################################
           - type: rectex
@@ -454,4 +767,9 @@ card:
                   actions:
                     - action: call-service
                       service: '[[run_script]]'
-    ####################################################
+                # drag_action:
+                #   haptic: success
+                #   actions:
+                #     - action: call-service
+                    #   service: '[[help_script]]'
+  ####################################################

@@ -1,0 +1,17 @@
+type: custom:decluttering-card
+template: new_cover
+variables:
+        - entity_cover: cover.tze200_zah67ekd_ts0601_cover
+        - name_cover: Окно
+        - color_on: '#A58CD4'                             ### Необязательный параметр
+        # - run_script: 'script.test_switch'           ### Необязательный параметр
+
+
+
+# type: custom:decluttering-card
+# template: apple_climate
+# variables:
+#   - entity_temperature: sensor.lumi_lumi_weather_temperature_3
+#   - entity_humidity: sensor.lumi_lumi_weather_humidity_3
+#   - entity_climate: climate.konditsioner
+#   - name_sensor: Кухня

@@ -1,0 +1,102 @@
+title: Планшет
+icon: mdi:tablet
+
+### Создать карту в одну колонку фиксированной ширины 540 пикселей
+type: custom:layout-card
+layout_type: horizontal
+layout:
+  max_cols: 1
+  width: 540
+cards:
+
+### Карточка "Погода"
+  - !include /config/lovelace/_element/планшет_меню_погода.yaml
+
+### Карточка "Сенсоры"
+  - !include /config/lovelace/_element/планшет_меню_сенсоры.yaml
+
+### 3d план/визуализация квартиры
+  - !include /config/lovelace/ui-визуализация.yaml
+
+### Карточка "Камеры"
+  - !include /config/lovelace/swiss_camera.yaml
+
+### Карточки в 4-е колонки
+  - type: grid
+    columns: 4
+    square: false
+    cards:
+
+### Карточка "Электросчетчик"
+      - type: custom:decluttering-card
+        template: pzem_mini
+        variables:
+          - entity_power_factor: sensor.pzem_004t_v3_power_factor
+          - entity_power:        sensor.pzem_004t_v3_power
+          - entity_frequency:    sensor.pzem_004t_v3_frequency
+          - entity_energy:       sensor.pzem_004t_v3_energy
+          - entity_voltage:      sensor.pzem_004t_v3_voltage
+          - entity_current:      sensor.pzem_004t_v3_current
+          - name:                Электроэнергия
+          - entity_sensor_min:   sensor.pzem_current_min
+          - entity_sensor_max:   sensor.pzem_current_max
+          - picture_on:          электросчетчик.png
+
+### Карточка "Пустышка широкая"
+      - type: custom:decluttering-card
+        template: null_mini_horizont
+        variables: 
+         - entity_temperature: sensor.temper_kuhnia_temperature
+         - entity_climate: climate.termo_kuhnia
+         - entity_battery: sensor.termo_kuhnia_battery
+         - name_sensor: Кухня
+
+### Карточки в 2-е колоки
+      - type: grid
+        columns: 2
+        square: false
+        cards:
+
+### Карточка "Пустышка квадрат"
+          - type: custom:decluttering-card
+            template: null_mini_kvadrat
+          #- !include /config/lovelace/_element/1_кухня_термостат.yaml
+
+### Карточка "Виключатель мини"
+          - type: custom:decluttering-card
+            template: pad_mini_kvadrat
+            variables:
+              - entity_switch: input_boolean.danalock          
+              - entity_tip: input_boolean
+              - picture_on: замок_откр.png
+              - picture_off: замок_закр.png
+              - run_script: 'script.danalock_toggle'                                
+
+### Карточки в 2-е колоки
+      - type: grid
+        columns: 2
+        square: false
+        cards:
+
+### Карточка "План - присутствие мини"
+          - type: custom:decluttering-card
+            template: plan_home_min
+            variables:
+              - entity_0: binary_sensor.prisutstvie_lodgia_occupancy            # Лоджия
+              - entity_1: binary_sensor.prisutstvie_detskay_occupancy           # Детская
+              - entity_2: binary_sensor.prisutstvie_spalnia_occupancy           # Спальня   
+              - entity_3: binary_sensor.prisutstvie_kuhnia_occupancy            # Кухня
+              - entity_4: binary_sensor.prisutstvie_tualet_occupancy            # Туалет
+              - entity_5: binary_sensor.prisutstvie_vanna_occupancy             # Ванная
+              - entity_6: binary_sensor.prisutstvie_koridor_occupancy           # Коридор
+              - color_3: '#1DACD6'
+              - run_script: 'script.script_plan_home'
+
+### Карточка "Виключатель мини"
+          - type: custom:decluttering-card
+            template: pad_mini_kvadrat
+            variables:
+              - entity_switch: input_boolean.apple_5           
+              - entity_tip: input_boolean
+              - picture_on: лампа-вкл.png
+              - picture_off: лампа-выкл.png

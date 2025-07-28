@@ -1,0 +1,93 @@
+media_player_all:
+    name: My Media Player Group
+    entities:
+      - media_player.yandex_station_ff98f0298d158c9ba623d0c6
+      - media_player.yandex_station_xk000000000000024376000085db2117
+      - media_player.yandex_station_xk000000000000023784000034c610f5
+
+
+zigbee_devices:
+    name: Zigbee Devices
+    entities:
+      - cover.cover_kuhnia
+      - cover.cover_spalnia
+      - binary_sensor.dvigenie_koridor_occupancy
+      - binary_sensor.otkr_kuhnia_okno_contact
+      - binary_sensor.prisutstvie_kuhnia_occupancy
+      - switch.rozetka_kuhnia_tv
+      - sensor.temper_vanna_temperature
+
+prisutstvie_kvartira:
+    name: prisutstvie_kvartira
+    entities:
+      - binary_sensor.prisutstvie_spalnia_occupancy           # Спальня   
+      - binary_sensor.prisutstvie_kuhnia_occupancy            # Кухня
+      - binary_sensor.prisutstvie_tualet_occupancy            # Туалет
+      - binary_sensor.prisutstvie_vanna_occupancy             # Ванная
+      - binary_sensor.prisutstvie_koridor_occupancy           # Коридор
+
+
+
+svet_kuhnia:
+    name: svet_kuhnia
+    entities:
+      - switch.svet_kuhnia_otdih_left
+      - switch.svet_kuhnia_otdih_right
+      - switch.svet_kuhnia_rabota_right
+      - switch.svet_kuhnia_rabota_left
+      - switch.ventilator_kuhnia
+      - switch.svet_kuhnia_polka
+
+svet_spalnia:
+    name: svet_spalnia
+    entities:
+      - switch.svet_v_spalne
+      - switch.svet_potolka_v_spalne
+
+svet_koridor:
+    name: svet_koridor
+    entities:
+      - switch.svet_koridor_left
+      - switch.svet_koridor_center
+      - switch.svet_koridor_right
+
+svet_tualet_vanna:
+    name: svet_tualet_vanna
+    entities:
+      - switch.svet_tualet_vanna_l1
+      - switch.svet_tualet_vanna_l2
+
+svet_kvartira:
+    name: svet_kvartira
+    entities:
+      - switch.svet_kuhnia_otdih_left
+      - switch.svet_kuhnia_otdih_right
+      - switch.svet_kuhnia_rabota_right
+      - switch.svet_kuhnia_rabota_left
+      - switch.ventilator_kuhnia
+      - switch.svet_kuhnia_polka
+
+      - switch.svet_v_spalne
+      - switch.svet_potolka_v_spalne
+
+      - switch.svet_koridor_left
+      - switch.svet_koridor_center
+      - switch.svet_koridor_right
+
+      - switch.svet_tualet_vanna_l1
+      - switch.svet_tualet_vanna_l2
+
+ventilator:
+    name: ventilator
+    entities:
+      - switch.ventilator_vanna
+      - switch.ventilator_tualet
+
+okno:
+    name: okno
+    entities:
+      - binary_sensor.otkr_kuhnia_okno_contact
+      - binary_sensor.otkr_lodgia_okno_levoe_contact
+      - binary_sensor.otkr_lodgia_okno_pravoe_contact
+
+

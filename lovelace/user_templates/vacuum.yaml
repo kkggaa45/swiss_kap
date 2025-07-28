@@ -1,0 +1,30 @@
+# vacuum.kkaapp_yandex_ru
+
+# fan_speed_list:
+#   - quiet
+#   - normal
+#   - max
+#   - max_plus
+# battery_level: 98
+# battery_icon: mdi:battery
+# fan_speed: max_plus
+# rooms:
+#   default:
+#     - 0
+#     - 5
+#     - 4
+#     - 7
+#     - 2
+#     - 3
+#     - 1
+#     - 6
+# friendly_name: kkaapp@yandex.ru
+# supported_features: 13180
+
+
+
+
+# error
+# returning
+# docked
+# cleaning

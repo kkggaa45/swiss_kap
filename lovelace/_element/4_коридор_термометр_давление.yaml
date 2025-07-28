@@ -1,0 +1,11 @@
+type: custom:decluttering-card
+template: apple_termo_history_uom_script
+variables:
+  - entity_sensor: sensor.temper_koridor_pressure
+  - entity_sensor_min: sensor.temper_koridor_pressure_min_1
+  - entity_sensor_max: sensor.temper_koridor_pressure_max_1
+  - entity_battery: sensor.temper_koridor_battery            ##### Здесь указать сенсор заряда батарейки
+  - decimals: 0
+  - name_sensor: Коридор
+  - picture_on: давление.png
+  - run_script: 'script.m02'                               

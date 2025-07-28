@@ -1,0 +1,7 @@
+type: custom:decluttering-card
+template: apple_climate
+variables:
+  - entity_temperature: sensor.temper_kuhnia_temperature
+  - entity_humidity: sensor.temper_kuhnia_humidity
+  - entity_climate: climate.konditsioner_2
+  - name_sensor: Кухня

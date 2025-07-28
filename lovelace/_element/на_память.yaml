@@ -1,0 +1,15 @@
+type: custom:decluttering-card
+template: apple_termo_history_script
+variables:
+  - entity_sensor_min: sensor.memory_use_percent_min
+  - entity_sensor_max: sensor.memory_use_percent_max
+  - entity_sensor: sensor.memory_use_percent                
+  - entity_battery: input_number.temp           
+  - decimals: 0
+  - name_sensor: Память
+  - picture_on: память.png
+  - run_script: 'script.kurgan_pogoda'                               
+#   - shadow: none                                 
+#   - color_0: '#f2c9c9'                           
+#   - color_1: red                           
+#   - color_2: '#FFA8AF'                           

@@ -1,0 +1,80 @@
+default:
+  - run_script: 'script.none'
+  - color_0: var(--color_0)
+  - color_1: var(--color_1)
+  - color_2: var(--color_2)
+  - color_3: var(--color_3)
+  - color_4: var(--color_4)     # линия графика
+  - shadow: url(#nm-11)
+
+card:
+    type: 'custom:swiss-army-knife-card'
+    entities:
+      - entity: '[[entity_voltage]]' 
+        name: '[[name]]'
+        picture_on: '[[picture_on]]'
+        decimals: 1
+      - entity: '[[entity_current]]' 
+        decimals: 1
+      - entity: '[[entity_power]]' 
+        decimals: 1
+      - entity: '[[entity_energy]]' 
+      - entity: '[[entity_frequency]]' 
+        decimals: 1
+      - entity: '[[entity_power_factor]]' 
+        decimals: 1
+      - entity: '[[entity_sensor_min]]'
+        decimals: 1
+
+      - entity: '[[entity_sensor_max]]'
+        decimals: 1
+
+    layout:
+     aspectratio: .89/1
+     toolsets:
+      # ================================================================
+      - toolset: square-state
+        position:
+          cx: 50
+          cy: 50
+        tools:
+
+    # ####################################################
+    #       - type: rectex
+    #         entity_index: 1
+    #         position:
+    #           cx: 44.5
+    #           cy: 50
+    #           width: 85
+    #           height: 96
+    #           radius:
+    #             top_left: 4
+    #             top_right: 4
+    #             bottom_right: 4
+    #             bottom_left: 4
+    #         styles:
+    #           rectex:
+    #             stroke-width: 2em       # width of stroke. 0 = no stroke.
+    #             fill: '[[color_0]]'
+    #             stroke: '[[color_1]]'
+    ####################################################
+          - type: rectex
+            entity_index: 1
+            position:
+              cx: 44.5
+              cy: 50
+              width: 89
+              height: 100
+            styles:
+              rectex:
+                # stroke: var(--primary-background-color)  
+                # fill: var(--primary-background-color)  
+                opacity: 1
+            user_actions:
+                tap_action:
+                  haptic: success
+                  actions:
+                    - action: call-service
+                      service: '[[run_script]]'
+    ####################################################
+

@@ -1,7 +1,12 @@
 default:
+
+  - help_script: 'script.none'
   - run_script: 'script.none'
   - shadow: url(#nm-11)
-  - color_on: var(--primary-background-color)
+  - color_0: var(--color_0)
+  - color_1: var(--color_1)
+  - color_2: var(--color_2)
+
   - decimals_temperature: 1
   - decimals_humidity: 0
   - picture_11_on: null.png
@@ -23,12 +28,14 @@ card:
     - entity: '[[entity_temperature]]'
       decimals: '[[decimals_temperature]]'
       name: '[[name_room]]'
+      color_0: '[[color_0]]'
+      color_1: '[[color_1]]'
     - entity: '[[entity_humidity]]'
       decimals: '[[decimals_humidity]]'
     - entity: '[[entity_11]]'                   ### 11 - 2
     - entity: '[[entity_12]]'                   ### 12 - 3
-    - entity: '[[entity_21]]'                   ### 21 - 4
-    - entity: '[[entity_22]]'                   ### 22 - 5
+    - entity: '[[entity_21]]'                   ### 21 - 6
+    - entity: '[[entity_22]]'                   ### 22 - 7
 
 
   aspectratio: '2/0.5'
@@ -51,19 +58,18 @@ card:
             position:
               cx: 150
               cy: 75
-              width: 200
-              height: 50
+              width: 198
+              height: 48
               radius:
-                top_left: 0
-                top_right: 0
-                bottom_right: 0
-                bottom_left: 0
+                top_left: 3
+                top_right: 3
+                bottom_right: 3
+                bottom_left: 3
             styles:
               rectex:
-                stroke: var(--primary-background-color)
-                fill: '[[color_on]]'
-                opacity: 0.1
-                filter: '[[shadow]]'
+                stroke-width: 1em       # width of stroke. 0 = no stroke.
+                stroke: '[[color_1]]'
+                fill: '[[color_0]]'
     ####################################################
           - type: 'circle'
             id: 0
@@ -73,8 +79,10 @@ card:
               radius: 20
             styles:
               circle:
-                opacity: 1
-                fill: var(--primary-background-color)
+                stroke-width: 1em       # width of stroke. 0 = no stroke.
+                stroke: '[[color_1]]'
+                fill: '[[color_0]]'
+                filter: '[[shadow]]'
     ####################################################
           - type: 'usersvg'           
             entity_index: 0
@@ -125,6 +133,11 @@ card:
                 text-anchor: start
                 font-size: 10em
                 font-weight: 500
+                fill: '[[color_2]]'
+                filter: '[[shadow]]'
+              uom: 
+                fill: '[[color_2]]'
+                font-weight: 700
     ####################################################
           - type: state
             position:
@@ -136,6 +149,11 @@ card:
                 text-anchor: start
                 font-size: 10em
                 font-weight: 500
+                fill: '[[color_2]]'
+                filter: '[[shadow]]'
+              uom: 
+                fill: '[[color_2]]'
+                font-weight: 700
     ####################################################
           - type: rectex
             position:
@@ -150,28 +168,11 @@ card:
                 bottom_left: 5
             styles:
               rectex:
-                stroke: var(--primary-background-color)
-                fill: var(--primary-background-color)
+                stroke-width: 1em       # width of stroke. 0 = no stroke.
+                stroke: '[[color_1]]'
+                fill: '[[color_0]]'
+                filter: '[[shadow]]'
                 opacity: 1
-                # stroke-width: 4  
-    ####################################################
-          - type: rectex
-            position:
-              cx: 219
-              cy: 75
-              width: 51
-              height: 39
-              radius:
-                top_left: 5
-                top_right: 5
-                bottom_right: 5
-                bottom_left: 5
-            styles:
-              rectex:
-                stroke: var(--primary-background-color)
-                fill: '[[color_on]]'
-                opacity: 0.15
-                stroke-width: 4  
     ####################################################
           - type: line
             position:
@@ -181,8 +182,7 @@ card:
               orientation: horizontal
             styles:
               line:
-                # stroke: gray
-                stroke-opacity: 0.3
+                stroke: '[[color_1]]'
                 stroke-width: 3
     ####################################################
           - type: name
@@ -195,6 +195,8 @@ card:
                 text-anchor: center
                 font-size: 12em
                 font-weight: 600
+                fill: '[[color_2]]'
+                filter: '[[shadow]]'
     ####################################################
           - type: 'usersvg'           
             entity_index: 2
@@ -207,11 +209,14 @@ card:
             images:             
                 - picture_off: /local/main_picture/[[picture_11_off]]
                 - picture_on: /local/main_picture/[[picture_11_on]]
+                - picture_unavailable: /local/main_picture/внимание.png
             animations:
                 - state: 'on'
                   image: picture_on
                 - state: 'off'
                   image: picture_off
+                - state: 'unavailable'
+                  image: picture_unavailable
     ####################################################
           - type: 'usersvg'           
             entity_index: 3
@@ -224,11 +229,14 @@ card:
             images:             
                 - picture_off: /local/main_picture/[[picture_12_off]]
                 - picture_on: /local/main_picture/[[picture_12_on]]
+                - picture_unavailable: /local/main_picture/внимание.png
             animations:
                 - state: 'on'
                   image: picture_on
                 - state: 'off'
                   image: picture_off
+                - state: 'unavailable'
+                  image: picture_unavailable
     ####################################################
           - type: 'usersvg'           
             entity_index: 4
@@ -241,11 +249,14 @@ card:
             images:             
                 - picture_off: /local/main_picture/[[picture_21_off]]
                 - picture_on: /local/main_picture/[[picture_21_on]]
+                - picture_unavailable: /local/main_picture/внимание.png
             animations:
                 - state: 'on'
                   image: picture_on
                 - state: 'off'
                   image: picture_off
+                - state: 'unavailable'
+                  image: picture_unavailable
     ####################################################
           - type: 'usersvg'           
             entity_index: 5
@@ -258,11 +269,14 @@ card:
             images:             
                 - picture_off: /local/main_picture/[[picture_22_off]]
                 - picture_on: /local/main_picture/[[picture_22_on]]
+                - picture_unavailable: /local/main_picture/внимание.png
             animations:
                 - state: 'on'
                   image: picture_on
                 - state: 'off'
                   image: picture_off
+                - state: 'unavailable'
+                  image: picture_unavailable
     ####################################################
           - type: rectex
             position:
@@ -285,4 +299,9 @@ card:
                   actions:
                     - action: call-service
                       service: '[[run_script]]'
-    ####################################################
+                # drag_action:
+                #   haptic: success
+                #   actions:
+                #     - action: call-service
+                    #   service: '[[help_script]]'
+  ####################################################

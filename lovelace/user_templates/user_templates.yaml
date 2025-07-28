@@ -1,5 +1,166 @@
+header_weather_time_sensor1:
+  !include header_weather_time_sensor1.yaml
+
+header_weather_time_sensor:
+  !include header_weather_time_sensor.yaml
+
+
+_apple_termo_history_day:
+  !include _apple_termo_history_day.yaml
+
+
+_telegram_1:
+  !include _telegram_1.yaml
+  
+_weather_today:
+  !include _weather_today.yaml
+
+_apple_history_1_script:
+  !include _apple_history_1_script.yaml
+
+_apple_history_7_script:
+  !include _apple_history_7_script.yaml
+
+_apple_history_uom_7_script:
+  !include _apple_history_uom_7_script.yaml
+
+_apple_history_uom_1_script:
+  !include _apple_history_uom_1_script.yaml
+
+_apple_termo_history_script:
+  !include _apple_termo_history_script.yaml
+
+_apple_termo_script:
+  !include _apple_termo_script.yaml
+
+_apple_termo_history_uom_script:
+  !include _apple_termo_history_uom_script.yaml
+
+_apple_termo_uom_script:
+  !include _apple_termo_uom_script.yaml
+
+_header_weather_time_ulica:
+  !include _header_weather_time_ulica.yaml
+
+_header_time:
+  !include _header_time.yaml
+
+
+
+
+weather_week:
+  !include weather_week.yaml
+
+
+apple_all_sensor_1x9:
+  !include apple_all_sensor_1x9.yaml
+
+
+apple_cover:
+  !include apple_cover.yaml
+
+apple_rozetka_zigbee_toggle:
+  !include apple_rozetka_zigbee_toggle.yaml
+
+
+pad_mini_kvadrat_script:
+  !include pad_mini_kvadrat_script.yaml
+
+plan_home_min:
+  !include plan_home_min.yaml
+
+plan_home:
+  !include plan_home.yaml
+
+pad_mini_kvadrat:
+  !include pad_mini_kvadrat.yaml
+
+null_mini_horizont:
+  !include null_mini_horizont.yaml
+
+null_mini_kvadrat:
+  !include null_mini_kvadrat.yaml
+
+null_header_1_line:
+  !include null_header_1_line.yaml
+
+
+
+help_1:
+  !include help_1.yaml
+
+help_2:
+  !include help_2.yaml
+
+help_5:
+  !include help_5.yaml
+
+new_media_min:
+  !include new_media_min.yaml
+
+new_media_max:
+  !include new_media_max.yaml
+
+vacuum:
+  !include vacuum.yaml
+
+ld2410:
+  !include ld2410.yaml
+
+pzem:
+  !include pzem.yaml
+
+pzem_mini:
+  !include pzem_mini.yaml
+
+null_card:
+  !include null_card.yaml
+
+new_cover:
+  !include new_cover.yaml
+
+new_switch_toggle:
+  !include new_switch_toggle.yaml
+
+new_switch_toggle_1:
+  !include new_switch_toggle_1.yaml
+
+apple_light_toggle:
+  !include apple_light_toggle.yaml
+
+apple_climate:
+  !include apple_climate.yaml
+
+weather_today:
+  !include weather_today.yaml
+
+main-box-light:
+  !include main-box-light.yaml
+
+main-box-light-toggle:
+  !include main-box-light-toggle.yaml
+
+
+apple_thermostat:
+  !include apple_thermostat.yaml
+
+apple_history_7_script:
+  !include apple_history_7_script.yaml
+
+apple_history_1_script:
+  !include apple_history_1_script.yaml
+
+apple_history_uom_7_script:
+  !include apple_history_uom_7_script.yaml
+
+apple_history_uom_1_script:
+  !include apple_history_uom_1_script.yaml
+
 header_title_1_line:
   !include header_title_1_line.yaml
+  
+header_title_1_line_time:
+  !include header_title_1_line_time.yaml
 
 weather_1h:
   !include weather_1h.yaml
@@ -7,11 +168,20 @@ weather_1h:
 weather_1d:
   !include weather_1d.yaml
 
+header_weather_time_ulica:
+  !include header_weather_time_ulica.yaml
+
 header_weather_time:
   !include header_weather_time.yaml
   
 weather_today_detail:
   !include weather_today_detail.yaml
+
+weather_day:
+  !include weather_day.yaml
+
+main-box-cover:
+  !include main-box-cover.yaml
 
 main-box-sensor:
   !include main-box-sensor.yaml
@@ -22,6 +192,9 @@ main-circle-sensor:
 main-box-termometr:
   !include main-box-termometr.yaml
 
+main-box-termometr-2:
+  !include main-box-termometr-2.yaml
+
 main-circle-termometr:
   !include main-circle-termometr.yaml
   
@@ -31,6 +204,37 @@ main-circle-percent:
 main-circle-percent-battery:
   !include main-circle-percent-battery.yaml
   
+apple_switch_toggle:
+  !include apple_switch_toggle.yaml
+  
+apple_switch_script:
+  !include apple_switch_script.yaml
+  
+
+apple_rozetka_toggle:
+  !include apple_rozetka_toggle.yaml
+
+apple_termo_script:
+  !include apple_termo_script.yaml
+
+apple_sensor_script:
+  !include apple_sensor_script.yaml
+
+main-circle-end:
+  !include main-circle-end.yaml
+
+apple_all_sensor:
+  !include apple_all_sensor.yaml
+  
+apple_all_sensor_1x16:
+  !include apple_all_sensor_1x16.yaml
+  
+apple_termo_history_script:
+  !include apple_termo_history_script.yaml
+
+apple_termo_history_uom_script:
+  !include apple_termo_history_uom_script.yaml
+
 main-min-temperature-room:
   !include main-min-temperature-room.yaml
   
@@ -54,4 +258,77 @@ header_room_3x2:
 
 header_room_4x3:
   !include header_room_4x3.yaml
+
+
+6_light:
+  !include 6_light.yaml
+
+media_player:
+  !include media_player.yaml
+
+
+
+#################################################################################################
+# decluttering_templates:
+
+btn_lights:
+  !include btn_lights.yaml
+
+btn_media_l:
+  !include btn_media_l.yaml
+
+btn_media_r:
+  !include btn_media_r.yaml
+
+btn_media_c:
+  !include btn_media_c.yaml
+
+
+
+lights:
+    card:
+      type: custom:button-card
+      color_type: icon
+      show_last_changed: true
+      show_state: true
+      icon: '[[icon]]'
+      entity: '[[entity]]'
+      style: |
+        ha-card {
+          background-color: var(--primary-primary-color);
+          box-shadow: none;
+        }
+      layout: name_state
+      state:
+        - value: 'off'
+          styles:
+            icon: null
+            label:
+              - font-size: 12px
+              - font-weight: bold
+            name:
+              - text-transform: uppercase
+              - color: var(--primary-color)
+              - font-size: 16px
+              - font-weight: bold
+        - value: 'on'
+          styles:
+            icon:
+              - margin: 0px
+              - color: black
+            card:
+              - font-size: 14px
+              - font-weight: bold
+              - background-color: var(--primary-color)
+            label:
+              - font-size: 12px
+              - font-weight: bold
+            name:
+              - text-transform: uppercase
+              - font-size: 16px
+              - font-weight: bold
+
+
+
+
 

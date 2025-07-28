@@ -1,0 +1,9 @@
+type: custom:decluttering-card
+template: header_title_1_line
+variables:
+  - title: Возврат в главное меню
+  - run_script: 'script.browser_exit'
+  - picture_on: отменить.png 
+  - shadow: none 
+  - color_0: '#c1f5ce' 
+  - color_1: '#87EDA1' 

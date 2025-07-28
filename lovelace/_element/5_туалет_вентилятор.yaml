@@ -1,0 +1,14 @@
+type: custom:decluttering-card
+template: new_switch_toggle
+variables:
+  - entity_switch: switch.ventilator_tualet        
+  - entity_tip: switch
+  - name_switch: Туалет
+  - picture_on: вентилятор_1.png
+  - picture_off: вентилятор_2.png
+  - color_on: '#f2c9c9'                           
+  - color_stroke_on: red
+  - text_on: 'Включен'                           
+  - text_off: 'Выключен'    
+  - str_1: 'Вентилятор'
+  - str_2: 'вытяжки'

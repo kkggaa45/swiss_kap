@@ -1,0 +1,14 @@
+type: custom:decluttering-card
+template: apple_sensor_script
+variables:
+  - entity_sensor: binary_sensor.otkr_lyuk_vodoprovod_contact                ##### Здесь указать сенсор
+  - entity_battery: sensor.otkr_lyuk_vodoprovod_battery            ##### Здесь указать сенсор заряда батарейки
+  - name_sensor: Подъезд
+  - picture_on: люк_откр.png
+  - picture_off: люк_закр.png
+  - shadow: url(#nm-1)                                 
+  - color_on: '#f2c9c9'                           
+  - text_on: 'Открыт'                           
+  - text_off: 'Закрыт'    
+  - str_1: 'Люк'
+  - str_2: 'водопроводный'

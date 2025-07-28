@@ -1,0 +1,13 @@
+### ветер_улица_1
+
+type: custom:decluttering-card
+template: apple_termo_history_script
+variables:
+  - entity_sensor: sensor.openweathermap_wind_speed_1
+  - entity_sensor_min: sensor.openweathermap_wind_speed_1_min_1
+  - entity_sensor_max: sensor.openweathermap_wind_speed_1_max_1
+  - entity_battery: input_number.temp            
+  - decimals: 1
+  - name_sensor: Ветер
+  - picture_on: ветер.png
+  - run_script: 'script.m02'                               
